@@ -264,6 +264,9 @@ td.d.c-out{background:#e3efe7!important;color:#1b7f4b!important;text-decoration:
 @media print{.cubobs{font-size:10px;padding:2px 4px}}
 .leg .cubleg{display:none}
 body.con-cub .leg .cubleg{display:grid}
+.tbtn.yo{background:#2e7d32}
+.tbtn.yo.yo-on{background:#e8f5e9;color:#1b5e20}
+#modes button[hidden]{display:none}
 td.empty{padding:46px 20px!important;font-size:16px;text-align:center;color:#333;height:auto!important}
 body.busy{cursor:progress}
 body.busy::after{content:"";position:fixed;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#1d5fbf,#e53935,#1d5fbf);background-size:200% 100%;animation:bz 1s linear infinite;z-index:200}
@@ -277,7 +280,8 @@ body.busy::after{content:"";position:fixed;left:0;right:0;top:0;height:3px;backg
 
 <div class="bar">
   <div class="brand"><img id="imgHm" src="data:image/webp;base64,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" alt="">
-    <div>Escalafón de Guardia<small>Haz-Mat · v0.14 · demostración</small></div></div>
+    <div>Escalafón de Guardia<small>Haz-Mat · v0.15 · demostración</small></div></div>
+  <button class="tbtn yo" id="bYo">Identificarse</button>
   <div class="seg" id="modes">
     <button data-mode="ver" class="on">Consultar</button>
     <button data-mode="sim">Simular cambios</button>
@@ -361,7 +365,8 @@ let CUR='2026-12', mode='ver', brush='G', focus={p:null,d:null}, sel=null;
 let PUB={meses:{}};        // lo publicado (lo que ven todos)
 let ED=null;               // sesión del escalafonista
 let SIM={};                // simulaciones locales por mes
-let view=null, offline=false, loading=true, showCub=true;
+let view=null, offline=false, loading=true, showCub=true, YO=null;
+const LS_YO='escalafon-hazmat-yo-v1';
 try{showCub=localStorage.getItem('escalafon-cub')!=='0'}catch(e){}
 
 const uid=()=>'p'+Math.random().toString(36).slice(2,9);
@@ -383,6 +388,8 @@ function pvalida(c,st,s,nd){
   if(pval(c,s.a,s.x)!=='G'||pval(c,s.b,s.y)!=='G'||pval(c,s.b,s.x)!==''||pval(c,s.a,s.y)!=='') return 'La permuta ya no es válida con el escalafón vigente.';
   return '';
 }
+function vigenteCells(){const m=M();const c=clone((m&&m.cells)||{});cubsMes().forEach(z=>{if(!pvalida(c,staff(),z,nDays()))paplicar(c,z)});return c}
+const confirmaQuien=o=>(o.solicitante||o.a)===o.a?o.b:o.a;
 const ndOf=mes=>new Date(+mes.slice(0,4),+mes.slice(5,7),0).getDate();
 const EST={esperando:['Esperando confirmación del compañero','warn'],pendiente:['Pendiente de aprobación','warn'],aprobada:['Aprobada','ok'],rechazada:['Rechazada','bad'],cancelada:['Cancelada','bad'],invalidada:['Sin efecto','bad']};
 
@@ -418,32 +425,38 @@ const mock={
   registroDemo(o){const db=this.db();db._registros=db._registros||[];db._registros.push({id:uid().slice(1,9),fecha:new Date().toISOString(),email:o.email,uid:o.uid,nombre:this.nombre(db,o.uid),estado:'pendiente',pin:o.pin});this.log(db,'Solicitud de registro de correo: '+o.email+' ('+this.nombre(db,o.uid)+')','',o.email);lsSet(LS_DB,db);return {ok:true}},
   vigente(db,mes){const p=db['pub:'+mes];if(!p)return null;const c=clone(p.data.cells||{});((db['cub:'+mes]||{}).data||[]).forEach(s=>paplicar(c,s));return {pub:p.data,cells:c}},
   funcionario(db,req){
-    const now=new Date().toISOString(),P=db._pins=db._pins||{},x=P[req.uid];
+    const now=new Date().toISOString(),P=db._pins=db._pins||{};
+    if(req.accion!=='identificar'){const pp=String(req.pase||'').split('.');const u=pp[1],xx=P[u];
+      if(pp[0]!=='demo'||!(+pp[2]>Date.now())||!xx||!xx.pin||xx.bloqueado) return {ok:false,vencido:true,error:'La identificación venció o ya no es válida. Volver a identificarse.'};
+      req.uid=u; req.pin=xx.pin}
+    const x=P[req.uid];
     if(!x||!x.pin) return {ok:false,error:'Este funcionario no tiene PIN registrado. Registrar el correo desde Más → Registrar mi correo.'};
     if(x.bloqueado) return {ok:false,error:'PIN bloqueado por intentos fallidos. Pedir al superusuario que lo desbloquee.'};
     if(String(req.pin||'')!==x.pin){x.fallos=(x.fallos||0)+1;if(x.fallos>=5)x.bloqueado=true;this.log(db,'PIN incorrecto'+(x.bloqueado?' (bloqueado)':''),'',this.nombre(db,req.uid));lsSet(LS_DB,db);
       return {ok:false,error:x.bloqueado?'PIN bloqueado por intentos fallidos. Pedir al superusuario que lo desbloquee.':'PIN incorrecto. Quedan '+(5-x.fallos)+' intentos.'}}
     x.fallos=0; const me=this.nombre(db,req.uid), S=db._sol=db._sol||[];
+    if(req.accion==='identificar'){this.log(db,'Identificación','',me);lsSet(LS_DB,db);const ac=(db._accesos||{})[req.uid];
+      return {ok:true,uid:req.uid,usuario:me,pase:'demo.'+req.uid+'.'+(Date.now()+30*864e5),esEscalafonista:!!(ac&&ac.habilitado),solicitudes:clone(S.filter(o=>o.a===req.uid||o.b===req.uid)).slice(-50).reverse()}}
     if(req.accion==='solicitar'){
-      if(req.uid!==req.a) return {ok:false,error:'Solo quien cede la guardia puede solicitar la permuta.'};
+      if(req.uid!==req.a&&req.uid!==req.b) return {ok:false,error:'Solo puede solicitar permutas en las que participa.'};
       const v=this.vigente(db,req.mes); if(!v) return {ok:false,error:'Ese mes no está publicado.'};
       const sw={a:req.a,x:+req.x,b:req.b,y:+req.y},err=pvalida(v.cells,v.pub.staff||[],sw,ndOf(req.mes)); if(err) return {ok:false,error:err};
       if(S.some(o=>o.mes===req.mes&&o.a===sw.a&&o.b===sw.b&&o.x===sw.x&&o.y===sw.y&&(o.estado==='esperando'||o.estado==='pendiente'))) return {ok:false,error:'Ya hay una solicitud igual en curso.'};
-      S.push(Object.assign({id:uid().slice(1,9),mes:req.mes,estado:'esperando',creada:now},sw));
-      this.log(db,'Solicitud de permuta: '+me+' (día '+sw.x+') con '+this.nombre(db,sw.b)+' (día '+sw.y+')',req.mes,me);
+      S.push(Object.assign({id:uid().slice(1,9),mes:req.mes,estado:'esperando',creada:now,solicitante:req.uid},sw));
+      this.log(db,'Solicitud de permuta: '+this.nombre(db,sw.b)+' cubre día '+sw.x+' a '+this.nombre(db,sw.a)+', devuelve el día '+sw.y+' (solicita '+me+')',req.mes,me);
     }else if(req.accion==='confirmar'||req.accion==='cancelar'){
       const o=S.find(z=>z.id===req.id); if(!o) return {ok:false,error:'Solicitud no encontrada.'};
-      if(req.accion==='confirmar'){if(o.b!==req.uid||o.estado!=='esperando') return {ok:false,error:'Esta solicitud no espera su confirmación.'};
+      if(req.accion==='confirmar'){if(confirmaQuien(o)!==req.uid||o.estado!=='esperando') return {ok:false,error:'Esta solicitud no espera su confirmación.'};
         o.estado=req.decision==='aceptar'?'pendiente':'rechazada';o.confirmada=now;if(o.estado==='rechazada')o.motivo='Rechazada por el compañero';
         this.log(db,'Permuta '+(o.estado==='pendiente'?'confirmada':'rechazada')+' por el compañero: '+me,o.mes,me)}
-      else{if(o.a!==req.uid||(o.estado!=='esperando'&&o.estado!=='pendiente')) return {ok:false,error:'Esta solicitud no se puede cancelar.'};o.estado='cancelada';o.resuelta=now;this.log(db,'Solicitud de permuta cancelada',o.mes,me)}
+      else{if((o.solicitante||o.a)!==req.uid||(o.estado!=='esperando'&&o.estado!=='pendiente')) return {ok:false,error:'Esta solicitud no se puede cancelar.'};o.estado='cancelada';o.resuelta=now;this.log(db,'Solicitud de permuta cancelada',o.mes,me)}
     }
     lsSet(LS_DB,db);
     return {ok:true,usuario:me,solicitudes:clone(S.filter(o=>o.a===req.uid||o.b===req.uid)).slice(-50).reverse()};
   },
   post(req){
     const db=this.db(), now=new Date().toISOString();
-    if(['misSolicitudes','solicitar','confirmar','cancelar'].includes(req.accion)) return this.funcionario(db,req);
+    if(['identificar','misSolicitudes','solicitar','confirmar','cancelar'].includes(req.accion)) return this.funcionario(db,req);
     let yo=null;
     if(req.super){if(String(req.clave||'')===DEMO_SUPER) yo={rol:'super',usuario:'Superusuario'}}
     else{const a=(db._accesos||{})[req.uid];if(a&&a.habilitado&&a.clave===String(req.clave||'')) yo={rol:'esc',usuario:this.nombre(db,req.uid)}}
@@ -675,7 +688,7 @@ function render(){
   const vacios=isEd()?new Set(sinAsignar().map(p=>p.id)):new Set();
   const ss=simSentences();
   so.hidden=!(sim&&ss.length);
-  so.innerHTML=ss.length?'<b>Cambios propuestos (simulación, no oficial):</b><ol>'+ss.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>':'';
+  so.innerHTML=ss.length?'<b>Cambios propuestos (simulación, no oficial):</b><ol>'+ss.map((t,i)=>'<li>'+esc(t)+(sims()[i]&&sims()[i].sol?' <span class="st ok">Solicitada</span>':'')+'</li>').join('')+'</ol>':'';
   const dinfo=[];for(let d=1;d<=n;d++) dinfo[d]=dayInfo(d);
   let h='<thead><tr><th class="c-gr">Gdo</th><th class="c-nm">Nombre y Apellido</th>';
   for(let d=1;d<=n;d++){
@@ -729,6 +742,7 @@ function renderLegend(){
 }
 function renderHint(){
   document.getElementById('bAlert').hidden=!isEd();
+  {const eb=document.querySelector('#modes button[data-mode=editar]');eb.hidden=!(ED||(YO&&YO.esc));const yb=document.getElementById('bYo');yb.textContent=YO?YO.usuario+' ▾':'Identificarse';yb.classList.toggle('yo-on',!!YO)}
   const el=document.getElementById('hint'), st=pubStatus();
   el.className='hint'+(mode==='sim'?' sim':mode==='editar'?' edit':'');
   const off=offline?' <span class="st warn">Sin conexión: última versión descargada</span>':'';
@@ -737,7 +751,7 @@ function renderHint(){
     el.innerHTML=(st.pub?`<span class="st ok">Publicado ${esc(fmtFecha(st.fecha))}</span>`:'')+off
       +(nc?` <label class="cubtg"><input type="checkbox" id="cubChk" ${showCub?'checked':''}> Con cubiertas aprobadas (${nc})</label>`:'')
       +' <span class="hx">Tocar un nombre para ver sus guardias · una fecha para ver la guardia del día · una celda para marcar fila y columna.</span>'
-      +`<div class="acts"><button class="sec" data-a="mis">Mis solicitudes</button><button class="sec" data-a="img" ${M()?'':'disabled'}>Compartir imagen</button></div>`;
+      +`<div class="acts">${YO?'<button class="sec" data-a="mis">Mis solicitudes</button>':''}<button class="sec" data-a="img" ${M()?'':'disabled'}>Compartir imagen</button></div>`;
   }else if(mode==='editar'){
     if(ED.personalDirty){clearTimeout(markDirty.t);markDirty.t=setTimeout(saveLocal,400)}
     let p='<div class="pal">';
@@ -751,14 +765,15 @@ function renderHint(){
       +'<div style="flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center">'+p+'<span style="font-size:12.5px;color:#555">Nombre → ciclo o rango · Fecha → feriado y Compañía de Choferes</span></div>';
   }else{
     const n=sims().length;
+    const yoTxt=YO?` <span class="st ok">${esc(YO.usuario)}</span>`:' <span class="st warn">Sin identificar: se puede simular, no solicitar</span>';
     const msg=!M()?'<b>Simular cambios:</b> no hay escalafón publicado para este mes.'
       :sel?`<b>Paso 2:</b> ${esc(gname(person(sel.p)))} deja el ${dayRef(sel.d)}. Tocar en <span style="background:#d6e6fb;padding:1px 6px;border-radius:4px">azul</span> la guardia del compañero que ese día le devuelve.`
-      :'<b>Simular cambios:</b> tocar una <b>G</b> propia (la guardia que se quiere cambiar). El escalafón publicado no se modifica.';
-    el.innerHTML=msg+`<div class="acts">${sel?'<button class="sec" data-a="cancel">Cancelar</button>':''}<button class="sec" data-a="undo" ${n?'':'disabled'}>Deshacer último</button><button class="sec" data-a="undoAll" ${n?'':'disabled'}>Deshacer todo</button><button class="sec" data-a="img" ${n?'':'disabled'}>Compartir imagen (${n})</button><button data-a="pedir" ${n?'':'disabled'}>Solicitar aprobación</button><button class="sec" data-a="mis">Mis solicitudes</button></div>`;
+      :(YO?'<b>Simular cambios:</b> tocar su <b>G</b> y después la del compañero, o al revés. El escalafón publicado no se modifica.':'<b>Simular cambios:</b> tocar una <b>G</b> y después la guardia que la devuelve. El escalafón publicado no se modifica.');
+    el.innerHTML=msg+yoTxt+`<div class="acts">${sel?'<button class="sec" data-a="cancel">Cancelar</button>':''}<button class="sec" data-a="undo" ${n?'':'disabled'}>Deshacer último</button><button class="sec" data-a="undoAll" ${n?'':'disabled'}>Deshacer todo</button><button class="sec" data-a="img" ${n?'':'disabled'}>Compartir imagen (${n})</button>${YO?`<button data-a="pedir" ${n?'':'disabled'}>Solicitar aprobación</button><button class="sec" data-a="mis">Mis solicitudes</button>`:'<button data-a="yo">Identificarse</button>'}</div>`;
   }
 }
 function setMode(m){
-  if(m==='editar'&&!ED) return showLogin();
+  if(m==='editar'&&!ED) return (YO&&YO.esc)?showLogin():showYo();
   mode=m; sel=null; focus={p:null,d:null}; hideAsk(); document.body.className='m-'+m;
   document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
   render();
@@ -770,6 +785,7 @@ function targets(){
   const A=person(sel.p), X=sel.d;
   staff().forEach(B=>{
     if(B.id===A.id||B.cat!==A.cat||view.get(B.id,X)!=='') return;
+    if(YO&&A.id!==YO.uid&&B.id!==YO.uid) return;          // identificado: la permuta tiene que incluirlo
     for(let Y=1;Y<=nDays();Y++) if(Y!==X&&view.get(B.id,Y)==='G'&&view.get(A.id,Y)==='') t[B.id+'_'+Y]=1;
   });
   return t;
@@ -794,6 +810,7 @@ function simClick(p,d){
   if(!sel){
     if(d>nDays()) return toast('Las cubiertas se hacen dentro del mismo mes');
     if(view.get(p,d)!=='G') return toast('Tocar una celda con G');
+    if(YO&&p!==YO.uid){const me=person(YO.uid),P=person(p);if(!me||!P||me.cat!==P.cat) return toast('Solo puede simular permutas que lo incluyan, con funcionarios de su categoría')}
     sel={p,d};
     if(!Object.keys(targets()).length){sel=null;return toast('Nadie de la misma categoría puede permutar ese día')}
     return render();
@@ -903,14 +920,37 @@ function knownStaff(){
   return out.sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
 }
 function showLogin(){
-  openDrawer(`<h3>Entrar como escalafonista</h3>
-   <form id="fLogin" autocomplete="off"><div class="row"><label style="min-width:90px">Nombre</label><select id="lgU" style="flex:1" required><option value="">Elegir…</option><option value="__super">Superusuario</option>${knownStaff().map(p=>`<option value="${esc(p.id)}">${esc(gname(p))}</option>`).join('')}</select></div>
-   <div class="row"><label style="min-width:90px">Clave</label><input id="lgC" type="password" style="flex:1" autocomplete="current-password"></div>
-   ${DEMO?`<div style="font-size:12.5px;color:#a35d00">Demostración: G1 Edward Farías (escalafonista) con clave ${DEMO_CLAVE}; Superusuario con clave ${DEMO_SUPER}.</div>`:''}
+  if(!YO) return showYo();
+  openDrawer(`<h3>Modo escalafonista</h3><div class="sub">${esc(YO.usuario)}</div>
+   <form id="fLogin" autocomplete="off" data-u="${esc(YO.uid)}"><div class="row"><label style="min-width:90px">Clave</label><input id="lgC" type="password" style="flex:1" autocomplete="current-password"></div>
+   ${DEMO?`<div style="font-size:12.5px;color:#a35d00">Demostración: la clave de escalafonista de G1 Edward Farías es ${DEMO_CLAVE}.</div>`:''}
    <button class="btn" type="submit" id="lgB">Entrar</button><span id="lgE" style="color:var(--bad);font-size:13.5px"></span></form>`);
 }
+function showLoginSuper(){
+  openDrawer(`<h3>Acceso del superusuario</h3>
+   <form id="fLogin" autocomplete="off" data-u="__super"><div class="row"><label style="min-width:90px">Clave</label><input id="lgC" type="password" style="flex:1" autocomplete="current-password"></div>
+   ${DEMO?`<div style="font-size:12.5px;color:#a35d00">Demostración: la clave del superusuario es ${DEMO_SUPER}.</div>`:''}
+   <button class="btn" type="submit" id="lgB">Entrar</button><span id="lgE" style="color:var(--bad);font-size:13.5px"></span></form>`);
+}
+/* ---- identificación del funcionario ---- */
+function showYo(){
+  if(YO){
+    openDrawer(`<h3>${esc(YO.usuario)}</h3><div class="sub">Identificado en este dispositivo.${YO.esc?' Habilitado como escalafonista.':''}</div>
+     <button class="btn" data-a2="mis">Mis solicitudes</button>${YO.esc&&!ED?'<button class="btn sec" data-a2="esc">Modo escalafonista</button>':''}<button class="btn sec" id="yoOut">Salir</button>`);
+    return;
+  }
+  openDrawer(`<h3>Identificarse</h3><div class="sub">Con su nombre y su PIN. Habilita solicitar y confirmar cambios de guardia${'' } y, si está habilitado, el modo escalafonista.</div>
+   <form id="fYo" autocomplete="off"><div class="row"><label style="min-width:90px">Funcionario</label><select id="yoU" style="flex:1" required><option value="">Elegir…</option>${knownStaff().map(p=>`<option value="${esc(p.id)}">${esc(gname(p))}</option>`).join('')}</select></div>
+   <div class="row"><label style="min-width:90px">PIN</label><input id="yoP" type="password" inputmode="numeric" maxlength="6" style="width:120px" required></div>
+   ${DEMO?`<div style="font-size:12.5px;color:#a35d00">Demostración: PIN ${DEMO_PIN} para cualquier funcionario con correo registrado.</div>`:''}
+   <button class="btn" type="submit">Identificarse</button><span id="yoE" style="color:var(--bad);font-size:13.5px"></span></form>
+   <div style="font-size:13px;margin-top:10px">¿Todavía no tiene PIN? <a href="#" data-a2="reg">Registrar mi correo</a> · <a href="#" data-a2="super">Acceso del superusuario</a></div>`);
+}
+function setYo(r){YO={uid:r.uid,usuario:r.usuario,pase:r.pase,esc:!!r.esEscalafonista};lsSet(LS_YO,YO)}
+function clearYo(){YO=null;try{localStorage.removeItem(LS_YO)}catch(e){}}
 const authOf=()=>ED?{clave:ED.clave,uid:ED.uid,super:ED.super}:{};
 async function login(sel,clave){
+  sel=sel||(YO&&YO.uid);
   const sup=sel==='__super', req={accion:'entrar',clave,uid:sup?'':sel,super:sup};
   const r=await call(req);
   if(!r) return false;
@@ -1024,35 +1064,39 @@ function logout(force){
 }
 
 /* ================= solicitudes de permuta ================= */
-let MS=null;   // sesión de «Mis solicitudes»: {uid,pin}
 const solTxt=o=>{const A=person(o.a)||{grado:'?',nombre:'?'},B=person(o.b)||{grado:'?',nombre:'?'};return `${gname(B)} cubre guardia del día ${o.x} a ${gname(A)}; ${gname(A)} devuelve guardia del día ${o.x} a ${gname(B)} el día ${o.y}.`};
 const mesTxt=k=>{const t=MESES[+k.slice(5)-1];return t[0].toUpperCase()+t.slice(1)+' '+k.slice(0,4)};
 function showPedir(){
+  if(!YO) return showYo();
   const L=sims(); if(!L.length) return;
-  openDrawer(`<h3>Solicitar aprobación</h3><div class="sub">Cada permuta la solicita quien cede la guardia, con su PIN. Después el compañero la confirma con su PIN en «Mis solicitudes», y por último la aprueba el escalafonista.</div>
-   ${L.map((s,i)=>{const A=person(s.a);return `<div class="grp"><div style="font-size:14px">${esc(solTxt(s))}</div>
-     <form class="row fPedir" data-i="${i}"><label>PIN de ${esc(gname(A))}</label><input type="password" inputmode="numeric" maxlength="6" class="pinIn" style="width:110px" required><button class="btn" type="submit" style="margin:0">Solicitar</button></form></div>`}).join('')}
-   ${DEMO?`<div style="font-size:12.5px;color:#a35d00">Demostración: todos los funcionarios con correo registrado tienen el PIN ${DEMO_PIN}.</div>`:''}`);
+  openDrawer(`<h3>Solicitar aprobación</h3><div class="sub">${esc(YO.usuario)}. Después de solicitar, el compañero la confirma en «Mis solicitudes» y por último la aprueba el escalafonista.</div>
+   ${L.map((s,i)=>{const mio=s.a===YO.uid||s.b===YO.uid,dep=!s.sol&&mio&&!!pvalida(vigenteCells(),staff(),s,nDays());
+     return `<div class="grp"><div style="font-size:14px">${esc(solTxt(s))}</div>
+     ${s.sol?'<span class="st ok">Solicitada</span> <span style="font-size:12.5px;color:#555">Se sigue en «Mis solicitudes».</span>'
+      :!mio?'<div style="font-size:12.5px;color:#a35d00">No lo incluye: no se puede solicitar.</div>'
+      :dep?'<div style="font-size:12.5px;color:#a35d00">Depende de otra permuta que todavía no está aprobada. Se podrá solicitar cuando se apruebe la anterior.</div>'
+      :`<button class="btn" data-pedir="${i}">Solicitar</button>`}</div>`}).join('')}`);
 }
 function solCard(o,uid,extra){
   const e=EST[o.estado]||[o.estado,'warn'];
+  const sol=person(o.solicitante||o.a);
   let acc='';
-  if(uid&&o.b===uid&&o.estado==='esperando') acc=`<button class="btn" data-sc="${o.id}" data-dec="aceptar">Confirmar</button><button class="btn sec" data-sc="${o.id}" data-dec="rechazar">Rechazar</button>`;
-  if(uid&&o.a===uid&&(o.estado==='esperando'||o.estado==='pendiente')) acc=`<button class="btn sec" data-scan="${o.id}">Cancelar solicitud</button>`;
-  return `<div class="grp"><div><span class="st ${e[1]}">${e[0]}</span> <small style="color:#666">${mesTxt(o.mes)} · ${esc(fmtFecha(o.creada))}</small></div><div style="font-size:14px;margin:4px 0">${esc(solTxt(o))}</div>${o.motivo?`<div style="font-size:12.5px;color:#666">${esc(o.motivo)}</div>`:''}${acc}${extra||''}</div>`;
+  if(uid&&confirmaQuien(o)===uid&&o.estado==='esperando') acc=`<button class="btn" data-sc="${o.id}" data-dec="aceptar">Confirmar</button><button class="btn sec" data-sc="${o.id}" data-dec="rechazar">Rechazar</button>`;
+  if(uid&&(o.solicitante||o.a)===uid&&(o.estado==='esperando'||o.estado==='pendiente')) acc=`<button class="btn sec" data-scan="${o.id}">Cancelar solicitud</button>`;
+  return `<div class="grp"><div><span class="st ${e[1]}">${e[0]}</span> <small style="color:#666">${mesTxt(o.mes)} · ${esc(fmtFecha(o.creada))}${sol?' · solicitada por '+esc(gname(sol)):''}</small></div><div style="font-size:14px;margin:4px 0">${esc(solTxt(o))}</div>${o.motivo?`<div style="font-size:12.5px;color:#666">${esc(o.motivo)}</div>`:''}${acc}${extra||''}</div>`;
 }
-function showMis(list){
-  if(!list){
-    openDrawer(`<h3>Mis solicitudes</h3><div class="sub">Solo las ven los dos funcionarios de cada permuta y los escalafonistas.</div>
-     <form id="fMis"><div class="row"><label style="min-width:90px">Funcionario</label><select id="msU" style="flex:1" required><option value="">Elegir…</option>${knownStaff().map(p=>`<option value="${esc(p.id)}" ${MS&&MS.uid===p.id?'selected':''}>${esc(gname(p))}</option>`).join('')}</select></div>
-     <div class="row"><label style="min-width:90px">PIN</label><input id="msP" type="password" inputmode="numeric" maxlength="6" style="width:120px" required></div>
-     ${DEMO?`<div style="font-size:12.5px;color:#a35d00">Demostración: PIN ${DEMO_PIN}.</div>`:''}<button class="btn" type="submit">Ver mis solicitudes</button><span id="msE" style="color:var(--bad);font-size:13.5px"></span></form>`);
-    return;
-  }
-  const P=knownStaff().find(p=>p.id===MS.uid);
-  openDrawer(`<h3>Mis solicitudes</h3><div class="sub">${P?esc(gname(P)):''} · <a href="#" id="msOut">Salir</a></div>${list.length?list.map(o=>solCard(o,MS.uid)).join(''):'<p>No hay solicitudes.</p>'}`);
+async function showMis(){
+  if(!YO) return showYo();
+  const r=await funcCall({accion:'misSolicitudes'}); if(!r) return;
+  const L=r.solicitudes||[], pend=L.filter(o=>o.estado==='esperando'&&confirmaQuien(o)===YO.uid).length;
+  openDrawer(`<h3>Mis solicitudes</h3><div class="sub">${esc(YO.usuario)}${pend?` · <b>${pend} esperan su confirmación</b>`:''}. Solo las ven los dos funcionarios de cada permuta y los escalafonistas.</div>${L.length?L.map(o=>solCard(o,YO.uid)).join(''):'<p>No hay solicitudes.</p>'}`);
 }
-async function funcCall(req){const r=await call(Object.assign({uid:MS.uid,pin:MS.pin},req));if(!r)return null;if(!r.ok){toast(r.error||'No se pudo');return null}return r}
+async function funcCall(req){
+  if(!YO) {showYo();return null}
+  const r=await call(Object.assign({pase:YO.pase},req)); if(!r) return null;
+  if(!r.ok){if(r.vencido){clearYo();render();toast(r.error);showYo();return null}toast(r.error||'No se pudo');return null}
+  return r;
+}
 function showSols(){
   const L=ED.sols||[], me=ED.uid, sup=ED.rol==='super';
   const pend=L.filter(o=>o.estado==='pendiente'),esp=L.filter(o=>o.estado==='esperando'),res=L.filter(o=>!['pendiente','esperando'].includes(o.estado)).slice(0,30);
@@ -1279,6 +1323,7 @@ document.getElementById('hint').addEventListener('click',e=>{
   if(k==='undo2') undo();
   if(k==='adm') showAdmin('esc');
   if(k==='mis') showMis();
+  if(k==='yo') showYo();
   if(k==='pedir') showPedir();
   if(k==='sols') showSols();
   if(k==='redo2') redo();
@@ -1300,19 +1345,15 @@ document.getElementById('grid').addEventListener('click',e=>{
 document.getElementById('dx').onclick=closeDrawer; bg.onclick=closeDrawer;
 let delArm=null;
 drawer.addEventListener('submit',async e=>{
-  if(e.target.classList.contains('fPedir')){e.preventDefault();const s=sims()[+e.target.dataset.i],pin=e.target.querySelector('.pinIn').value;if(!s)return;
-    const r=await call({accion:'solicitar',uid:s.a,pin,mes:CUR,a:s.a,x:s.x,b:s.b,y:s.y});if(!r)return;if(!r.ok)return toast(r.error||'No se pudo');
-    const B=person(s.b);SIM[CUR]=sims().filter(z=>z!==s);lsSet(LS_SIM,SIM);render();if(sims().length)showPedir();else closeDrawer();
-    return toast('Solicitud enviada. Falta que '+(B?gname(B):'el compañero')+' la confirme en «Mis solicitudes».')}
-  if(e.target.id==='fMis'){e.preventDefault();const u=document.getElementById('msU').value,p=document.getElementById('msP').value;if(!u)return;
-    const r=await call({accion:'misSolicitudes',uid:u,pin:p});if(!r)return;if(!r.ok){document.getElementById('msE').textContent=r.error;return}MS={uid:u,pin:p};return showMis(r.solicitudes)}
+  if(e.target.id==='fYo'){e.preventDefault();const u=document.getElementById('yoU').value,p=document.getElementById('yoP').value;if(!u)return;
+    const r=await call({accion:'identificar',uid:u,pin:p});if(!r)return;if(!r.ok){document.getElementById('yoE').textContent=r.error;return}
+    setYo(r);closeDrawer();render();return toast('Identificado: '+r.usuario)}
   if(e.target.id==='fDE'){e.preventDefault();const p=e.target.dataset.p,tx=document.getElementById('deT').value.trim();if(!tx)return;pushUndo();applyDE(p,+document.getElementById('deA').value,+document.getElementById('deB').value,tx);closeDrawer();render();return toast('Agregado a OBSERVACIONES')}
   if(e.target.id==='fAdd'){e.preventDefault();pushUndo();const n=document.getElementById('aN').value.trim();if(!n)return;
     const P={id:uid(),grado:String(Math.max(0,parseInt(document.getElementById('aG').value,10)||0)),nombre:n,cat:document.getElementById('aC').value,marca:''};
     ED.personal.staff.push(P);ED.personalDirty=true;render();showStaff();return toast(gname(P)+' agregado')}
   if(e.target.id!=='fLogin') return; e.preventDefault();
-  const u=document.getElementById('lgU').value, c=document.getElementById('lgC').value;
-  if(!u){document.getElementById('lgE').textContent='Elegir el nombre';return}
+  const u=e.target.dataset.u, c=document.getElementById('lgC').value;
   if(!c){document.getElementById('lgE').textContent='Ingresar la clave';return}
   await login(u,c);
 });
@@ -1321,9 +1362,14 @@ drawer.addEventListener('click',e=>{
   if(t.dataset.gd){e.preventDefault();return showDay(+t.dataset.gd)}
   if(t.dataset.pp){e.preventDefault();return showPerson(t.dataset.pp)}
   if(id==='okPub') return guardar(true);
-  if(id==='msOut'){e.preventDefault();MS=null;return showMis()}
-  if(t.dataset.sc){funcCall({accion:'confirmar',id:t.dataset.sc,decision:t.dataset.dec}).then(r=>{if(r){showMis(r.solicitudes);toast(t.dataset.dec==='aceptar'?'Confirmada: pasa al escalafonista':'Solicitud rechazada')}});return}
-  if(t.dataset.scan){funcCall({accion:'cancelar',id:t.dataset.scan}).then(r=>{if(r){showMis(r.solicitudes);toast('Solicitud cancelada')}});return}
+  if(id==='yoOut'){clearYo();sel=null;closeDrawer();render();return toast('Identificación cerrada en este dispositivo')}
+  if(t.dataset.a2){e.preventDefault();const k=t.dataset.a2;if(k==='mis')return showMis();if(k==='esc')return showLogin();if(k==='reg')return showRegistro();if(k==='super')return showLoginSuper()}
+  if(t.dataset.pedir!=null){const s2=sims()[+t.dataset.pedir];if(!s2)return;
+    funcCall({accion:'solicitar',mes:CUR,a:s2.a,x:s2.x,b:s2.b,y:s2.y}).then(r=>{if(!r)return;const otro=person(s2.a===YO.uid?s2.b:s2.a);
+      s2.sol=r.solicitudes&&r.solicitudes[0]?r.solicitudes[0].id:true;lsSet(LS_SIM,SIM);render();showPedir();
+      toast('Solicitud enviada. Falta que '+(otro?gname(otro):'el compañero')+' la confirme en «Mis solicitudes».')});return}
+  if(t.dataset.sc){funcCall({accion:'confirmar',id:t.dataset.sc,decision:t.dataset.dec}).then(r=>{if(r){showMis();toast(t.dataset.dec==='aceptar'?'Confirmada: pasa al escalafonista':'Solicitud rechazada')}});return}
+  if(t.dataset.scan){funcCall({accion:'cancelar',id:t.dataset.scan}).then(r=>{if(r){showMis();toast('Solicitud cancelada')}});return}
   if(t.dataset.ap||t.dataset.rz){const id2=t.dataset.ap||t.dataset.rz,mot=(document.querySelector(`[data-mot="${id2}"]`)||{}).value||'';
     call(Object.assign(authOf(),{accion:'resolver',id:id2,decision:t.dataset.ap?'aprobar':'rechazar',motivo:mot})).then(r=>{if(!r)return;if(r.solicitudes){applyMeta(r)}render();showSols();toast(r.ok?(t.dataset.ap?'Permuta aprobada: ya se ve en Consultar':'Solicitud rechazada'):(r.error||'No se pudo'))});return}
   if(t.dataset.pinop){admCall({accion:'pin',uid:t.dataset.pu,op:t.dataset.pinop}).then(r=>{if(r){showAdmin('cor');toast(t.dataset.pinop==='anular'?'PIN anulado':'PIN desbloqueado')}});return}
@@ -1385,6 +1431,7 @@ document.getElementById('ask').addEventListener('click',e=>{
 });
 document.getElementById('bAlert').onclick=showAlerts;
 document.getElementById('bMenu').onclick=showMenu;
+document.getElementById('bYo').onclick=showYo;
 document.getElementById('mes').addEventListener('change',e=>{if(!e.target.value)return;CUR=e.target.value;focus={p:null,d:null};sel=null;hideAsk();render()});
 let obsT=0;document.getElementById('obs').addEventListener('input',e=>{if(isEd()){if(Date.now()-obsT>1500)pushUndo();obsT=Date.now();M().obs=e.target.value;markDirty();renderHint()}});
 document.getElementById('buscar').addEventListener('change',e=>{gotoPerson(e.target.value);e.target.value=''});
@@ -1396,6 +1443,7 @@ let rw=wide();window.addEventListener('resize',()=>{if(wide()!==rw){rw=wide();re
 
 {const dn=document.getElementById('demoNote');if(dn&&DEMO){let off=false;try{off=sessionStorage.getItem('demoNoteOff')==='1'}catch(e){}dn.hidden=off;document.getElementById('demoX').onclick=()=>{dn.hidden=true;try{sessionStorage.setItem('demoNoteOff','1')}catch(e){}}}}
 async function init(){
+  YO=lsGet(LS_YO,null);
   loading=true; offline=false; SIM=lsGet(LS_SIM,{})||{};
   renderLegend(); render();
   try{const r=await api.leer(); if(!r||!r.ok) throw 0; PUB={meses:r.meses||{},formulario:r.formulario||''}; lsSet(LS_PUB,PUB)}
