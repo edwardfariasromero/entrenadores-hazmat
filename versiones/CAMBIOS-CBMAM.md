@@ -3,6 +3,9 @@
 Numeración: v0.x = versiones de prueba (antes de la entrega oficial al CBMAM). v1.0 = primera versión oficial.
 Cada versión se guarda como archivo propio en esta carpeta. El número aparece en la pantalla de inicio, en "Como funciona", en Créditos (Contato), en el asunto del correo de contacto y en la imagen para compartir.
 
+## Contador de visitas · 07/12/2026
+- Contador de visitas anónimo (GoatCounter, panel edwardfariasromero.goatcounter.com), sin cambiar el contenido ni la versión. Solo cuenta las aperturas desde el sitio.
+
 ## v0.10 · 21/11/2026
 Cambios traídos del entrenador de Uruguay (v0.16), para que Produtos Perigosos los revise:
 - Conquistas: 3 medallas por puntos (Bronze, Prata, Ouro) y 9 insignias (Olho clínico, Conhece o detector, Filtro certo, Comando da cena, Estudioso, Sangue-frio, Elite, Constância, Nível máximo). Tocar una conquista que falta muestra cómo obtenerla y lleva a las actividades.
