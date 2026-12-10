@@ -1,5 +1,16 @@
 # Entrenador de Materiales Peligrosos · Haz-Mat Uruguay
 
+## v0.29 · 10/12/2026
+- **Diseño nuevo** («señalética y GRE»): placa naranja ONU para puntos y niveles, pestaña de color por tema como en la GRE, encabezado rojo con cinta reflectiva y fondo asfalto. Tipografía Barlow embebida (funciona sin conexión). El diseño anterior queda listo para volver a él: `Entrenador-Materiales-Peligrosos-HazMat-UY_v0.29-diseno-clasico.html` (mismo contenido).
+- **Escenarios de los niveles 5 y 6 rehechos** (tras una revisión con criterios de diseño instruccional): cada uno tiene objetivo y «Lo que te llevas»; avanzan con novedades según tus decisiones, con pasos que aparecen solo si elegiste mal y un desenlace propio; lecturas de los medidores que cambian en cada partida; distractores más creíbles.
+- **Prueba de nivel**: elegir una opción de error crítico descuenta un acierto más.
+- **Minijuegos nuevos en el nivel 5**: Leer la escena (imagen generada con IA, marcar lo que informa sobre el peligro), Informe al hospital y Reloj de aire.
+- **Minijuegos nuevos en el nivel 6**: El viento cambia; Contener antes del arroyo (en tiempo real: cada equipo tarda en armar su recurso y el crudo avanza; con repetición de la jugada); Ronda de medición en el sótano (máximo 4 mediciones); Descontaminar según la exposición; y el Caso completo «Amoníaco en el puerto», en cuatro fases.
+- **Medición en la bodega rehecha**: el multigás con manguera mide desde la boca a varias alturas; el rescatista baja con el Pac 8000 de fosfina en el arnés (mide por difusión) y pasa las lecturas por radio en cada parada.
+- **psi y bar**: el Reloj de aire sale en psi (cilindro de 4500 psi, manómetro por fracciones) o en bar; alarma de reserva en 1/4 del cilindro. Actividad nueva «psi o bar» en el nivel 4 y tarjeta de repaso. Los manómetros del nivel 4 muestran las dos unidades.
+- **Descontaminación del personal**: nueva categoría «Descontaminación técnica en el corredor, y después retirar el EPP». Al EPP se lo descontamina, no se lo lava.
+- Los minijuegos nuevos no vuelven la pantalla arriba en cada toque. Correcciones de voseo.
+
 ## v0.28 · 27/11/2026
 - Preguntas repetidas: al volver a jugar una actividad ya no arranca con las últimas preguntas de la vez anterior, y las vistas más recientemente van al final. 20 preguntas nuevas en el nivel bonus (Signos +5, Detección o identificación +4, Descontaminación masiva +4, Escena del crimen +3, Convención +4).
 - Botón atrás del celular: vuelve a la pantalla anterior (actividad → nivel → inicio; primero cierra tarjetas y menú). En el inicio pide tocar dos veces para salir.
