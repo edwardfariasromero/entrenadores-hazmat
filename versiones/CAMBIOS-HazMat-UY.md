@@ -1,5 +1,11 @@
 # Entrenador de Materiales Peligrosos · Haz-Mat Uruguay
 
+## v0.30 · 10/12/2026
+- Glosario: «psi» y «bar», con la equivalencia (1 bar ≈ 14,5 psi), la cuenta rápida y la lectura del manómetro del ERA por fracciones.
+- Contener antes del arroyo: fondo aéreo generado con IA (calle con puente, boca de tormenta, salida del pluvial al arroyo y la rotura del oleoducto junto al cordón).
+- Opciones de respuesta reequilibradas en los escenarios y minijuegos de los niveles 5 y 6: la correcta ya no suele ser la más larga ni la más completa.
+- La versión con el diseño clásico queda en `Entrenador-Materiales-Peligrosos-HazMat-UY_v0.30-diseno-clasico.html`.
+
 ## v0.29 · 10/12/2026
 - **Diseño nuevo** («señalética y GRE»): placa naranja ONU para puntos y niveles, pestaña de color por tema como en la GRE, encabezado rojo con cinta reflectiva y fondo asfalto. Tipografía Barlow embebida (funciona sin conexión). El diseño anterior queda listo para volver a él: `Entrenador-Materiales-Peligrosos-HazMat-UY_v0.29-diseno-clasico.html` (mismo contenido).
 - **Escenarios de los niveles 5 y 6 rehechos** (tras una revisión con criterios de diseño instruccional): cada uno tiene objetivo y «Lo que te llevas»; avanzan con novedades según tus decisiones, con pasos que aparecen solo si elegiste mal y un desenlace propio; lecturas de los medidores que cambian en cada partida; distractores más creíbles.
