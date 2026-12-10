@@ -1,5 +1,16 @@
 # Entrenador de Materiales Peligrosos · Haz-Mat Uruguay
 
+## v0.31 · 10/12/2026
+- Encabezado en el celular: el cartel de puntos ya no tapa el título. En pantallas angostas, «Materiales Peligrosos» pasa a dos líneas y la versión queda debajo (diseño nuevo y clásico).
+- Nivel 2: minijuego nuevo **Buscar en la GRE**. Tres situaciones por partida: tocar en el panel del autotanque el número que se busca, encontrar el producto en las páginas amarillas (por número) o azules (por nombre, con la carta de porte cuando el panel no se lee), decidir entre la guía y la Tabla 1 según el resaltado, y leer en la guía la distancia que corresponde (aislamiento inmediato, derrame o incendio). Índice y guías extractados de la GRE 2024 (guías 115, 125, 128, 137 y 154).
+- Nivel 3: actividad nueva **Peligros que no se sienten** (mezclas de lavandina con amoníaco o con ácido en viviendas, óxido de etileno y el olor que no avisa, asfixiantes simples y químicos, ácido fluorhídrico y álcalis que duelen poco al principio).
+- Nivel 3: clasificación nueva **¿Ácido o álcali?** (productos de viviendas, obras e industrias, y cómo se ve la lesión en la piel).
+- Nivel 5: minijuego nuevo **Separar bultos incompatibles**: siete bultos de un camión de reparto volcado en tres sectores; la clase del rótulo no alcanza (ácido, álcali e hipoclorito son de clase 8).
+- Tarjetas nuevas: Buscar en la GRE, El olor no avisa, Mezclas en la vivienda, Ácido o álcali, Ácido fluorhídrico (HF), Derivar a salud (con el CIAT, teléfono 1722, las 24 horas) y Bultos incompatibles. «Informe al hospital» lleva a la tarjeta «Derivar a salud».
+- Glosario: asfixiante simple, asfixiante químico y umbral de olor.
+- Todas las actividades nuevas tienen objetivo y «Lo que te llevas»; en las preguntas nuevas, la opción correcta no es la más larga.
+- La versión con el diseño clásico queda en `Entrenador-Materiales-Peligrosos-HazMat-UY_v0.31-diseno-clasico.html`.
+
 ## v0.30 · 10/12/2026
 - Glosario: «psi» y «bar», con la equivalencia (1 bar ≈ 14,5 psi), la cuenta rápida y la lectura del manómetro del ERA por fracciones.
 - Contener antes del arroyo: fondo aéreo generado con IA (calle con puente, boca de tormenta, salida del pluvial al arroyo y la rotura del oleoducto junto al cordón).
