@@ -10,6 +10,7 @@
 - **psi y bar**: el Reloj de aire sale en psi (cilindro de 4500 psi, manómetro por fracciones) o en bar; alarma de reserva en 1/4 del cilindro. Actividad nueva «psi o bar» en el nivel 4 y tarjeta de repaso. Los manómetros del nivel 4 muestran las dos unidades.
 - **Descontaminación del personal**: nueva categoría «Descontaminación técnica en el corredor, y después retirar el EPP». Al EPP se lo descontamina, no se lo lava.
 - Los minijuegos nuevos no vuelven la pantalla arriba en cada toque. Correcciones de voseo.
+- Corrección publicada el mismo día, sin cambiar el número de versión: en «psi o bar», la pregunta «¿Quién tiene más aire?» se delataba porque solo la respuesta correcta traía la equivalencia. Ahora las cuatro opciones tienen la misma forma (la conversión va en la explicación) y a veces la respuesta es «los dos tienen lo mismo».
 
 ## v0.28 · 27/11/2026
 - Preguntas repetidas: al volver a jugar una actividad ya no arranca con las últimas preguntas de la vez anterior, y las vistas más recientemente van al final. 20 preguntas nuevas en el nivel bonus (Signos +5, Detección o identificación +4, Descontaminación masiva +4, Escena del crimen +3, Convención +4).
