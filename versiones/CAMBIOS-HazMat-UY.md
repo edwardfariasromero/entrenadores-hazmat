@@ -1,5 +1,9 @@
 # Entrenador de Materiales Peligrosos · Haz-Mat Uruguay
 
+## v0.33.1 · 11/12/2026
+- SEMIDIOS: el test de conocimientos al 100 % ahora se reconoce aunque un resultado viejo (de cuando el test tenía otra cantidad de preguntas) tenga más aciertos guardados. En el modo revisión, sacar 100 % en la prueba del nivel bonus o en el test muestra la foto de SEMIDIOS como vista previa, sin guardar nada.
+- La barra de arriba muestra «v0.33.1»: si muestra otra versión, el navegador tiene la anterior guardada y hay que recargar.
+
 ## v0.33 · 11/12/2026
 - **Logro secreto «SEMIDIOS»**: se gana con la prueba del nivel bonus al 100 % y el test de conocimientos al 100 % (no hace falta que sea en el primer intento ni tener cada actividad del bonus al 100 %). No aparece en Logros hasta ganarlo. Se entrega al terminar con 100 % el test o la prueba del nivel bonus: quien ya tenía todo eso de antes lo gana al volver a hacer la prueba y sacar 100 %. Al ganarlo se abre la foto del bombero con ERA, con el laurel de cinta roja como ícono; la foto se vuelve a abrir al tocar el logro.
   - Código de logros y ranking: SEMIDIOS ocupa un bit nuevo. Los códigos viejos siguen valiendo; con SEMIDIOS el código pasa a 5 caracteres. El ranking muestra SEMIDIOS solo a quien lo tiene y lo cuenta aparte («12/12 logros + SEMIDIOS»).

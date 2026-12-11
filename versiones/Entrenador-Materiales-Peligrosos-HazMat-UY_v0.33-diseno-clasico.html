@@ -2428,7 +2428,7 @@ function bonusFull(){const B=LEVELS[MAINLV];if(!B)return false;const t=S.test[B.
    El logro se entrega solo al terminar una prueba o una actividad del nivel bonus con 100 %, o el test con 100 % (SEMIARM):
    quien ya tenía todo lo gana al volver a hacer la prueba y sacar 100 %. */
 let SEMIARM=false;
-function ktBest100(){const k=S.kt;return !!(k&&k.tries&&k.best===100);}
+function ktBest100(){const k=S.kt;return !!(k&&k.tries&&(k.best>=100||k.p100||k.last===100||k.first===100));}
 function semiOk(){return ktBest100()&&bonusFull();}
 /* lista que se muestra: el logro secreto solo si está ganado; en el modo revisión, todos encendidos */
 function achShown(){const L=achList();if(S.rev)return L.map(a=>Object.assign({},a,{ok:true,left:0}));return L.filter(a=>!a.secret||a.ok);}
@@ -2904,7 +2904,7 @@ LEVELS[5].acts.push("err","ly1");
 
 /* ================= ESTADO ================= */
 const EQIMG=new Set(["rki","gmi","pac_cl2","pac_nh3","pac_ph3","radeye","idf","pm1703","dmc"]);
-const VER="v0.33",VDATE="11/12/2026",KEY="hazmat_uy_entrenador_v1",CARDCAP=20;
+const VER="v0.33.1",VDATE="11/12/2026",KEY="hazmat_uy_entrenador_v1",CARDCAP=20;
 let S;
 function blank(){return {name:"",theme:"dark",act:{},test:{},lock:{},cards:{},cpts:0};}
 try{S=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){S=blank();}
@@ -3410,7 +3410,7 @@ function test(n,res){
  GLOFF=true;resClear();
  runQuiz({title:"Prueba del "+lvName(n).toLowerCase(),items:res?res.items:testItems(n),key:"t:"+n,resume:res,onExit:()=>level(n),onEnd:(ok,total,miss)=>{
   const p=ok/total;
-  if(S.rev){view(`<div class="card center">${p>=.8?`<div class="fogo">${ICO.flame}${CHEER}</div>`:`<h2>Todavía no</h2>`}<div class="big">${Math.round(p*100)} %</div><div class="mut">${ok} de ${total} aciertos</div><p class="mut" style="margin-top:10px">Modo revisión: este resultado no se registró.</p></div>${missHTML(miss)}<div class="row"><button class="btn" id="bl">Volver al nivel ${n}</button></div>`);$("#bl").onclick=()=>level(n);return;}
+  if(S.rev){view(`<div class="card center">${p>=.8?`<div class="fogo">${ICO.flame}${CHEER}</div>`:`<h2>Todavía no</h2>`}<div class="big">${Math.round(p*100)} %</div><div class="mut">${ok} de ${total} aciertos</div><p class="mut" style="margin-top:10px">Modo revisión: este resultado no se registró.</p></div>${missHTML(miss)}<div class="row"><button class="btn" id="bl">Volver al nivel ${n}</button></div>`);$("#bl").onclick=()=>level(n);if(p>=1&&n>MAINLV)setTimeout(()=>semiPop(true),600);return;}
   const t=S.test[n]||{passed:false,best:0,tries:0},was=t.passed;
   t.tries++;if(p>t.best)t.best=p;
   const pass=p>=.8;if(pass)t.passed=true;else if(!was)S.lock[n]=true;
@@ -3446,10 +3446,10 @@ function ktestRun(){
  const items=shuffle(KTEST.q.map((x,i)=>i)).map(i=>{const x=KTEST.q[i];return {q:x.q,opts:shuffle(x.o.slice()),ans:x.o[0],e:x.e,c:x.c,g2:x.g2};});
  runQuiz({title:"Test de conocimientos",tp:"gen",items,onExit:ktest,onEnd:(ok,total,miss)=>{
   GLOFF=false;const p=Math.round(100*ok/total);
-  if(S.rev){view(`<div class="card center"><h2>Test de conocimientos</h2><div class="big">${p} %</div><div class="mut">${ok} de ${total} aciertos</div><p class="mut" style="margin-top:10px">Modo revisión: este resultado no se registró.</p></div>${missHTML(miss)}<div class="row"><button class="btn" id="bk">Volver</button></div>`);$("#bk").onclick=ktest;return;}
+  if(S.rev){view(`<div class="card center"><h2>Test de conocimientos</h2><div class="big">${p} %</div><div class="mut">${ok} de ${total} aciertos</div><p class="mut" style="margin-top:10px">Modo revisión: este resultado no se registró.</p></div>${missHTML(miss)}<div class="row"><button class="btn" id="bk">Volver</button></div>`);$("#bk").onclick=ktest;if(p===100)setTimeout(()=>semiPop(true),600);return;}
   const k=S.kt||{tries:0,best:0,bestOk:0};
   if(k.first==null)k.first=k.tries===0?p:(k.tries===1?k.last:-1);
-  k.tries++;k.last=p;k.lastOk=ok;k.lastTot=total;k.lastDay=dayNum();if(ok>(k.bestOk||0)){k.bestOk=ok;k.best=p;}S.kt=k;save();hud();if(p===100)SEMIARM=true;setTimeout(achCheck,300);
+  k.tries++;k.last=p;k.lastOk=ok;k.lastTot=total;k.lastDay=dayNum();if(ok>(k.bestOk||0)){k.bestOk=ok;k.best=p;}if(p===100)k.p100=1;S.kt=k;save();hud();if(p===100)SEMIARM=true;setTimeout(achCheck,300);
   ktestShare(miss);
  }});
 }
