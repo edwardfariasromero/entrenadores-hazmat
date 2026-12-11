@@ -1,5 +1,22 @@
 # Entrenador de Materiales Peligrosos · Haz-Mat Uruguay
 
+## v0.33 · 11/12/2026
+- **Logro secreto «SEMIDIOS»**: se gana con el nivel bonus al 100 % (todas sus actividades con 3 estrellas y su prueba al 100 %) y el test de conocimientos al 100 % (no hace falta que sea en el primer intento). No aparece en Logros hasta ganarlo. Se entrega al terminar con 100 % el test, la prueba o una actividad del nivel bonus: quien ya tenía todo eso de antes lo gana al volver a hacer la prueba y sacar 100 %. Al ganarlo se abre la foto del bombero con ERA, con el laurel de cinta roja como ícono; la foto se vuelve a abrir al tocar el logro.
+  - Código de logros y ranking: SEMIDIOS ocupa un bit nuevo. Los códigos viejos siguen valiendo; con SEMIDIOS el código pasa a 5 caracteres. El ranking muestra SEMIDIOS solo a quien lo tiene y lo cuenta aparte («12/12 logros + SEMIDIOS»).
+- **Modo revisión**: además de «Verificar», se activa desde el menú ☰ › Modo revisión. Con el modo activo se ven todos los niveles, actividades y logros encendidos, también SEMIDIOS con su foto, sin guardar nada (corregido: el test de conocimientos guardaba el resultado en modo revisión).
+- **Botón atrás del celular**: dentro de una actividad, el primer toque avisa y el segundo sale; también cierra la foto de SEMIDIOS y las ayudas del glosario. En el inicio, dos toques para salir.
+- **Minijuegos nuevos**
+  - Nivel 5 · «Cuneta y alcantarilla»: un producto corre por la cuneta hacia la alcantarilla y la cañada. Se elige el EPP y, para dos equipos, el punto (también tocando el plano) y la técnica; varias técnicas en cada punto. Cambian el producto (nafta, gasoil, soda cáustica en solución, metanol), el frente y su velocidad.
+  - Nivel 5 · «Asignar la dotación»: tres intervenciones (8, 10 y 6 bomberos) para repartir en las tareas de los primeros minutos.
+  - Nivel 5 · «Armar la línea de descontaminación»: lugar del corredor (los lugares cambian de número en cada intento), orden de las estaciones (puntúa cada paso bien encadenado) y materiales.
+  - Nivel 5 · «Informe por radio»: primer informe a la Central, con distractores concretos (número de móvil o kilómetro cambiados, panel invertido, distancia equivocada).
+  - Nivel 6 · «Encontrar los errores en la escena»: simulacro en una playa de maniobras; como evaluador, se revisa la escena. 10 elementos con nombres neutros, 5 mal en cada intento; marcar algo que está bien resta.
+- **Escenarios largos (12 decisiones)** con ramas, consecuencias y **debriefing** final:
+  - Nivel 5 · «Cisterna en la ruta: de la llegada al cierre» (nafta, guía 128).
+  - Nivel 6 · «Cloro en la planta de agua, de noche» (cloro, guía 124, Tabla 1 y Tabla 3; aire en psi; el viento cambia; refugio en el lugar).
+- **Auditoría GUIDE aplicada** a todo lo nuevo: viento y barrio coherentes en el cloro, corredor y LEL antes de la válvula en la cisterna, objetivos que no dan la respuesta, opciones correctas que no se destacan por largo, etiquetas que no delatan.
+- La versión con el diseño clásico queda en `Entrenador-Materiales-Peligrosos-HazMat-UY_v0.33-diseno-clasico.html`.
+
 ## v0.32 · 11/12/2026
 - **Pantallas angostas (celular)**: revisadas todas las actividades a 320, 360 y 390 px de ancho. Arreglado: la pantalla del multigás (RKI y GMI) cortaba los números a la derecha; la tabla del Reloj de aire; la tabla de lecturas del sótano (columna LEL); las pestañas de la GRE; los botones «Sin alarma / A1 / A2» del Pac 8000. Los textos largos de las opciones ya no se salen del recuadro.
 - **Reloj de aire rehecho**: en cada intento cambian la presión de entrada, el consumo, la distancia de salida (crece a medida que el equipo avanza) y el momento en que aparece la víctima. Al empezar y al encontrar a la víctima hay que calcular la presión mínima para salir, descontaminarse y terminar sobre la reserva, con la cuenta explicada. En cada vuelta se decide seguir o salir; a veces lo correcto es salir sin la víctima y dejarla al relevo. Resultado sobre 5, con el registro de las decisiones.
