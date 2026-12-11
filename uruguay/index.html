@@ -2560,20 +2560,21 @@ IMG.semi_foto="data:image/webp;base64,UklGRirmAABXRUJQVlA4IB7mAACQxQOdASqAAoACPm
 function ktFirst100(){const k=S.kt;if(!k||!k.tries)return false;if(k.first!=null)return k.first===100;return k.tries===1&&k.best===100;}
 /* Nivel bonus al 100 %: todas sus actividades al 100 % (3 estrellas) y la prueba del nivel bonus con 100 %. */
 /* Cambio de Edward (11/12): cuenta la prueba del nivel bonus al 100 %; no se exige cada actividad al 100 %. */
-function bonusFull(){const B=LEVELS[MAINLV];if(!B)return false;const t=S.test[B.n];return !!t&&t.best>=1;}
+function bonusFull(){const B=LEVELS[MAINLV];if(!B||!B.acts.length)return false;const t=S.test[B.n];return B.acts.every(id=>S.act[id]&&S.act[id].best>=1)&&!!t&&t.best>=1;}
 /* Desde el cambio de Edward (11/12): alcanza con tener el test de conocimientos al 100 % (mejor resultado).
    El logro se entrega solo al terminar una prueba o una actividad del nivel bonus con 100 %, o el test con 100 % (SEMIARM):
    quien ya tenía todo lo gana al volver a hacer la prueba y sacar 100 %. */
 let SEMIARM=false;
 function ktBest100(){const k=S.kt;return !!(k&&k.tries&&(k.best>=100||k.p100||k.last===100||k.first===100));}
-function semiOk(){return ktBest100()&&bonusFull();}
+/* Condición de Edward (11/12, aclarada): todas las actividades del nivel bonus al 100 % y la prueba final del nivel bonus al 100 %. El test de conocimientos NO cuenta. */
+function semiOk(){return bonusFull();}
 /* lista que se muestra: el logro secreto solo si está ganado; en el modo revisión, todos encendidos */
 function achShown(){const L=achList();if(S.rev)return L.map(a=>Object.assign({},a,{ok:true,left:0}));return L.filter(a=>!a.secret||a.ok);}
 function semiPop(nuevo){
  let z=document.getElementById("semi");if(z)z.remove();
  z=document.createElement("div");z.id="semi";z.className="semi";z.setAttribute("role","dialog");z.setAttribute("aria-modal","true");z.setAttribute("aria-label","Logro secreto SEMIDIOS");
  z.innerHTML=`${V33CSS}<div class="sb"><img class="lau" src="${IMG.ach_semidios}" alt=""><div class="sk">${nuevo?"LOGRO SECRETO DESBLOQUEADO":"LOGRO SECRETO"}</div><h2>SEMIDIOS</h2>
- <p>Prueba del nivel bonus al 100 % y test de conocimientos al 100 %.</p>
+ <p>Actividades y prueba final del nivel bonus, todas al 100 %.</p>
  <img class="ph" src="${IMG.semi_foto}" alt="Bombero con el equipo de respiración autónoma, sentado y abrazado a su cilindro, mientras un camarada le sostiene la máscara después de una intervención">
  ${S.rev&&!semiOk()?`<p style="color:#ffc21a">Vista del modo revisión: este logro no está ganado.</p>`:""}
  <button id="semix">Cerrar</button></div>`;
@@ -3041,7 +3042,7 @@ LEVELS[5].acts.push("err","ly1");
 
 /* ================= ESTADO ================= */
 const EQIMG=new Set(["rki","gmi","pac_cl2","pac_nh3","pac_ph3","radeye","idf","pm1703","dmc"]);
-const VER="v0.33.1",VDATE="11/12/2026",KEY="hazmat_uy_entrenador_v1",CARDCAP=20;
+const VER="v0.33.2",VDATE="11/12/2026",KEY="hazmat_uy_entrenador_v1",CARDCAP=20;
 let S;
 function blank(){return {name:"",theme:"dark",act:{},test:{},lock:{},cards:{},cpts:0};}
 try{S=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){S=blank();}
@@ -3155,7 +3156,7 @@ function achList(){
   {id:"constancia",g:"Insignias",ic:"cal",col:"#5aa2ff",t:"Constancia",d:"Entrenar en 5 días distintos",ok:(S.days||[]).length>=5,left:5-(S.days||[]).length},
   {id:"la312",g:"Insignias",ic:"truck",col:"#e3241b",t:"La 312",d:"Llegar a la pantalla final",ok:allDone()},
   {id:"maquina",g:"Insignias",ic:"skull",img:"ach_maquina",col:"#ffc21a",t:"¡Qué máquina!",d:"Completar todos los niveles, hacer el test de conocimientos y enviar tu puntaje al ranking",ok:allDone()&&!!(S.kt&&S.kt.tries)&&!!S.rk},
-  {id:"semidios",g:"Insignias",secret:1,img:"ach_semidios",col:"#ffc21a",t:"SEMIDIOS",d:"Logro secreto: prueba del nivel bonus al 100 % y test de conocimientos al 100 %",ok:semiOk()}
+  {id:"semidios",g:"Insignias",secret:1,img:"ach_semidios",col:"#ffc21a",t:"SEMIDIOS",d:"Logro secreto: actividades y prueba final del nivel bonus, todas al 100 %",ok:semiOk()}
  ];
  return L;
 }
@@ -3470,7 +3471,7 @@ function play0(id,res){GLOFF=false;resClear();
   const p=x&&x.crit?0:ok/total,st=starsFor(p),r=S.act[id]||{best:0,stars:0,pts:0,plays:0};
   const prevStars=r.stars,pts=Math.round(p*100)*A.lv,gain=Math.max(0,pts-r.pts);
   r.plays++;if(p>r.best)r.best=p;if(st>r.stars)r.stars=st;if(pts>r.pts)r.pts=pts;if(A.type==="scn"&&!(x&&x.crit))r.clean=true;{const dd=new Date(),k=dd.getFullYear()+"-"+(dd.getMonth()+1)+"-"+dd.getDate();S.days=S.days||[];if(!S.days.includes(k))S.days.push(k);}
-  S.act[id]=r;if(S.lock[A.lv])delete S.lock[A.lv];save();hud();
+  S.act[id]=r;if(S.lock[A.lv])delete S.lock[A.lv];save();hud();if(p>=1&&A.lv>MAINLV)SEMIARM=true;
   actResult(id,{p,st,ok,total,miss,gain,newStars:st>prevStars,crit:x&&x.crit});achCheck();
  };
  if(A.type==="ord")return runOrder(id,end,()=>level(A.lv));
@@ -3583,10 +3584,10 @@ function ktestRun(){
  const items=shuffle(KTEST.q.map((x,i)=>i)).map(i=>{const x=KTEST.q[i];return {q:x.q,opts:shuffle(x.o.slice()),ans:x.o[0],e:x.e,c:x.c,g2:x.g2};});
  runQuiz({title:"Test de conocimientos",tp:"gen",items,onExit:ktest,onEnd:(ok,total,miss)=>{
   GLOFF=false;const p=Math.round(100*ok/total);
-  if(S.rev){view(`<div class="card center"><h2>Test de conocimientos</h2><div class="big">${p} %</div><div class="mut">${ok} de ${total} aciertos</div><p class="mut" style="margin-top:10px">Modo revisión: este resultado no se registró.</p></div>${missHTML(miss)}<div class="row"><button class="btn" id="bk">Volver</button></div>`);$("#bk").onclick=ktest;if(p===100)setTimeout(()=>semiPop(true),600);return;}
+  if(S.rev){view(`<div class="card center"><h2>Test de conocimientos</h2><div class="big">${p} %</div><div class="mut">${ok} de ${total} aciertos</div><p class="mut" style="margin-top:10px">Modo revisión: este resultado no se registró.</p></div>${missHTML(miss)}<div class="row"><button class="btn" id="bk">Volver</button></div>`);$("#bk").onclick=ktest;return;}
   const k=S.kt||{tries:0,best:0,bestOk:0};
   if(k.first==null)k.first=k.tries===0?p:(k.tries===1?k.last:-1);
-  k.tries++;k.last=p;k.lastOk=ok;k.lastTot=total;k.lastDay=dayNum();if(ok>(k.bestOk||0)){k.bestOk=ok;k.best=p;}if(p===100)k.p100=1;S.kt=k;save();hud();if(p===100)SEMIARM=true;setTimeout(achCheck,300);
+  k.tries++;k.last=p;k.lastOk=ok;k.lastTot=total;k.lastDay=dayNum();if(ok>(k.bestOk||0)){k.bestOk=ok;k.best=p;}if(p===100)k.p100=1;S.kt=k;save();hud();setTimeout(achCheck,300);
   ktestShare(miss);
  }});
 }

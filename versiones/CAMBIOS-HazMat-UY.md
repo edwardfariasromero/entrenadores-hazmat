@@ -1,5 +1,9 @@
 # Entrenador de Materiales Peligrosos · Haz-Mat Uruguay
 
+## v0.33.2 · 11/12/2026
+- **SEMIDIOS, condición aclarada por Edward**: todas las actividades del nivel bonus al 100 % y la prueba final del nivel bonus al 100 %. El test de conocimientos no cuenta (había quedado por un error de interpretación). Quien ya tenía todo eso lo gana al volver a hacer la prueba del bonus y sacar 100 %. En el modo revisión, sacar 100 % en la prueba del bonus muestra la foto como vista previa, sin guardar.
+- La barra de arriba muestra «v0.33.2».
+
 ## v0.33.1 · 11/12/2026
 - SEMIDIOS: el test de conocimientos al 100 % ahora se reconoce aunque un resultado viejo (de cuando el test tenía otra cantidad de preguntas) tenga más aciertos guardados. En el modo revisión, sacar 100 % en la prueba del nivel bonus o en el test muestra la foto de SEMIDIOS como vista previa, sin guardar nada.
 - La barra de arriba muestra «v0.33.1»: si muestra otra versión, el navegador tiene la anterior guardada y hay que recargar.
