@@ -2559,7 +2559,8 @@ IMG.semi_foto="data:image/webp;base64,UklGRirmAABXRUJQVlA4IB7mAACQxQOdASqAAoACPm
    saber cuál fue el primero, y no cuenta. */
 function ktFirst100(){const k=S.kt;if(!k||!k.tries)return false;if(k.first!=null)return k.first===100;return k.tries===1&&k.best===100;}
 /* Nivel bonus al 100 %: todas sus actividades al 100 % (3 estrellas) y la prueba del nivel bonus con 100 %. */
-function bonusFull(){const B=LEVELS[MAINLV];if(!B||!B.acts.length)return false;const t=S.test[B.n];return B.acts.every(id=>S.act[id]&&S.act[id].best>=1)&&!!t&&t.best>=1;}
+/* Cambio de Edward (11/12): cuenta la prueba del nivel bonus al 100 %; no se exige cada actividad al 100 %. */
+function bonusFull(){const B=LEVELS[MAINLV];if(!B)return false;const t=S.test[B.n];return !!t&&t.best>=1;}
 /* Desde el cambio de Edward (11/12): alcanza con tener el test de conocimientos al 100 % (mejor resultado).
    El logro se entrega solo al terminar una prueba o una actividad del nivel bonus con 100 %, o el test con 100 % (SEMIARM):
    quien ya tenía todo lo gana al volver a hacer la prueba y sacar 100 %. */
@@ -2572,7 +2573,7 @@ function semiPop(nuevo){
  let z=document.getElementById("semi");if(z)z.remove();
  z=document.createElement("div");z.id="semi";z.className="semi";z.setAttribute("role","dialog");z.setAttribute("aria-modal","true");z.setAttribute("aria-label","Logro secreto SEMIDIOS");
  z.innerHTML=`${V33CSS}<div class="sb"><img class="lau" src="${IMG.ach_semidios}" alt=""><div class="sk">${nuevo?"LOGRO SECRETO DESBLOQUEADO":"LOGRO SECRETO"}</div><h2>SEMIDIOS</h2>
- <p>Nivel bonus al 100 % y test de conocimientos al 100 %.</p>
+ <p>Prueba del nivel bonus al 100 % y test de conocimientos al 100 %.</p>
  <img class="ph" src="${IMG.semi_foto}" alt="Bombero con el equipo de respiración autónoma, sentado y abrazado a su cilindro, mientras un camarada le sostiene la máscara después de una intervención">
  ${S.rev&&!semiOk()?`<p style="color:#ffc21a">Vista del modo revisión: este logro no está ganado.</p>`:""}
  <button id="semix">Cerrar</button></div>`;
@@ -3154,7 +3155,7 @@ function achList(){
   {id:"constancia",g:"Insignias",ic:"cal",col:"#5aa2ff",t:"Constancia",d:"Entrenar en 5 días distintos",ok:(S.days||[]).length>=5,left:5-(S.days||[]).length},
   {id:"la312",g:"Insignias",ic:"truck",col:"#e3241b",t:"La 312",d:"Llegar a la pantalla final",ok:allDone()},
   {id:"maquina",g:"Insignias",ic:"skull",img:"ach_maquina",col:"#ffc21a",t:"¡Qué máquina!",d:"Completar todos los niveles, hacer el test de conocimientos y enviar tu puntaje al ranking",ok:allDone()&&!!(S.kt&&S.kt.tries)&&!!S.rk},
-  {id:"semidios",g:"Insignias",secret:1,img:"ach_semidios",col:"#ffc21a",t:"SEMIDIOS",d:"Logro secreto: nivel bonus al 100 % y test de conocimientos al 100 %",ok:semiOk()}
+  {id:"semidios",g:"Insignias",secret:1,img:"ach_semidios",col:"#ffc21a",t:"SEMIDIOS",d:"Logro secreto: prueba del nivel bonus al 100 % y test de conocimientos al 100 %",ok:semiOk()}
  ];
  return L;
 }
@@ -3469,7 +3470,7 @@ function play0(id,res){GLOFF=false;resClear();
   const p=x&&x.crit?0:ok/total,st=starsFor(p),r=S.act[id]||{best:0,stars:0,pts:0,plays:0};
   const prevStars=r.stars,pts=Math.round(p*100)*A.lv,gain=Math.max(0,pts-r.pts);
   r.plays++;if(p>r.best)r.best=p;if(st>r.stars)r.stars=st;if(pts>r.pts)r.pts=pts;if(A.type==="scn"&&!(x&&x.crit))r.clean=true;{const dd=new Date(),k=dd.getFullYear()+"-"+(dd.getMonth()+1)+"-"+dd.getDate();S.days=S.days||[];if(!S.days.includes(k))S.days.push(k);}
-  S.act[id]=r;if(S.lock[A.lv])delete S.lock[A.lv];save();hud();if(p>=1&&A.lv>MAINLV)SEMIARM=true;
+  S.act[id]=r;if(S.lock[A.lv])delete S.lock[A.lv];save();hud();
   actResult(id,{p,st,ok,total,miss,gain,newStars:st>prevStars,crit:x&&x.crit});achCheck();
  };
  if(A.type==="ord")return runOrder(id,end,()=>level(A.lv));
