@@ -2564,7 +2564,7 @@ function bonusFull(){const B=LEVELS[MAINLV];if(!B||!B.acts.length)return false;c
 /* Desde el cambio de Edward (11/12): alcanza con tener el test de conocimientos al 100 % (mejor resultado).
    El logro se entrega solo al terminar una prueba o una actividad del nivel bonus con 100 %, o el test con 100 % (SEMIARM):
    quien ya tenía todo lo gana al volver a hacer la prueba y sacar 100 %. */
-let SEMIARM=false;
+let SEMIARM=false,SEMIPEND=false;
 function ktBest100(){const k=S.kt;return !!(k&&k.tries&&(k.best>=100||k.p100||k.last===100||k.first===100));}
 /* Condición de Edward (11/12, aclarada): todas las actividades del nivel bonus al 100 % y la prueba final del nivel bonus al 100 %. El test de conocimientos NO cuenta. */
 function semiOk(){return bonusFull();}
@@ -3042,7 +3042,7 @@ LEVELS[5].acts.push("err","ly1");
 
 /* ================= ESTADO ================= */
 const EQIMG=new Set(["rki","gmi","pac_cl2","pac_nh3","pac_ph3","radeye","idf","pm1703","dmc"]);
-const VER="v0.33.2",VDATE="11/12/2026",KEY="hazmat_uy_entrenador_v1",CARDCAP=20;
+const VER="v0.33.3",VDATE="11/12/2026",KEY="hazmat_uy_entrenador_v1",CARDCAP=20;
 let S;
 function blank(){return {name:"",theme:"dark",act:{},test:{},lock:{},cards:{},cpts:0};}
 try{S=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){S=blank();}
@@ -3105,7 +3105,7 @@ $("#mnu").innerHTML=ICO.menu;$("#mnu").onclick=menuOpen;
 $("#thm").onclick=()=>{S.theme=S.theme==="dark"?"light":"dark";save();applyTheme();};
 $("#hdimg").src=IMG.e_hm;$("#hdimg").onclick=()=>S.name&&home();$("#hdtt").onclick=()=>S.name&&home();
 let TIMERS=[];function clearT(){TIMERS.forEach(clearTimeout);TIMERS=[];}
-function view(h){window.__home=false;window.__lvl=null;{const t=document.getElementById("gtip");if(t)t.remove();const z=document.getElementById("zoom");if(z)z.remove();const cp=document.getElementById("cpop");if(cp)cp.remove();}clearT();app.innerHTML=h;window.scrollTo(0,0);}
+function view(h){window.__home=false;window.__lvl=null;{const t=document.getElementById("gtip");if(t)t.remove();const z=document.getElementById("zoom");if(z)z.remove();const cp=document.getElementById("cpop");if(cp)cp.remove();}clearT();app.innerHTML=h;window.scrollTo(0,0);if(SEMIPEND&&!S.rev){SEMIPEND=false;document.querySelectorAll(".atoast").forEach(x=>x.remove());setTimeout(()=>semiPop(true),350);}}
 
 
 /* ================= GLOSARIO ================= */
@@ -3167,7 +3167,8 @@ function achCheck(){
  const sd=nw.find(a=>a.id==="semidios"),rest=nw.filter(a=>a!==sd);
  if(rest.length>2)setTimeout(()=>achToast({multi:rest.length}),400);
  else rest.forEach((a,i)=>setTimeout(()=>achToast(a),400+i*3600));
- if(sd)setTimeout(()=>semiPop(true),rest.length?1200:600);
+ /* SEMIDIOS: animación de logro desbloqueado ya, y la pantalla del logro al salir de la pantalla de resultado */
+ if(sd){setTimeout(()=>achToast(sd),rest.length?400+Math.min(rest.length,2)*3600:400);SEMIPEND=true;}
 }
 function toast(msg){const t=document.createElement("div");t.className="atoast";t.setAttribute("role","status");t.innerHTML=`<div><b>${esc(msg)}</b></div>`;document.body.appendChild(t);setTimeout(()=>t.classList.add("on"),30);setTimeout(()=>{t.classList.remove("on");setTimeout(()=>t.remove(),400);},2600);}
 function achToast(a){

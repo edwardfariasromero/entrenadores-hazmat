@@ -1,5 +1,8 @@
 # Entrenador de Materiales Peligrosos · Haz-Mat Uruguay
 
+## v0.33.3 · 11/12/2026
+- SEMIDIOS: al ganarlo aparece la animación de logro desbloqueado (como los demás logros) sobre el resultado de la prueba, y al salir de esa pantalla se abre la pantalla del logro con la foto. La barra muestra «v0.33.3».
+
 ## v0.33.2 · 11/12/2026
 - **SEMIDIOS, condición aclarada por Edward**: todas las actividades del nivel bonus al 100 % y la prueba final del nivel bonus al 100 %. El test de conocimientos no cuenta (había quedado por un error de interpretación). Quien ya tenía todo eso lo gana al volver a hacer la prueba del bonus y sacar 100 %. En el modo revisión, sacar 100 % en la prueba del bonus muestra la foto como vista previa, sin guardar.
 - La barra de arriba muestra «v0.33.2».
