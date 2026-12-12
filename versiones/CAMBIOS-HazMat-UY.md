@@ -1,5 +1,16 @@
 # Entrenador de Materiales Peligrosos · Haz-Mat Uruguay
 
+## v0.34 · 12/12/2026
+- **Prueba por mensajes: cloro en Tero Tuerto** (nivel 6): un incidente que avanza en 7 mensajes con hora, como jefe de la primera dotación. Lo respondido se cierra al pasar al siguiente. Modo práctica (corrección al cerrar cada mensaje) o evaluación (corrección al final, 100 puntos e informe por cada uno de los 8 pasos del primer respondedor). Versiones de la tarde a la noche y de la madrugada al día.
+  - Plano a escala de un pueblo ficticio, con calles, edificios, arroyo, cañada, loma, viento y escala; se puede agrandar. Mientras se calculan las distancias, el plano dibuja en azul la zona calculada. En evaluación, los mensajes siguientes siguen con esa zona, aunque esté mal, y al final se compara con la correcta.
+- **GRE con las páginas reales** (GRE 2024): visor de a una página, con anterior y siguiente; tocando la página se agranda (pellizco, doble toque, + y −).
+- **«Buscar en la GRE» rehecha**: con el dato de la escena se busca en las páginas reales y se escribe la guía, si está resaltado y la distancia. **«¿Qué distancia pongo?»**: además de elegir de dónde sale, se lee y se escribe la cifra.
+- **pH**: tiras indicadoras en «¿Ácido o álcali?», «pH» en el glosario y tarjeta nueva.
+- Dotación de 6 bomberos como máximo en «Asignar la dotación» y en los escenarios largos: si no alcanza, se pide apoyo.
+- Se sacan por ahora «Informe por radio», «Informe al hospital», «Encontrar los errores en la escena» y los pasos de informar por radio de los escenarios.
+- «Documento de transporte» en lugar de «carta de porte»; «el tanque está en llamas».
+- La versión con el diseño clásico queda en `Entrenador-Materiales-Peligrosos-HazMat-UY_v0.34-diseno-clasico.html`.
+
 ## v0.33.3 · 11/12/2026
 - SEMIDIOS: al ganarlo aparece la animación de logro desbloqueado (como los demás logros) sobre el resultado de la prueba, y al salir de esa pantalla se abre la pantalla del logro con la foto. La barra muestra «v0.33.3».
 
