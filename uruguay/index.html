@@ -1108,7 +1108,7 @@ Object.assign(ACTS,{
  sot:{lv:6,tp:"int",type:"sot",t:"Ronda de medición en el sótano",d:"Algo pasa en el sótano y nadie sabe qué es. Con pocas mediciones, averigua cómo se comporta el gas.",
   obj:"Elegir dónde medir y deducir de las lecturas, a distintas alturas, cómo se reparte el gas, qué peligro tiene, de dónde viene y cómo ventilar.",
   take:["Con un gas desconocido se mide a varias alturas: piso, 1,5 m y techo. La forma en que cambian las lecturas dice si el gas sube o baja.","Qué sensor reacciona dice qué peligro hay: LEL (inflamable), un tóxico como el H₂S, o solo el O₂ que baja (un asfixiante que el equipo no mide).","Con eso se busca la fuente probable y se confirma midiendo cerca.","Se ventila con el ventilador afuera, en aire limpio, y la salida del aire donde está el gas: abajo si es pesado, arriba si es liviano."],
-  ctx:"Edificio de viviendas, 21h00. Dos vecinos que bajaron al sótano salieron mareados; nadie sabe qué hay. En el sótano hay garrafas, los medidores del gas de la red, la cámara de desagüe y los cilindros del bar de la planta baja. El edificio ya se evacuó. Usas el multigás con bomba y manguera de muestreo: puedes medir cada punto sin entrar al sótano."},
+  ctx:"Edificio de viviendas, 21h00. Dos vecinos que bajaron al sótano salieron mareados; nadie sabe qué hay. En el sótano hay garrafas, los contadores del gas de la red, la cámara de desagüe y los cilindros de CO₂ de la chopera del bar de la planta baja. El edificio ya se evacuó. Usas el multigás con bomba y manguera de muestreo: puedes medir cada punto sin entrar al sótano."},
  caso:{lv:6,tp:"int",type:"caso",t:"Caso completo: amoníaco en el puerto",d:"De la llegada al informe: cuatro fases encadenadas de una misma intervención.",
   obj:"Integrar en una misma intervención la llegada, el rescate con ERA, la descontaminación y la comunicación.",
   take:["Cada fase depende de la anterior: lo que no se prepara al llegar falta en el rescate.","El aire, el respaldo y la descontaminación se planifican antes de entrar.","El cierre de la intervención es la información que se transmite."],
@@ -2172,7 +2172,7 @@ function runDique(id,onEnd,onExit){
 }
 /* ---------- Ronda de medición en el sótano (v0.32: gas desconocido, se deduce por las lecturas) ---------- */
 /* Puntos: [nombre, x, y, altura (piso|medio|techo), zona, fuente cercana] */
-const SOT=[["Hall de la planta baja, a 1,5 m",330,240,"medio","pb"],["Puerta del sótano, a ras del piso",520,322,"piso","puerta"],["Sótano, junto al techo",430,380,"techo","sot"],["Centro del sótano, a 1,5 m",430,520,"medio","sot"],["Centro del sótano, a ras del piso",430,630,"piso","sot"],["Parte alta del hueco del ascensor",130,150,"techo","pozoA"],["Fondo del hueco del ascensor",130,630,"piso","pozoB"],["Junto a las garrafas, a ras del piso",880,630,"piso","sot","gar"],["Junto a los medidores de gas, arriba",300,385,"techo","sot","med"],["Junto a la cámara de desagüe, a ras del piso",610,630,"piso","sot","cam"],["Junto a los cilindros del bar, a ras del piso",250,630,"piso","sot","cil"]];
+const SOT=[["Hall de la planta baja, a 1,5 m",330,240,"medio","pb"],["Puerta del sótano, a ras del piso",520,322,"piso","puerta"],["Sótano, junto al techo",430,380,"techo","sot"],["Centro del sótano, a 1,5 m",430,520,"medio","sot"],["Centro del sótano, a ras del piso",430,630,"piso","sot"],["Parte alta del hueco del ascensor",130,150,"techo","pozoA"],["Fondo del hueco del ascensor",130,630,"piso","pozoB"],["Junto a las garrafas, a ras del piso",880,630,"piso","sot","gar"],["Junto a los contadores de gas, arriba",300,385,"techo","sot","med"],["Junto a la cámara de desagüe, a ras del piso",610,630,"piso","sot","cam"],["Junto a los cilindros de la chopera, a ras del piso",250,630,"piso","sot","cil"]];
 /* Gases posibles: el que toca no se dice. d = cómo se reparte (pesado/liviano), src = fuente */
 const SOTG={
  sg:{n:"supergás (propano y butano)",d:"pesado",src:"gar",lie:62,o2:.6,h2s:0,voc:1.8,inf:1},
@@ -2194,9 +2194,9 @@ function runSot(id,onEnd,onExit){
   <path d="M520 350 ${Array.from({length:10},(_,k)=>`H${540+k*20} V${380+k*27}`).join(" ")} H760 V650" fill="none" stroke="#5a5650" stroke-width="6"/>
   <rect x="490" y="230" width="60" height="100" fill="#7b5a3a"/><text x="520" y="218" text-anchor="middle" font-size="26" font-weight="800" fill="#222" font-family="Arial">Puerta</text>
   ${[850,876,902,928].map((x,k)=>`<rect x="${x-11}" y="${596+(k%2)*6}" width="22" height="${48-(k%2)*6}" rx="9" fill="#d24b2a" stroke="#6b2414" stroke-width="3"/><rect x="${x-4}" y="${588+(k%2)*6}" width="8" height="10" fill="#555"/>`).join("")}<text x="885" y="572" text-anchor="middle" font-size="28" font-weight="700" fill="#222" font-family="Arial">Garrafas</text>
-  ${[0,1,2].map(k=>`<rect x="${215+k*40}" y="360" width="30" height="40" rx="4" fill="#e5e1d6" stroke="#555" stroke-width="3"/><circle cx="${230+k*40}" cy="376" r="8" fill="#fff" stroke="#555" stroke-width="2"/>`).join("")}<path d="M200 356 H360" stroke="#c8a400" stroke-width="7"/><text x="300" y="448" text-anchor="middle" font-size="28" font-weight="700" fill="#222" font-family="Arial">Medidores de gas</text>
+  ${[0,1,2].map(k=>`<rect x="${215+k*40}" y="360" width="30" height="40" rx="4" fill="#e5e1d6" stroke="#555" stroke-width="3"/><circle cx="${230+k*40}" cy="376" r="8" fill="#fff" stroke="#555" stroke-width="2"/>`).join("")}<path d="M200 356 H360" stroke="#c8a400" stroke-width="7"/><text x="300" y="448" text-anchor="middle" font-size="28" font-weight="700" fill="#222" font-family="Arial">Contadores de gas</text>
   <rect x="570" y="640" width="80" height="12" fill="#3b3b3b"/><path d="M576 646 H644" stroke="#777" stroke-width="3" stroke-dasharray="6 5"/><text x="615" y="588" text-anchor="middle" font-size="28" font-weight="700" fill="#222" font-family="Arial">Cámara de desagüe</text>
-  ${[0,1].map(k=>`<rect x="${222+k*32}" y="${570}" width="24" height="76" rx="10" fill="#7a8794" stroke="#39424b" stroke-width="3"/>`).join("")}<text x="250" y="552" text-anchor="middle" font-size="28" font-weight="700" fill="#222" font-family="Arial">Cilindros del bar</text>
+  ${[0,1].map(k=>`<rect x="${222+k*32}" y="${570}" width="24" height="76" rx="10" fill="#7a8794" stroke="#39424b" stroke-width="3"/>`).join("")}<text x="250" y="552" text-anchor="middle" font-size="28" font-weight="700" fill="#222" font-family="Arial">CO₂ de la chopera</text>
   <text x="720" y="120" text-anchor="middle" font-size="30" font-weight="800" fill="#333" font-family="Arial">Planta baja</text><text x="700" y="410" text-anchor="middle" font-size="30" font-weight="800" fill="#333" font-family="Arial">Sótano</text>`;
   SOT.forEach((p,k)=>{s+=`<g class="sx-pt${done.has(k)?" dn":""}${cur===k?" cur":""}" data-p="${k}" tabindex="0" role="button" aria-label="Punto ${k+1}: ${esc(p[0])}"><circle cx="${p[1]}" cy="${p[2]}" r="32"/><text x="${p[1]}" y="${p[2]+11}" style="font-size:31px">${k+1}</text></g>`;});
   return s+`</svg>`;}
@@ -2231,9 +2231,9 @@ function runSot(id,onEnd,onExit){
    ["Ninguno: los valores están dentro de los límites",0,"Hay lecturas fuera de los límites: hay un peligro."]],o=>{ans.push(o[1]===1);qs(2);}),
   ()=>ask("Con lo que mediste, ¿cuál es la fuente más probable?",[
    ["Las garrafas",gk==="sg"?1:0,gk==="sg"?"Gas inflamable y más pesado que el aire: coincide con el supergás de las garrafas.":"Las garrafas darían un gas inflamable que se acumula abajo, y no es lo que se mide."],
-   ["Los medidores de gas",gk==="gn"?1:0,gk==="gn"?"Gas inflamable y más liviano que el aire: coincide con el gas natural de la red, que sube.":"El gas natural de la red es inflamable y sube, y no es lo que se mide."],
+   ["Los contadores de gas",gk==="gn"?1:0,gk==="gn"?"Gas inflamable y más liviano que el aire: coincide con el gas natural de la red, que sube.":"El gas natural de la red es inflamable y sube, y no es lo que se mide."],
    ["La cámara de desagüe",gk==="h2s"?1:0,gk==="h2s"?"H₂S cerca del piso: coincide con la cámara de desagüe, donde se descompone materia orgánica.":"Una cámara de desagüe daría H₂S a ras del piso, y no es lo que se mide."],
-   ["Los cilindros del bar",gk==="co2"?1:0,gk==="co2"?"Baja el O₂ a ras del piso sin LEL ni tóxicos: coincide con el CO₂ de los cilindros para las bebidas, que es más pesado que el aire.":"Los cilindros del bar tienen CO₂: bajaría el O₂ sin que marque otro sensor, y no es lo que se mide."]],o=>{ans.push(o[1]===1);qs(3);}),
+   ["Los cilindros de la chopera",gk==="co2"?1:0,gk==="co2"?"Baja el O₂ a ras del piso sin LEL ni tóxicos: coincide con el CO₂ de los cilindros de la chopera, que es más pesado que el aire.":"Los cilindros de la chopera tienen CO₂: bajaría el O₂ sin que marque otro sensor, y no es lo que se mide."]],o=>{ans.push(o[1]===1);qs(3);}),
   ()=>ask("¿Cómo ventilas el sótano?",[
    ["Ventilador afuera, en aire limpio, y salida del aire por lo bajo",heavy?1:0,heavy?"Se empuja aire limpio desde afuera y el gas, que está abajo, sale por las aberturas bajas.":"El gas está arriba: la salida tiene que estar arriba para que salga."],
    ["Ventilador afuera, en aire limpio, y salida del aire por lo alto",heavy?0:1,heavy?"El gas está abajo: con la salida arriba, el aire limpio pasa por encima y el gas queda.":"Se empuja aire limpio desde afuera y el gas, que sube, sale por las aberturas altas."],
@@ -2246,7 +2246,7 @@ function runSot(id,onEnd,onExit){
   add(hs.includes("piso")&&hs.includes("techo"),"Mediste a ras del piso y junto al techo: así se ve hacia dónde va el gas.","Faltó medir a ras del piso y junto al techo: sin las dos alturas no se sabe si el gas sube o baja.","Gas desconocido en un recinto","medir a varias alturas: piso, 1,5 m y techo");
   add(has(SOT.findIndex(p=>p[5]===G.src)),"Mediste junto a la fuente: correcto.","No mediste junto a la fuente: después de ver cómo se reparte el gas, se confirma cerca de lo que lo puede estar largando.","Confirmar la fuente","medir cerca de la fuente probable");
   add(!has(0),"No gastaste mediciones en el hall, lejos del sótano: correcto.","Mediste en el hall, lejos del sótano: con 5 mediciones, conviene usarlas donde puede estar el gas.","Elegir dónde medir","dentro del sótano y en los pozos");
-  const AN=[heavy?"se acumula abajo: más pesado que el aire":"se acumula arriba: más liviano que el aire",G.inf?"inflamable (sube el LEL)":G.h2s?"tóxico (marca H₂S)":"asfixiante (baja el O₂ sin otras lecturas)",{sg:"las garrafas",gn:"los medidores de gas",co2:"los cilindros del bar",h2s:"la cámara de desagüe"}[gk],heavy?"ventilador afuera y salida por lo bajo":"ventilador afuera y salida por lo alto"];
+  const AN=[heavy?"se acumula abajo: más pesado que el aire":"se acumula arriba: más liviano que el aire",G.inf?"inflamable (sube el LEL)":G.h2s?"tóxico (marca H₂S)":"asfixiante (baja el O₂ sin otras lecturas)",{sg:"las garrafas",gn:"los contadores de gas",co2:"los cilindros de la chopera",h2s:"la cámara de desagüe"}[gk],heavy?"ventilador afuera y salida por lo bajo":"ventilador afuera y salida por lo alto"];
   ["Cómo se reparte el gas","Tipo de peligro","Fuente probable","Ventilación"].forEach((t,k)=>add(ans[k],t+": correcto.",t+": la respuesta era «"+AN[k]+"».",t,AN[k]));
   view(`${SXCSS}${ZCSS}<div class="card"><div class="hd"><span class="tag ${A.tp}">${esc(A.t)}</span></div><h3 style="margin:6px 0">Resultado: ${ok} de 7</h3>${zRes(out)}
   <div class="sx-obj"><b>El gas era</b>${esc(G.n)}. Cada vez que juegues puede ser otro: lo que no cambia es cómo se deduce, midiendo a varias alturas y mirando qué sensores reaccionan.</div>
@@ -2996,7 +2996,7 @@ Object.assign(ACTS,{
   {lbl:"Informe a la Central",k:"order",upd:"La válvula quedó cerrada.",q:"Ordena el informe a la Central, de lo primero a lo último.",seq:[["Central, de Móvil 312."],["Ruta, kilómetro 72."],["Cisterna volcada, panel 33/1203; la pérdida está cerrada."],["Ruta cortada y aislamiento de 300 m viento abajo."],["Pedimos a la empresa para el trasvase."]],e:"Quién llama, dónde, qué hay, qué se hace y qué se necesita: así quien escucha entiende desde la primera frase."},
   {lbl:"Salida del equipo",upd:"El equipo que cerró la válvula sale con las botas y el pantalón mojados de nafta.",q:"¿Qué hace el equipo al salir?",o:[["Pasa por el corredor y retira el EPP",1,"Con el EPP contaminado: descontaminación técnica en el corredor y, después, se retira el equipo."],["Retira el EPP en el móvil y lo embolsa",0,"Al sacarlo sin descontaminar se contamina, y lleva la nafta al móvil."],["Sigue equipado hasta el final, por si hace falta",0,"Sigue con los vapores cerca de la cara y lleva el producto adonde vaya."]]},
   {lbl:"Entregar la escena",upd:"La empresa pasó la nafta a otro camión y retiró la cisterna. Quedan tierra y absorbente contaminados en la cuneta.",q:"¿Cómo entregas la escena?",o:[["A la autoridad ambiental, con un inventario",1,"Se entrega a quien se hace cargo, con lo que queda contaminado y dónde, para que lo retiren."],["A la policía, que queda custodiando la cuneta",0,"La policía cuida el lugar, pero no se hace cargo de retirar lo contaminado: hay que entregarlo a quien lo hace."],["Se tapa lo contaminado con tierra limpia",0,"Tapar no elimina el producto: lo deja en el lugar."]]}]},
- ly1:{lv:6,tp:"int",type:"lx",t:"Cloro en la planta de agua, de noche",d:"Escenario largo: doce decisiones, con rescate, aire justo y un barrio dormido. Tus decisiones cambian cómo llega la nube.",
+ ly1:{lv:6,tp:"int",type:"lx",t:"Fuga en la planta de agua, de noche",d:"Escenario largo: doce decisiones, con rescate, aire justo y un barrio dormido. Tus decisiones cambian cómo llega la nube.",
   obj:"Conducir de noche una intervención con un gas tóxico, con una víctima adentro y población cerca.",
   take:["Con gas tóxico y una víctima adentro: nivel A con ERA, respaldo equipado y descontaminación armada antes de entrar.","El aire se calcula antes de que falte: salir y descontaminarse tiene que terminar sobre la reserva.","No se echa agua sobre una fuga de cloro: la agranda. Una cortina de agua lejos de la fuga sí puede bajar la nube (guía 124).","Cuando el viento cambia, se mueve la protección hacia donde va la nube.","De noche, con una nube que pasa, el refugio en el lugar puede proteger más que una evacuación."],
   ctx:"Planta potabilizadora, 01h40. El operador de guardia avisa: olor fuerte en la sala de cloración y un operario que no contesta la radio. Viento del norte, suave. Al norte de la planta, a 400 m, hay un barrio.",
@@ -3576,14 +3576,14 @@ function runPm(id,onEnd,onExit){
    $("#pfx").onclick=()=>onEnd(sc,total,miss.slice(0,12));}
   draw(false);}
  setup();}
-ACTS.pm1={lv:6,tp:"int",type:"pm",t:"Prueba por mensajes: cloro en Tero Tuerto",d:"Un incidente que avanza en 7 mensajes con hora. Lo que respondes se cierra al pasar al siguiente. Con la GRE real, un plano y los 8 pasos del primer respondedor.",
+ACTS.pm1={lv:6,tp:"int",type:"pm",t:"Prueba por mensajes: Tero Tuerto",d:"Un incidente que avanza en 7 mensajes con hora. Lo que respondes se cierra al pasar al siguiente. Con la GRE real, un plano y los 8 pasos del primer respondedor.",
  obj:"Conducir, como jefe de la primera dotación, los primeros 55 minutos de una fuga de cloro: reconocer el producto, ubicar el PC, aislar y proteger con la GRE, organizar los recursos y transferir el mando a la unidad Haz-Mat.",
  take:["Los 8 pasos al llegar: informar el arribo, establecer el PC, evaluar, perímetro, objetivos, estrategias, recursos e instalaciones, y transferir el mando.","Un cilindro ton es un envase grande: derrame grande y Tabla 3. Con más cilindros perdiendo, cambia la fila.","De noche la zona crece; al hacerse de día no se achica sin mediciones.","Cuando el viento rota, se revisan el PC, la zona, los cortes y el punto de reunión.","Las operaciones ofensivas las hace la unidad Haz-Mat; la primera dotación hace las defensivas y, si le falta gente, pide apoyo."]};
 LEVELS[5].acts.push("pm1");
 
 /* ================= ESTADO ================= */
 const EQIMG=new Set(["rki","gmi","pac_cl2","pac_nh3","pac_ph3","radeye","idf","pm1703","dmc"]);
-const VER="v0.35",VDATE="15/12/2026",KEY="hazmat_uy_entrenador_v1",CARDCAP=20;
+const VER="v0.35.1",VDATE="15/12/2026",KEY="hazmat_uy_entrenador_v1",CARDCAP=20;
 let S;
 function blank(){return {name:"",theme:"dark",act:{},test:{},lock:{},cards:{},cpts:0};}
 try{S=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){S=blank();}
@@ -4623,6 +4623,20 @@ function sgFicha(k){const f=SGF[k],b=SGB.find(x=>x[0]===k);if(!f||!b)return;let 
  const esc_=e=>{if(e.key==="Escape")close();};document.addEventListener("keydown",esc_);
  z.addEventListener("click",e=>{if(e.target===z||e.target.closest(".zx")||e.target.closest(".btn"))close();});z.querySelector(".zx").focus();}
 document.addEventListener("click",e=>{const b=e.target.closest(".sgf");if(b){e.preventDefault();sgFicha(b.dataset.f);}});
+</script>
+<script>
+/* ================= v0.35.1 · GRE SIN AYUDAS EN EL NIVEL 6 Y EL BONUS (15/12/2026) =================
+   Ahí ya se sabe qué hay en cada color: los botones muestran solo el color con su nombre
+   (por los daltónicos), sin «por número ONU», «guías», etc., ni la ayuda para elegir. */
+let GVLV=0;
+(function(){
+ const p0=play0;play0=function(id,res){GVLV=(ACTS[id]&&ACTS[id].lv)||0;return p0(id,res);};
+ const t0=test;test=function(n,res){GVLV=n;return t0(n,res);};
+ const g0=greView;greView=function(v){let h=g0(v);
+  if(GVLV>=6){h=h.replace(/(<div class="gv-tabs">[\s\S]*?<\/div>)/,m=>m.replace(/<small>[^<]*<\/small>/g,"").replace(/aria-label="Páginas ([^,"]+), [^"]*"/g,'aria-label="Páginas $1"'))
+   .replace(/<p class="mut" style="margin:4px 0">Elige qué páginas abrir[^<]*<\/p>/,"");}
+  return h;};
+})();
 </script>
 </body>
 </html>

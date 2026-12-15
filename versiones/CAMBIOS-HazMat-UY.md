@@ -1,5 +1,11 @@
 # Entrenador de Materiales Peligrosos · Haz-Mat Uruguay
 
+## v0.35.1 · 15/12/2026
+- **GRE en el nivel 6 y el bonus**: los botones del visor muestran solo el color con su nombre, sin decir qué hay en cada uno ni la ayuda para elegir. A esa altura ya se sabe.
+- **Títulos que adelantaban el producto**: «Fuga en la planta de agua, de noche» (antes «Cloro en…») y «Prueba por mensajes: Tero Tuerto» (antes «…: cloro en Tero Tuerto»).
+- **Ronda de medición en el sótano**: «contadores de gas» en lugar de «medidores», para no confundirlos con los equipos de detección; «cilindros de CO₂ de la chopera del bar» en lugar de «cilindros del bar».
+- La versión con el diseño clásico queda en `Entrenador-Materiales-Peligrosos-HazMat-UY_v0.35.1-diseno-clasico.html`.
+
 ## v0.35 · 15/12/2026
 - **Sin preguntas repetidas seguidas**: en una partida ya no aparece la misma pregunta dos veces seguidas («Lee el multigás», «¿Qué nivel de protección?», «Equipos del Departamento», prueba del nivel 1). Los minijuegos con situaciones al azar no repiten la de la partida anterior, y «Área de acción protectora» no repite producto en una misma partida.
 - **«Separar bultos incompatibles»**: rótulos reales de la GRE 2024 en lugar de los dibujados, y botón «Ver ficha» en cada bulto con ONU, tipo de producto, pH y la sección 10 de la FDS. Ya no hace falta saber de memoria la química de cada producto.
