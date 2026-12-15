@@ -1,5 +1,14 @@
 # Entrenador de Materiales Peligrosos · Haz-Mat Uruguay
 
+## v0.35 · 15/12/2026
+- **Sin preguntas repetidas seguidas**: en una partida ya no aparece la misma pregunta dos veces seguidas («Lee el multigás», «¿Qué nivel de protección?», «Equipos del Departamento», prueba del nivel 1). Los minijuegos con situaciones al azar no repiten la de la partida anterior, y «Área de acción protectora» no repite producto en una misma partida.
+- **«Separar bultos incompatibles»**: rótulos reales de la GRE 2024 en lugar de los dibujados, y botón «Ver ficha» en cada bulto con ONU, tipo de producto, pH y la sección 10 de la FDS. Ya no hace falta saber de memoria la química de cada producto.
+- **Tarjetas**: el ✓ queda siempre a la derecha del título, también en «Gestión de la escena».
+- **Tero Tuerto**: el despacho ya no dice el producto antes de que haya que identificarlo; opciones reescritas para que la correcta no se delate por ser la más larga (también en «Oleoducto roto»).
+- **GRE**: 1066 nitrógeno comprimido, guía 120; 1689 cianuro de sodio, resaltado. Un caso ya no nombra el producto antes de preguntarlo.
+- «Viento abajo» en lugar de «a favor del viento» (donde se cita la guía, se aclara cómo lo escribe); «Puesto de Comando».
+- La versión con el diseño clásico queda en `Entrenador-Materiales-Peligrosos-HazMat-UY_v0.35-diseno-clasico.html`.
+
 ## v0.34 · 12/12/2026
 - **Prueba por mensajes: cloro en Tero Tuerto** (nivel 6): un incidente que avanza en 7 mensajes con hora, como jefe de la primera dotación. Lo respondido se cierra al pasar al siguiente. Modo práctica (corrección al cerrar cada mensaje) o evaluación (corrección al final, 100 puntos e informe por cada uno de los 8 pasos del primer respondedor). Versiones de la tarde a la noche y de la madrugada al día.
   - Plano a escala de un pueblo ficticio, con calles, edificios, arroyo, cañada, loma, viento y escala; se puede agrandar. Mientras se calculan las distancias, el plano dibuja en azul la zona calculada. En evaluación, los mensajes siguientes siguen con esa zona, aunque esté mal, y al final se compara con la correcta.
