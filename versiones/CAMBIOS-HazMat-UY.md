@@ -1,5 +1,10 @@
 # Entrenador de Materiales Peligrosos · Haz-Mat Uruguay
 
+## v0.37.1 · 16/12/2026
+- **Prueba por mensajes**: cuando una pregunta da la respuesta de la anterior, se abre recién al confirmar la anterior, y lo confirmado ya no se cambia (mensaje 2: 2b → 2c; mensaje 5: objetivos → estrategias → tácticas).
+- **Tero Tuerto de noche**: la zona de acción protectora (2,4 km) cubre casi todo el pueblo. En «¿Dónde pones los controles de acceso?» el corte del oeste va «más allá del borde del plano» y el camino a la planta potabilizadora deja de ser correcto (la planta queda adentro: refugio en el lugar y aviso). La devolución del 4c lo dice.
+- **Mensaje 5**: la táctica de «Patrulleros y motos» ya no pone un corte en el camino a la planta, que con el viento del este queda dentro de la zona.
+
 ## v0.37 · 16/12/2026
 - **Medallas por nivel** (reemplazan a las de 1.500, 6.000 y 12.000 puntos): bronce al aprobar la prueba, plata con todas las actividades en ★★★ y oro con la prueba al 100 %. Se ven en el camino de niveles, en cada nivel (con lo que falta) y en Logros.
 - **Repaso del día**: 5 preguntas de los niveles aprobados; 20 puntos por acierto, hasta 100 por día (cuenta el primero de cada día).
