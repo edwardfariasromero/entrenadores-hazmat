@@ -1,5 +1,15 @@
 # Entrenador de Materiales Peligrosos · Haz-Mat Uruguay
 
+## v0.36 · 16/12/2026
+- **Novedades de la versión**: al entrar con una versión nueva aparece una vez un resumen de los cambios. Se vuelve a abrir tocando la versión junto al nombre.
+- **Objetivo y «Lo que te llevas»** en todas las actividades: qué se practica al empezar y qué queda al terminar.
+- **Test de conocimientos**: dos versiones de cada pregunta (se sortea una por tema) y temas nuevos: descontaminación, aire del ERA y estrategias. Queda como autoevaluación; 60 % para aprobar.
+- **El vapor también contamina**: quien estuvo en la nube pasa por la descontaminación (tarjeta de exposición y contaminación, test, nivel 3 y «Descontaminación de víctimas»).
+- **VOC no es LEL**: tarjeta nueva, «Volátil» en el glosario y casos de fugas de gas medidas con el multigás. Las tarjetas del PID y de gas en edificios aclaran que el PID no ve el metano ni el propano y ve poco el butano.
+- **Casos prácticos** en lugar de preguntas de memoria: lecturas del PID, presión de vapor, radiación y fosgeno, entre otros.
+- **Opciones de respuesta**: unas 60 reescritas para que la correcta no se delate por el largo o la forma, sin cambiar las respuestas.
+- La versión con el diseño clásico queda en `Entrenador-Materiales-Peligrosos-HazMat-UY_v0.36-diseno-clasico.html`.
+
 ## v0.35.1 · 15/12/2026
 - **GRE en el nivel 6 y el bonus**: los botones del visor muestran solo el color con su nombre, sin decir qué hay en cada uno ni la ayuda para elegir. A esa altura ya se sabe.
 - **Títulos que adelantaban el producto**: «Fuga en la planta de agua, de noche» (antes «Cloro en…») y «Prueba por mensajes: Tero Tuerto» (antes «…: cloro en Tero Tuerto»).
