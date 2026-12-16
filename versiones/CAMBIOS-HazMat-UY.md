@@ -1,5 +1,13 @@
 # Entrenador de Materiales Peligrosos · Haz-Mat Uruguay
 
+## v0.37 · 16/12/2026
+- **Medallas por nivel** (reemplazan a las de 1.500, 6.000 y 12.000 puntos): bronce al aprobar la prueba, plata con todas las actividades en ★★★ y oro con la prueba al 100 %. Se ven en el camino de niveles, en cada nivel (con lo que falta) y en Logros.
+- **Repaso del día**: 5 preguntas de los niveles aprobados; 20 puntos por acierto, hasta 100 por día (cuenta el primero de cada día).
+- **Ranking del mes**: puntos sumados en el mes, en el inicio y en la página del ranking (pestaña «Del mes», se reinicia el día 1). El código de logros pasa a 9 caracteres e incluye los puntos del mes y las medallas.
+- **Aviso de logro** en el centro de la pantalla, con animación y vibración corta en el celular, y botón para enviar el resultado al ranking. En el inicio, «Logros» marca los nuevos.
+- **10 % LEL**: se extrema el control de las fuentes de ignición (ya no dice que no se entra a trabajar), en tarjetas, preguntas, test y escenarios.
+- La versión con el diseño clásico queda en `Entrenador-Materiales-Peligrosos-HazMat-UY_v0.37-diseno-clasico.html`.
+
 ## v0.36 · 16/12/2026
 - **Novedades de la versión**: al entrar con una versión nueva aparece una vez un resumen de los cambios. Se vuelve a abrir tocando la versión junto al nombre.
 - **Objetivo y «Lo que te llevas»** en todas las actividades: qué se practica al empezar y qué queda al terminar.
