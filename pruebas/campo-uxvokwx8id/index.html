@@ -3830,6 +3830,7 @@ function onOri(e, absolute){
   // dirección hacia donde mira el bombero (horizontal): la de atrás del celular; si está acostado, la del borde superior
   const hb=Math.hypot(O.back[0],O.back[1]);
   O.face = hb>0.35 ? [O.back[0]/hb,O.back[1]/hb] : (()=>{ const h=Math.hypot(v.top[0],v.top[1])||1; return [v.top[0]/h,v.top[1]/h]; })();
+  if(!O.on) $("#b-ori").hidden=true;
   O.on=true; updateDose();
 }
 let oriStarted=false;
