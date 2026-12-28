@@ -1,5 +1,15 @@
 # Entrenador de Materiales Peligrosos · Haz-Mat Uruguay
 
+## v0.38 · 27/12/2026
+- **«El viento cambia»**: plano nuevo. Un pueblo con un frigorífico en el centro, brújula de 8 rumbos junto al viento, puntos con letras de la A a la H que se mezclan en cada partida y grupos con ícono y nombre. En la devolución se ven los dos planos con las flechas del viento, el Puesto de Comando elegido y los grupos que quedaban viento abajo.
+- **Tarjetas**: 10 puntos por cada tarjeta leída por primera vez, sin tope (antes 1 punto, hasta 20). Las ya leídas suman al total, pero no a los puntos del mes.
+- **«¿Dónde mido?»**: cada partida reparte las tres respuestas, sin tres iguales seguidas y sin dos gases con la misma densidad.
+- **Para quien entra de afuera**: la bienvenida lo aclara, y las actividades y tarjetas sobre equipos del Departamento o normas de Uruguay están señaladas.
+- **Vista previa al compartir** (WhatsApp y otros) en la portada, el entrenador y el ranking.
+- **Conteo de uso** sin datos personales: repaso del día, prueba de cada nivel aprobada por primera vez, test terminado y formulario del ranking abierto. No se envía nombre, código ni puntaje.
+- «El documento de transporte»: corregida la concordancia en 5 lugares.
+- La versión con el diseño clásico queda en `Entrenador-Materiales-Peligrosos-HazMat-UY_v0.38-diseno-clasico.html`.
+
 ## v0.37.1 · 16/12/2026
 - **Prueba por mensajes**: cuando una pregunta da la respuesta de la anterior, se abre recién al confirmar la anterior, y lo confirmado ya no se cambia (mensaje 2: 2b → 2c; mensaje 5: objetivos → estrategias → tácticas).
 - **Tero Tuerto de noche**: la zona de acción protectora (2,4 km) cubre casi todo el pueblo. En «¿Dónde pones los controles de acceso?» el corte del oeste va «más allá del borde del plano» y el camino a la planta potabilizadora deja de ser correcto (la planta queda adentro: refugio en el lugar y aviso). La devolución del 4c lo dice.

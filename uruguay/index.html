@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Entrenador de Materiales Peligrosos · Haz-Mat Uruguay</title>
+<meta name="description" content="Detección, EPP, descontaminación y gestión de la escena, en 6 niveles. Gratis, desde el celular.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_UY">
+<meta property="og:site_name" content="Haz-Mat Uruguay">
+<meta property="og:title" content="Entrenador de Materiales Peligrosos · Haz-Mat Uruguay">
+<meta property="og:description" content="Detección, EPP, descontaminación y gestión de la escena, en 6 niveles. Gratis, desde el celular.">
+<meta property="og:url" content="https://edwardfariasromero.github.io/entrenadores-hazmat/uruguay/">
+<meta property="og:image" content="https://edwardfariasromero.github.io/entrenadores-hazmat/vista-previa/entrenador-uy.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--bg:#0b0c0f;--bg2:#111318;--pan:#16181e;--pan2:#1e2129;--line:#2c3039;--tx:#f2f3f5;--mut:#a0a6b1;--acc:#e3241b;--acc2:#ffc21a;--blue:#3b82f6;--red:#e3241b;--good:#2fbf71;--bad:#ef4444;--star:#ffc21a;--sh:0 6px 24px rgba(0,0,0,.4);--lcd:#b9cba6;--lcdink:#16210f}
 [data-theme=light]{--bg:#f4f3f0;--bg2:#ebe9e4;--pan:#ffffff;--pan2:#f5f4f1;--line:#dedbd4;--tx:#15171c;--mut:#5c626d;--acc:#c8161d;--acc2:#b98600;--blue:#1d5fbf;--good:#16934f;--bad:#d42a2a;--star:#e2a400;--sh:0 4px 16px rgba(20,20,30,.10)}
@@ -435,7 +447,7 @@ const LEVELS=[
 
 /* tipos: mcq (o[0] es la correcta), cls (c = índice de la categoría), gen (generador), ord (ordenar) */
 const ACTS={
- d0:{lv:1,tp:"det",type:"cls",room:true,n:8,t:"¿Dónde mido?",d:"Por el gas, por su densidad y por cómo sale: dónde ubicar el detector.",cats:["Arriba (techo, cielorraso)","A varias alturas","Abajo (piso, zanjas, desagües)"],q:[
+ d0:{lv:1,tp:"det",type:"cls",room:true,bal:true,n:8,t:"¿Dónde mido?",d:"Por el gas, por su densidad y por cómo sale: dónde ubicar el detector.",cats:["Arriba (techo, cielorraso)","A varias alturas","Abajo (piso, zanjas, desagües)"],q:[
   {q:"Pérdida de gas natural en una cocina industrial.",gas:"Metano · 0,55",c:0,e:"Más liviano que el aire: sube y se acumula junto al techo y en el cielorraso."},
   {q:"Pérdida en una sala de baterías.",gas:"Hidrógeno · 0,07",c:0,e:"Mucho más liviano que el aire: sube rápido y se acumula en los puntos altos."},
   {q:"Pérdida de amoníaco gaseoso en una sala de máquinas ventilada.",gas:"Amoníaco · 0,6",c:0,e:"El amoníaco gaseoso es más liviano que el aire y tiende a subir."},
@@ -1101,7 +1113,7 @@ Object.assign(ACTS,{
  vie:{lv:6,tp:"int",type:"vie",t:"El viento cambia",d:"Ubica el Puesto de Comando y decide a quién proteger. A mitad del trabajo, el viento rota.",
   obj:"Ubicar el Puesto de Comando y la acción protectora según el viento, y revisarlos cuando el viento cambia.",
   take:["El Puesto de Comando va viento arriba.","Se protege a quien queda viento abajo de la fuente.","Cuando el viento cambia, se revisan el puesto y la acción protectora: no se apuesta a que vuelva."],
-  ctx:"Puerto, nube de amoníaco desde un pesquero amarrado. El aislamiento inicial ya está marcado. Hay cinco grupos de personas alrededor."},
+  ctx:"Fuga de amoníaco en un frigorífico, en el centro de un pueblo. El aislamiento inicial ya está marcado. Hay cinco grupos de personas alrededor."},
  dique:{lv:6,tp:"int",type:"dique",t:"Contener antes del arroyo",d:"El crudo corre por la cuneta. Con dos equipos y pocos recursos, decide dónde cortarle el camino. Cada vez cambian la velocidad y los recursos.",
   obj:"Decidir dónde y en qué orden contener, según el recorrido del producto, su velocidad y lo que tarda cada equipo en armar cada recurso.",
   take:["Se contiene adelante del producto, no donde ya pasó.","Una boca de tormenta sin tapar lleva el producto directo al arroyo por el pluvial.","Nunca agua a presión para empujar el producto."],
@@ -1227,7 +1239,7 @@ Object.assign(ACTS,{
  dist:{lv:2,tp:"cena",type:"dist",t:"¿Qué distancia pongo?",d:"El producto ya está identificado. Según la situación, decide de dónde sale la distancia y qué parte de la página se lee.",
   obj:"Decidir si la distancia sale de la guía, de la Tabla 1 o de la Tabla 3, según el producto, el fuego, el tamaño del derrame y la hora, y leer la parte que corresponde.",
   take:["Sin resaltar: todas las distancias salen de la guía, en «Evacuación» (acción inmediata, derrame grande, incendio).","Resaltado y sin fuego: la acción protectora sale de la Tabla 1; mientras se busca, ya se aplica la acción inmediata de la guía.","Con un tanque en llamas, rige la guía, en «Incendio», aunque el producto esté resaltado.","En la Tabla 1 importan el tamaño del derrame (pequeño o grande) y la hora (de día o de noche). Para un derrame grande de seis gases, como el amoníaco y el cloro, remite a la Tabla 3."]},
- gre:{lv:2,tp:"cena",type:"gre",t:"Buscar en la GRE",d:"Del panel o de la documento de transporte a la guía: encuentra el producto entre otros parecidos y decide qué aislamiento corresponde.",
+ gre:{lv:2,tp:"cena",type:"gre",t:"Buscar en la GRE",d:"Del panel o del documento de transporte a la guía: encuentra el producto entre otros parecidos y decide qué aislamiento corresponde.",
   obj:"Llegar a la guía correcta con el dato que haya en la escena (número ONU o nombre), sin confundirse con productos de número o nombre parecido, y sacar de la guía la distancia que corresponde a la situación.",
   take:["Con el número ONU (abajo en el panel) se buscan las páginas amarillas; con el nombre, las azules. Las dos llevan a la guía.","Resaltado en verde: si no hay fuego, la distancia sale de la Tabla 1. Si hay fuego, de la guía naranja.","En «Evacuación», la guía da distancias distintas para el aislamiento inmediato, el derrame grande y el incendio: hay que leer la que corresponde.","En la GRE, la nafta figura como «Gasolina»."]},
  seg:{lv:5,tp:"int",type:"seg",t:"Separar bultos incompatibles",d:"Volcó un camión de reparto. Acopia los bultos sanos sin juntar productos que reaccionan entre sí.",
@@ -1808,11 +1820,18 @@ function resolveStep(st){
  if(st.mg){r.mg={};for(const k in st.mg){const d=k==="o2"?1:0;r.mg[k]=k==="dev"?st.mg[k]:rv(st.mg[k],d);if(k!=="dev")vals[k]=nfmt(r.mg[k],d);}}
  const sub=t=>String(t).replace(/\{(\w+)\}/g,(m,k)=>vals[k]!=null?vals[k]:m);
  r.q=sub(st.q);r.o=st.o.map(o=>[sub(o[0]),o[1],sub(o[2]),o[3]]);r._vals=vals;return r;}
+/* contenido propio del Departamento (eq) o de Uruguay (uy), para quien entra desde otro lugar */
+const LOCT={eq:["Equipos del Departamento","Modelos, configuración y umbrales de los equipos de Haz-Mat Uruguay. Si trabajas en otro lugar, consulta los de tus equipos."],uy:["Norma de Uruguay","Organismos y normas de Uruguay. En otro país, consulta los que correspondan."]};
+const LOCA={q1:"eq",q2:"eq",w7:"uy"},LOCC={k3:"eq",k3b:"eq",k3c:"eq",k22b:"eq",k79:"uy"};
+const LOCSS="<style>.loct{display:inline-block;margin-top:5px;padding:1px 8px;border:1px solid var(--blue);border-radius:999px;font-size:.72rem;font-weight:700;color:var(--tx)}.locn{margin:10px 0 0;padding:8px 10px;border-left:4px solid var(--blue);border-radius:8px;background:var(--pan2);font-size:.88rem}</style>";
+function locTag(id){const k=LOCA[id];return k&&!ACTS[id].t.includes(LOCT[k][0])?`<br><span class="loct">${LOCT[k][0]}</span>`:"";}
+function locNote(k){return k?`<div class="locn"><b>${LOCT[k][0]}.</b> ${LOCT[k][1]}</div>`:"";}
+document.head.insertAdjacentHTML("beforeend",LOCSS);
 function takeHTML(A){return A&&A.take?`${SXCSS}<div class="card"><h3>Lo que te llevas</h3><ul class="sx-take">${A.take.map(t=>`<li>${gl(esc(t))}</li>`).join("")}</ul></div>`:"";}
 function actIntro(id,go,onExit){
  const A=ACTS[id];
  view(`${SXCSS}<div class="card"><div class="hd"><span class="tag ${A.tp}">${esc(TOPICS[A.tp]||"")}</span></div><h2 style="margin:8px 0 4px">${esc(A.t)}</h2><p class="mut" style="margin:0">${esc(A.d)}</p>
- <div class="sx-obj"><b>Objetivo</b>${gl(esc(A.obj))}</div>${A.type==="lx"?`<p class="mut" style="font-size:.88rem">Escenario largo: la situación avanza con tus decisiones, que cambian lo que pasa después. Hay preguntas para elegir, para marcar y para ordenar. Al final, un debriefing repasa cada decisión. Un error crítico termina el escenario.</p>`:""}${A.type==="scn"?`<p class="mut" style="font-size:.88rem">La situación avanza con tus decisiones. Algunas cambian lo que pasa después, y un error crítico termina el escenario.</p>`:""}</div>
+ <div class="sx-obj"><b>Objetivo</b>${gl(esc(A.obj))}</div>${locNote(LOCA[id])}${A.type==="lx"?`<p class="mut" style="font-size:.88rem">Escenario largo: la situación avanza con tus decisiones, que cambian lo que pasa después. Hay preguntas para elegir, para marcar y para ordenar. Al final, un debriefing repasa cada decisión. Un error crítico termina el escenario.</p>`:""}${A.type==="scn"?`<p class="mut" style="font-size:.88rem">La situación avanza con tus decisiones. Algunas cambian lo que pasa después, y un error crítico termina el escenario.</p>`:""}</div>
  <div class="row"><button class="btn" id="sxgo">Empezar</button><button class="btn sec" id="qx">Volver</button></div>`);
  $("#sxgo").onclick=go;$("#qx").onclick=onExit;$("#sxgo").focus();}
 
@@ -2015,43 +2034,60 @@ GEN.psi=function(k){
   return {q:`Tu ERA marca ${p} psi y el de tu camarada ${b} bar. ¿Quién tiene más aire?`,o:[O[ans],...O.filter((x,i)=>i!==ans)],e:`Se pasa todo a la misma unidad: ${b} bar × 14,5 ≈ ${r50(bp)} psi, contra tus ${p} psi.${ans===2?" Son prácticamente iguales.":""}`,key:"cmp"+p+"_"+b};}
  const pct=[25,33,50][Math.floor(Math.random()*3)],full=Math.random()<.5?["psi",4500]:["bar",300],v=Math.round(full[1]*pct/100/(full[0]==="psi"?50:5))*(full[0]==="psi"?50:5),o=full[0]==="psi"?Math.round(v/PSI):r50(v*PSI),ou=full[0]==="psi"?"bar":"psi";
  return {q:`Un cilindro lleno tiene ${full[1]} ${full[0]}. Te queda un ${pct} %: ${v} ${full[0]}. ¿Cuánto es en ${ou}?`,o:[`${o} ${ou}`,`${ou==="bar"?Math.round(v/10):v*10} ${ou}`,`${ou==="bar"?Math.round(o*1.5):r50(o*1.5)} ${ou}`,`${ou==="bar"?Math.round(o*0.6):r50(o*0.6)} ${ou}`],e:`1 bar ≈ 14,5 psi. ${v} ${full[0]} ≈ ${o} ${ou}.`,key:"pct"+pct+full[0]};};
-/* ---------- El viento cambia ---------- */
-const VG=[["Depósitos",22.5,70],["Escuela",112.5,-48],["Barrio",157.5,-48],["Terminal de ómnibus",247.5,-48],["Club deportivo",292.5,70]];
+/* ---------- El viento cambia (v0.38: pueblo con frigorífico, brújula de 8 rumbos y letras mezcladas; las flechas del viento aparecen solo en la devolución) ---------- */
+const VG=[["Depósitos",22.5,"dep",34],["Escuela",112.5,"esc"],["Barrio",157.5,"bar",24],["Terminal",247.5,"ter",-8],["Club",292.5,"clu"]];
+const VIC={dep:'<path d="M-14 12V-2l9-6v6l9-6v6l9-6V12Z"/>',esc:'<path d="M-15 12V-3L0-12 15-3V12H5V3H-5V12Z"/>',bar:'<path d="M-16 12V0l8-7 8 7V12ZM2 12V-2l7-6 7 6V12Z"/>',ter:'<path d="M-15-10h30v18h-30Z M-11 12a3 3 0 1 0 .1 0Z M11 12a3 3 0 1 0 .1 0Z"/><path d="M-11-6h22v6h-22Z" fill="#1e3a5f"/>',clu:'<circle r="13"/><path d="M0-6 6-2 4 5H-4L-6-2Z" fill="#1e3a5f"/>'};
 const VAB=["N","NE","E","SE","S","SO","O","NO"];
 const VDIR=["norte","noreste","este","sureste","sur","suroeste","oeste","noroeste"];
 function adiff(a,b){const d=Math.abs(((a-b)%360+360)%360);return d>180?360-d:d;}
+function vCompass(){
+ const r=a=>a*Math.PI/180;
+ return `<svg class="vcmp" width="112" height="112" viewBox="-60 -60 120 120" role="img" aria-label="Brújula: el norte está arriba"><circle r="58" fill="#0b0c0f" stroke="#3a3f4a" stroke-width="2"/>${VAB.map((n,k)=>{const b=k*45,m=k%2===0,sx=Math.sin(r(b)),cy=-Math.cos(r(b)),a=m?22:26,z=m?34:30,t=m?46:45;return `<line x1="${(sx*a).toFixed(1)}" y1="${(cy*a).toFixed(1)}" x2="${(sx*z).toFixed(1)}" y2="${(cy*z).toFixed(1)}" stroke="#6c7280" stroke-width="2"/><text x="${(sx*t).toFixed(1)}" y="${(cy*t+4).toFixed(1)}" text-anchor="middle" font-size="${m?12:10}" font-weight="800" fill="${k===0?"#ffc21a":m?"#f2f3f5":"#a0a6b1"}" font-family="Arial">${n}</text>`;}).join("")}<polygon points="0,-20 5,0 0,-3 -5,0" fill="#ffc21a"/><polygon points="0,20 5,0 0,3 -5,0" fill="#6c7280"/><circle r="3" fill="#f2f3f5"/></svg>`;}
+/* o: {L letras por rumbo, pc, gr (Set), act:"pc"|"gr"|null, wind: rumbo de donde viene (solo en la devolución), want: grupos a proteger} */
+function vMap(o){
+ const r=a=>a*Math.PI/180,P=(b,d)=>[500+d*Math.sin(r(b)),500-d*Math.cos(r(b))];
+ const lab=(x,y,t,fs,f)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${f||"#fff"}" font-family="Arial"${f?"":' stroke="#000" stroke-width="6" paint-order="stroke"'}>${t}</text>`;
+ let s=`<svg class="vmap" viewBox="0 0 1000 1000" role="group" aria-label="Plano de un pueblo ficticio, con el norte arriba y el frigorífico con la fuga en el centro"><rect width="1000" height="1000" fill="#2a2e27"/>`;
+ for(let x=0;x<1000;x+=200)for(let y=0;y<1000;y+=200)s+=`<rect x="${x+30}" y="${y+30}" width="140" height="140" rx="10" fill="#353a32"/>`;
+ if(o.wind!=null){
+  const busy=[...VAB.map((n,k)=>[...P(k*45,290),80]),...VG.map(g=>[...P(g[1],400),145])];
+  for(let x=60;x<1000;x+=110)for(let y=60;y<1000;y+=110){if(Math.hypot(x-500,y-500)<190||busy.some(([a,b,d])=>Math.hypot(x-a,y-b)<d)||Math.abs(y-334)<40&&Math.abs(x-500)<190)continue;s+=windArrow(x,y,(o.wind+180)%360,58,"rgba(255,255,255,.62)");}
+ }
+ s+=`<circle cx="500" cy="500" r="150" fill="rgba(227,36,27,.13)" stroke="#e3241b" stroke-width="4" stroke-dasharray="14 8"/><rect x="440" y="455" width="120" height="80" rx="6" fill="#6b717c" stroke="#111" stroke-width="3"/><rect x="455" y="440" width="22" height="20" fill="#6b717c" stroke="#111" stroke-width="3"/><circle cx="525" cy="480" r="14" fill="#e3241b" stroke="#fff" stroke-width="3"/>${lab(500,588,"Frigorífico",34)}${lab(500,334,"Aislamiento inicial",30)}`;
+ VG.forEach(([n,b,ic,dx],k)=>{const p0=P(b,400),x=p0[0]+(dx||0),y=p0[1],tw=n.length*18+72,on=o.gr&&o.gr.has(k),wn=o.want&&o.want.includes(k),go=o.act==="gr";
+  s+=`<g class="${go?"vtap":""}" ${go?`data-g="${k}" tabindex="0" role="button" aria-pressed="${!!on}"`:'role="img"'} aria-label="${n}${wn?": queda viento abajo":""}"><rect x="${x-tw/2}" y="${y-40}" width="${tw}" height="80" rx="14" fill="${on?"#ffc21a":"#1e3a5f"}" stroke="${wn?"#ffc21a":on?"#fff":"#5aa2ff"}" stroke-width="${wn?8:4}"/><g transform="translate(${x-tw/2+34} ${y}) scale(1.35)" fill="${on?"#1e3a5f":"#9cc6ff"}">${on?VIC[ic].replace(/fill="#1e3a5f"/g,'fill="#ffc21a"'):VIC[ic]}</g><text x="${x-tw/2+64}" y="${y+12}" font-size="33" font-weight="800" fill="${on?"#111":"#fff"}" font-family="Arial">${n}</text></g>`;});
+ VAB.forEach((n,k)=>{const b=k*45,[x,y]=P(b,290),on=o.pc===b,go=o.act==="pc";
+  s+=`<g class="${go?"vtap":""}" ${go?`data-pc="${b}" tabindex="0" role="button" aria-pressed="${on}"`:'role="img"'} aria-label="Punto ${o.L[k]}, al ${VDIR[k]} del frigorífico${on?": Puesto de Comando":""}">${go?`<circle cx="${x}" cy="${y}" r="62" fill="transparent"/>`:""}<circle cx="${x}" cy="${y}" r="${on?50:42}" fill="${on?"#ffc21a":"#0b0c0f"}" stroke="${on?"#fff":"#ffc21a"}" stroke-width="5"/>${on?lab(x,y+1,"PC",36,"#111")+lab(x,y+32,o.L[k],30,"#111"):lab(x,y+15,o.L[k],42)}</g>`;});
+ return s+`</svg>`;}
+const VCSS=`<style>.vtap{cursor:pointer;outline:none}.vtap:focus-visible>rect,.vtap:focus-visible>circle:nth-of-type(2){stroke:#fff;stroke-width:9}.vwd{display:flex;align-items:center;gap:14px;margin:8px 0 12px;font-weight:800;font-size:1.15rem}.vwd .vcmp{flex:none}.vres{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:10px 0}.vres figure{margin:0}.vres figcaption{font-weight:800;margin:0 0 6px}</style>`;
 function runVie(id,onEnd,onExit){
- const A=ACTS[id],F1=45*Math.floor(Math.random()*8),F2=(F1+(Math.random()<.5?90:270))%360;
- const P=(b,r)=>[500+r*Math.sin(b*Math.PI/180),500-r*Math.cos(b*Math.PI/180)];
- const st={ph:1,sub:"pc",pc:null,gr:new Set(),res:[],miss:[]};
- const F=()=>st.ph===1?F1:F2,dn=f=>VG.map((g,k)=>adiff(g[1],(f+180)%360)<=45?k:-1).filter(k=>k>=0);
- function svg(){
-  const f=F(),[wx,wy]=[130,130];
-  let s=`<svg id="vsv" viewBox="0 0 1000 1000" role="img" aria-label="Plano con la fuente al centro"><rect width="1000" height="1000" fill="#2b3a2e"/><path d="M0 940 Q300 910 520 950 T1000 935 V1000 H0Z" fill="#2a4f6e"/>
-  <circle cx="500" cy="500" r="150" fill="rgba(227,36,27,.16)" stroke="#e3241b" stroke-width="4" stroke-dasharray="14 8"/><circle cx="500" cy="500" r="26" fill="#e3241b"/><text x="500" y="570" text-anchor="middle" font-size="32" font-weight="800" fill="#fff" font-family="Arial" stroke="#000" stroke-width="5" paint-order="stroke">Fuente</text>
-  <g opacity=".9" transform="translate(500 500) scale(5) translate(-500 -500)">${windArrow(500,500,(f+180)%360,50,"rgba(255,255,255,.35)")}</g>`;
-  VDIR.forEach((n,k)=>{const b=k*45,[x,y]=P(b,320),on=st.pc===b;s+=`<g class="sx-pt${on?" dn":""}" data-pc="${b}" tabindex="0" role="button" aria-label="Puesto al ${n}"><circle cx="${x}" cy="${y}" r="40"/><text x="${x}" y="${y+10}" style="font-size:30px">${on?"PC":VAB[k]}</text></g>`;});
-  VG.forEach((g,k)=>{const [x,y]=P(g[1],410),on=st.gr.has(k);s+=`<g class="sx-pt${on?" dn":""}" data-g="${k}" tabindex="0" role="button" aria-label="${g[0]}"><circle cx="${x}" cy="${y}" r="34" style="stroke:#5aa2ff"/><text x="${x}" y="${y+10}" style="font-size:28px">${k+1}</text></g><text x="${Math.min(Math.max(x,190),810)}" y="${y+g[2]}" text-anchor="middle" font-size="32" font-weight="700" fill="#fff" font-family="Arial" stroke="#000" stroke-width="5" paint-order="stroke">${g[0]}</text>`;});
-  return s+`</svg>`;}
+ const A=ACTS[id],F1=45*Math.floor(Math.random()*8),F2=(F1+(Math.random()<.5?90:270))%360,L=shuffle("ABCDEFGH".split(""));
+ const st={ph:1,sub:"pc",pc:null,gr:new Set(),res:[],miss:[],pcs:[]};
+ const F=()=>st.ph===1?F1:F2,dn=f=>VG.map((g,k)=>adiff(g[1],(f+180)%360)<=45?k:-1).filter(k=>k>=0),lt=b=>L[b/45];
+ const byL=VAB.map((n,k)=>k).sort((a,b)=>L[a]<L[b]?-1:1);
  function draw(msg,keep){
   const pcStep=st.sub==="pc";
-  (keep?vkeep:view)(`${SXCSS}${ZCSS}<div class="card">${gHead(A,st.ph===1?(pcStep?1:2):(pcStep?3:4),4)}<div class="ctx">${gl(esc(A.ctx))}</div>${msg?`<div class="sx-new"><b>Novedad</b>${esc(msg)}</div>`:""}
-  <p class="qtx">${pcStep?(st.ph===1?"Toca dónde ubicas el Puesto de Comando (uno de los puntos con letra).":"¿Dónde queda ahora el Puesto de Comando? Tócalo de nuevo, aunque no lo muevas."):"Marca los grupos que incluyes en la acción protectora (evacuar o proteger en el lugar). Si ninguno corresponde, confirma sin marcar."}</p>
-  <p style="margin:6px 0;display:flex;align-items:center;gap:8px;font-weight:800"><svg width="44" height="44" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="#1b1d22"/><g transform="translate(30 30) scale(1.6) translate(-30 -30)">${windArrow(30,30,(F()+180)%360,26,"#fff")}</g></svg>Viento del ${VDIR[F()/45]}</p><div class="zmap">${svg()}</div><div class="zcr">Plano simulado. La flecha grande muestra hacia dónde va el viento. N = norte, arriba.</div>
-  <details class="sx-acc"><summary>Elegir desde una lista</summary><div class="sx-chips">${pcStep?VDIR.map((n,k)=>`<button class="sx-chip${st.pc===k*45?" on":""}" data-pc="${k*45}"><i>${st.pc===k*45?"✓":""}</i><span>Puesto al ${n} de la fuente</span></button>`).join(""):VG.map((g,k)=>`<button class="sx-chip${st.gr.has(k)?" on":""}" data-g="${k}"><i>${st.gr.has(k)?"✓":""}</i><span>${g[0]}</span></button>`).join("")}</div></details></div>
+  (keep?vkeep:view)(`${SXCSS}${ZCSS}${VCSS}<div class="card">${gHead(A,st.ph===1?(pcStep?1:2):(pcStep?3:4),4)}<div class="ctx">${gl(esc(A.ctx))}</div>${msg?`<div class="sx-new"><b>Novedad</b>${esc(msg)}</div>`:""}
+  <p class="qtx">${pcStep?(st.ph===1?"Toca dónde ubicas el Puesto de Comando (una de las letras).":"¿Dónde queda ahora el Puesto de Comando? Tócalo de nuevo, aunque no lo muevas."):"Marca los grupos que incluyes en la acción protectora (evacuar o proteger en el lugar). Si ninguno corresponde, confirma sin marcar."}</p>
+  <div class="vwd">${vCompass()}<span>Viento del ${VDIR[F()/45]}</span></div><div class="zmap">${vMap({L,pc:st.pc,gr:st.gr,act:pcStep?"pc":"gr"})}</div><div class="zcr">Plano de un pueblo ficticio. Norte arriba.</div>
+  <details class="sx-acc"><summary>Elegir desde una lista</summary><div class="sx-chips">${pcStep?byL.map(k=>`<button class="sx-chip${st.pc===k*45?" on":""}" data-pc="${k*45}" aria-label="Punto ${L[k]}, al ${VDIR[k]} del frigorífico"><i>${st.pc===k*45?"✓":""}</i><span>Punto ${L[k]}</span></button>`).join(""):VG.map((g,k)=>`<button class="sx-chip${st.gr.has(k)?" on":""}" data-g="${k}"><i>${st.gr.has(k)?"✓":""}</i><span>${g[0]}</span></button>`).join("")}</div></details></div>
   <div class="row"><button class="btn" id="vok" ${pcStep&&st.pc==null?"disabled":""}>Confirmar</button><button class="btn sec" id="qx">Salir</button></div>`);
-  document.querySelectorAll(pcStep?"[data-pc]":"[data-g]").forEach(g=>{const f=()=>{if(pcStep)st.pc=+g.dataset.pc;else{const k=+g.dataset.g;st.gr.has(k)?st.gr.delete(k):st.gr.add(k);}draw(msg,true);};g.onclick=f;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f();}};});
+  document.querySelectorAll(pcStep?"[data-pc]":"[data-g]").forEach(g=>{const f=()=>{const op=document.querySelector("details.sx-acc").open;if(pcStep)st.pc=+g.dataset.pc;else{const k=+g.dataset.g;st.gr.has(k)?st.gr.delete(k):st.gr.add(k);}draw(msg,true);if(op)document.querySelector("details.sx-acc").open=true;};g.onclick=f;g.onkeydown=e=>{if(g.tagName!=="BUTTON"&&(e.key==="Enter"||e.key===" ")){e.preventDefault();f();}};});
   $("#vok").onclick=confirm;$("#qx").onclick=onExit;}
  function confirm(){
   const f=F(),nm=VDIR[f/45];
-  if(st.sub==="pc"){const d=adiff(st.pc,f),g=d<=45;st.res.push([g,g?`Puesto al ${VDIR[st.pc/45]}: ${d?"de costado hacia viento arriba, aceptable":"viento arriba, correcto"} con viento del ${nm}.`:`Puesto al ${VDIR[st.pc/45]} con viento del ${nm}: ${d>=135?"queda viento abajo, dentro del camino de la nube":"queda de costado al viento: un pequeño cambio lo deja en la nube"}. Iba al ${nm}.`]);
+  if(st.sub==="pc"){const d=adiff(st.pc,f),g=d<=45,w=`Puesto en ${lt(st.pc)}, al ${VDIR[st.pc/45]}, con viento del ${nm}`;st.pcs.push(st.pc);st.res.push([g,g?`${w}: ${d?"de costado hacia viento arriba, aceptable":"viento arriba, correcto"}.`:`${w}: ${d>=135?"queda viento abajo, dentro del camino de la nube":"queda de costado al viento: un pequeño cambio lo deja en la nube"}. Iba en ${lt(f)}, al ${nm}.`]);
    if(!g)st.miss.push({q:"Puesto de Comando con viento del "+nm,ans:"al "+nm+" de la fuente, viento arriba"});st.sub="gr";st.gr=new Set();return draw();}
   const want=dn(f),g=want.length===st.gr.size&&want.every(k=>st.gr.has(k)),names=want.map(k=>VG[k][0]).join(", ")||"ninguno";
   st.res.push([g,g?`Acción protectora con viento del ${nm}: ${names}. Correcto.`:`Con viento del ${nm}, quedaban viento abajo: ${names}.`]);
   if(!g)st.miss.push({q:"Acción protectora con viento del "+nm,ans:names});
+  st.gr=new Set();
   if(st.ph===1){st.ph=2;st.sub="pc";return draw(`El viento rotó: ahora viene del ${VDIR[F2/45]}.`);}
   const ok=st.res.filter(r=>r[0]).length;
-  view(`${SXCSS}${ZCSS}<div class="card"><div class="hd"><span class="tag ${A.tp}">${esc(A.t)}</span></div><h3 style="margin:6px 0">Resultado: ${ok} de 4</h3>${zRes(st.res.map(r=>[r[0],r[1]]))}<p class="mut">Cuando el viento cambia, lo que estaba bien puede dejar de estarlo: se revisan el puesto, las zonas y la acción protectora.</p></div>
+  view(`${SXCSS}${ZCSS}${VCSS}<div class="card"><div class="hd"><span class="tag ${A.tp}">${esc(A.t)}</span></div><h3 style="margin:6px 0">Resultado: ${ok} de 4</h3>${zRes(st.res.map(r=>[r[0],r[1]]))}
+  <div class="vres">${[F1,F2].map((f,i)=>`<figure><figcaption>${i?"Después":"Al llegar"}: viento del ${VDIR[f/45]}</figcaption><div class="zmap">${vMap({L,pc:st.pcs[i],wind:f,want:dn(f)})}</div></figure>`).join("")}</div>
+  <p class="mut" style="font-size:.88rem">Las flechas muestran hacia dónde va el viento. En amarillo, tu Puesto de Comando y los grupos que quedaban viento abajo.</p>
+  <p class="mut">Cuando el viento cambia, lo que estaba bien puede dejar de estarlo: se revisan el puesto, las zonas y la acción protectora.</p></div>
   <div class="row"><button class="btn full" id="vnx">Ver resultado</button></div>`);
   $("#vnx").onclick=()=>onEnd(ok,4,st.miss);}
  draw();}
@@ -2435,9 +2471,9 @@ const GRND=[
  {un:"1005",pn:"268",ctx:"Autotanque en una rotonda. Pierde por una válvula; no hay fuego.",q:"El producto está resaltado y no hay fuego. ¿De dónde sale la distancia de acción protectora?",o:[["De la Tabla 1, entrando por el número ONU",1,"Resaltado y sin fuego: aislamiento y acción protectora de la Tabla 1. Mientras se busca, ya se aplican los 100 m de la guía 125."],["De la guía 125, en «Incendio»",0,"Esa distancia es para un tanque en llamas, y no lo hay."],["De la guía 125: los 100 m alcanzan",0,"Los 100 m son la acción inmediata. Para un resaltado, la acción protectora sale de la Tabla 1."],["Del número de peligro, el 268 del panel",0,"El número de peligro dice qué tipo de riesgo hay, no distancias."]]},
  {un:"1789",pn:"80",ctx:"Autotanque con una pérdida chica por una brida. No hay fuego. En la cuneta se ve un líquido que humea.",q:"Pierde un líquido y no hay fuego. ¿Qué aíslas ya?",o:[["50 m en todas las direcciones",1,"Guía 157: 50 m para líquidos. Ojo: el 1050 (cloruro de hidrógeno anhidro) es otro producto, un gas, y está resaltado."],["100 m y la Tabla 1",0,"Eso corresponde al 1050, el gas anhidro. El 1789 es la solución, guía 157, sin resaltar."],["800 m a la redonda",0,"Es para un tanque involucrado en un incendio."],["25 m en todas las direcciones",0,"Es la distancia de la guía para sólidos."]]},
  {un:"1017",pn:"265",ctx:"Autotanque chocado; el fuego alcanza el tanque.",q:"Está resaltado, pero el tanque está en llamas. ¿Qué distancia rige?",o:[["800 m a la redonda",1,"Con un tanque en llamas, la distancia sale de la guía, en «Incendio», aunque el producto esté resaltado."],["La de la Tabla 1, por ser resaltado",0,"La Tabla 1 es para el derrame sin fuego."],["100 m en todas las direcciones",0,"Es la acción inmediata, sin fuego."],["1600 m a la redonda",0,"Esa es la cifra de otras guías, como la 115 o la 125. La guía 124 dice 800 m."]]},
- {un:"1495",doc:"Clorato de sodio",docx:"Bolsones de 1000 kg · 22 unidades",ctx:"Camión volcado con bolsones rotos y polvo blanco en la banquina. El panel quedó debajo del camión. El chofer te alcanza la documento de transporte.",q:"Hay polvo derramado y no hay fuego. ¿Qué aíslas ya?",o:[["25 m en todas las direcciones",1,"Guía 140: 25 m para sólidos."],["50 m en todas las direcciones",0,"Es la distancia de la guía para líquidos."],["100 m viento abajo",0,"Es para un derrame grande."],["800 m a la redonda",0,"Es para un tanque involucrado en un incendio."]]},
- {un:"1824",doc:"Hidróxido de sodio en solución",docx:"Cisterna · 18.000 L",ctx:"Camión volcado: el panel quedó aplastado y no se lee. El chofer te muestra la documento de transporte. Pierde poco; no hay fuego.",q:"Pierde un líquido y no hay fuego. ¿Qué aíslas ya?",o:[["50 m en todas las direcciones",1,"Guía 154: 50 m para líquidos."],["25 m en todas las direcciones",0,"Es la distancia de la guía para sólidos."],["800 m a la redonda",0,"Es para un tanque involucrado en un incendio."],["Lo que indique la Tabla 1",0,"El producto no está resaltado."]]},
- {un:"2672",doc:"Amoníaco en solución",docx:"Bidones de 200 L · 40 unidades",ctx:"Camión de reparto con un bidón roto. El chofer te muestra la documento de transporte. Hay olor fuerte; no hay fuego.",q:"Un bidón roto, sin fuego. ¿Qué aíslas ya?",o:[["50 m en todas las direcciones",1,"Amoníaco en solución, guía 154, no resaltado: 50 m para líquidos. El 1005, amoníaco anhidro, es otro producto."],["100 m y la Tabla 1",0,"Eso corresponde al 1005, el amoníaco anhidro, que es un gas licuado. La solución es la guía 154."],["1600 m a la redonda",0,"Es la guía 125 con un tanque en llamas."],["25 m en todas las direcciones",0,"Es la distancia de la guía para sólidos."]]}];
+ {un:"1495",doc:"Clorato de sodio",docx:"Bolsones de 1000 kg · 22 unidades",ctx:"Camión volcado con bolsones rotos y polvo blanco en la banquina. El panel quedó debajo del camión. El chofer te alcanza el documento de transporte.",q:"Hay polvo derramado y no hay fuego. ¿Qué aíslas ya?",o:[["25 m en todas las direcciones",1,"Guía 140: 25 m para sólidos."],["50 m en todas las direcciones",0,"Es la distancia de la guía para líquidos."],["100 m viento abajo",0,"Es para un derrame grande."],["800 m a la redonda",0,"Es para un tanque involucrado en un incendio."]]},
+ {un:"1824",doc:"Hidróxido de sodio en solución",docx:"Cisterna · 18.000 L",ctx:"Camión volcado: el panel quedó aplastado y no se lee. El chofer te muestra el documento de transporte. Pierde poco; no hay fuego.",q:"Pierde un líquido y no hay fuego. ¿Qué aíslas ya?",o:[["50 m en todas las direcciones",1,"Guía 154: 50 m para líquidos."],["25 m en todas las direcciones",0,"Es la distancia de la guía para sólidos."],["800 m a la redonda",0,"Es para un tanque involucrado en un incendio."],["Lo que indique la Tabla 1",0,"El producto no está resaltado."]]},
+ {un:"2672",doc:"Amoníaco en solución",docx:"Bidones de 200 L · 40 unidades",ctx:"Camión de reparto con un bidón roto. El chofer te muestra el documento de transporte. Hay olor fuerte; no hay fuego.",q:"Un bidón roto, sin fuego. ¿Qué aíslas ya?",o:[["50 m en todas las direcciones",1,"Amoníaco en solución, guía 154, no resaltado: 50 m para líquidos. El 1005, amoníaco anhidro, es otro producto."],["100 m y la Tabla 1",0,"Eso corresponde al 1005, el amoníaco anhidro, que es un gas licuado. La solución es la guía 154."],["1600 m a la redonda",0,"Es la guía 125 con un tanque en llamas."],["25 m en todas las direcciones",0,"Es la distancia de la guía para sólidos."]]}];
 function runGre(id,onEnd,onExit){
  const A=ACTS[id],N=4,hl=GRND.filter(r=>r.un==="1005"||r.un==="1017"),doc=GRND.filter(r=>r.doc),rest=GRND.filter(r=>!r.doc&&!hl.includes(r));
  const R=shuffle([shuffle(rest)[0],shuffle(hl)[0],shuffle(doc)[0],shuffle(rest)[1]]);
@@ -2455,7 +2491,7 @@ function runGre(id,onEnd,onExit){
     if(!r.doc)h+=`<div style="max-width:220px;margin:0 auto">${greTruck(r.pn,r.un,null)}</div>`;
     h+=found?`<div class="fb"><b>${ent[0]} · ${esc(ent[1])}</b>Guía ${ent[2]}${ent[3]?" · resaltado en verde":""}.</div>`:`<p class="qtx">Encuentra el producto en la GRE.</p>${guided?`<div class="gk">Con ayuda: ${r.doc?"con el nombre se entra por las páginas ordenadas por nombre.":"con el número ONU se entra por las páginas ordenadas por número."} Lee la fila completa: hay productos con números y nombres parecidos.</div>`:""}`;
     h+=`<div class="gre-box">${greView(v)}</div>`;
-    if(v.pick&&!found){const e=GIDX.find(x=>x[0]===v.pick);h+=`<div class="fb bad">Esa fila es el ${e[0]}, ${esc(e[1])}: no es lo que dice ${r.doc?"la documento de transporte":"el panel"}. Busca de nuevo.</div>`;}
+    if(v.pick&&!found){const e=GIDX.find(x=>x[0]===v.pick);h+=`<div class="fb bad">Esa fila es el ${e[0]}, ${esc(e[1])}: no es lo que dice ${r.doc?"el documento de transporte":"el panel"}. Busca de nuevo.</div>`;}
     if(found){h+=`<p class="qtx">${esc(r.q)}</p>${guided?`<div class="gk">Con ayuda: abre las páginas naranjas, en la guía ${ent[2]}, y lee «Evacuación»: cada línea es para una situación distinta.</div>`:""}<div class="opts" id="gop">${r.O.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o[0])}</button>`).join("")}</div><div id="gfb"></div>`;}
    }
    h+=`</div><div class="row"><button class="btn sec" id="qx">Salir</button></div>`;
@@ -3590,7 +3626,7 @@ LEVELS[5].acts.push("pm1");
 
 /* ================= ESTADO ================= */
 const EQIMG=new Set(["rki","gmi","pac_cl2","pac_nh3","pac_ph3","radeye","idf","pm1703","dmc"]);
-const VER="v0.37.1",VDATE="16/12/2026",KEY="hazmat_uy_entrenador_v1",CARDCAP=20;
+const VER="v0.38",VDATE="27/12/2026",KEY="hazmat_uy_entrenador_v1",CARDPTS=10;
 let S;
 function blank(){return {name:"",theme:"dark",act:{},test:{},lock:{},cards:{},cpts:0};}
 try{S=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){S=blank();}
@@ -3628,7 +3664,8 @@ function starsHTML(n,big){return `<span class="stars${big?" big":""}" aria-label
 /* ================= REGLAS ================= */
 function starsFor(p){return p>=1?3:p>=.8?2:p>=.6?1:0;}
 function actPts(id){const a=S.act[id];return a?a.pts:0;}
-function totalPts(){let t=(S.cpts||0)+(S.kt?(S.kt.bestOk||0)*10:0);for(const k in S.act)t+=S.act[k].pts||0;for(const k in S.test)if(S.test[k].passed)t+=100*(+k);return t;}
+function cardPts(){return CARDPTS*CARDS.filter(c=>S.cards&&S.cards[c.id]).length;}
+function totalPts(){let t=cardPts()+(S.kt?(S.kt.bestOk||0)*10:0);for(const k in S.act)t+=S.act[k].pts||0;for(const k in S.test)if(S.test[k].passed)t+=100*(+k);return t;}
 function builtActs(){return LEVELS.flatMap(l=>l.acts);}
 function dominio(){const all=builtActs();if(!all.length)return 0;let s=0;all.forEach(id=>s+=(S.act[id]?S.act[id].stars:0));return Math.round(100*s/(3*all.length));}
 function twoStar(){return builtActs().filter(id=>S.act[id]&&S.act[id].stars>=2).length;}
@@ -3647,6 +3684,8 @@ function applyTheme(){document.documentElement.dataset.theme=S.theme;$("#thm").i
 const REVH="T9FM9Y";
 function revBar(){$("#revbar").classList.toggle("hide",!S.rev);}
 function exitRev(){S.rev=false;save();revBar();home();}
+/* conteo de uso (GoatCounter): solo estos nombres fijos; nunca nombre, código ni puntaje */
+function usoEv(k){try{if(!S.rev&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"uy-"+k,title:"Entrenador UY: "+k,event:true});}catch(e){}}
 function hud(){$("#hdpts").textContent=totalPts()+" pts";}
 $("#revx").onclick=exitRev;
 $("#mnu").innerHTML=ICO.menu;$("#mnu").onclick=menuOpen;
@@ -3758,6 +3797,7 @@ function welcome(){
  view(`<div class="card"><div class="banner"><img src="${IMG.banner}" alt="Escudo de Haz-Mat Uruguay con bomberos en traje de protección química en una planta industrial"></div><div class="collabrow"><span>en colaboración con</span><img src="${IMG.e_pp}" alt="Produtos Perigosos CBMAM"></div>
  <h2>Entrenador de Materiales Peligrosos</h2>
  <p>Detección, EPP, descontaminación y gestión de la escena, en 6 niveles. Cada nivel se abre recién cuando dominas el anterior.</p>
+ <p class="mut" style="font-size:.9rem">Hecho por y para Haz-Mat Uruguay, y abierto a todos. Lo que depende de nuestros equipos o de las normas de Uruguay está señalado.</p>
  <div class="form"><div><label for="nm">Tu nombre</label><input id="nm" maxlength="40" placeholder="Aparece en los resultados" autocomplete="name"></div></div>
  <div class="row"><button class="btn full" id="go">Empezar</button></div><div class="row"><button class="lnk" id="wimp">Recuperar progreso desde una copia</button></div><p class="mut center" style="font-size:.75rem;margin:12px 0 0">Versión ${VER} · ${VDATE}</p></div>`);
  $("#wimp").onclick=()=>backupScreen(true);
@@ -3799,7 +3839,7 @@ function howto(){
  <h3>Estrellas</h3><p>Cada actividad da estrellas según los aciertos:</p>
  <div class="kv"><span>${starsHTML(1)} </span><b>60 % o más</b></div><div class="kv"><span>${starsHTML(2)}</span><b>80 % o más</b></div><div class="kv"><span>${starsHTML(3)}</span><b>100 %, sin errores</b></div>
  <h3 style="margin-top:14px">Prueba del nivel</h3><p>Se abre cuando todas las actividades del nivel tienen al menos 2 estrellas. Para aprobar hace falta 80 % de aciertos. Incluye algunas preguntas de los niveles anteriores.</p><p>Si no apruebas, juega otra vez cualquier actividad del nivel y la prueba se vuelve a abrir.</p>
- <h3 style="margin-top:14px">Puntos</h3><p>Los puntos no abren niveles: lo que los abre es el dominio. De cada actividad cuenta solo tu mejor resultado, así que repetir no infla el total. Las tarjetas dan 1 punto cada una, la primera vez, hasta ${CARDCAP} puntos.</p><p>El <b>Repaso del día</b> suma 20 puntos por acierto, hasta 100 por día. Solo cuenta el primero de cada día.</p><h3 style="margin-top:14px">Medallas por nivel</h3><p>Bronce: aprobar la prueba del nivel. Plata: además, todas las actividades del nivel con 3 estrellas. Oro: además, la prueba del nivel con 100 %.</p><h3 style="margin-top:14px">Ranking del mes</h3><p>Cuenta los puntos que sumas en el mes, con cualquier actividad, prueba o repaso. Se empieza de cero el día 1.</p>
+ <h3 style="margin-top:14px">Puntos</h3><p>Los puntos no abren niveles: lo que los abre es el dominio. De cada actividad cuenta solo tu mejor resultado, así que repetir no infla el total. Cada tarjeta da ${CARDPTS} puntos la primera vez que la lees.</p><p>El <b>Repaso del día</b> suma 20 puntos por acierto, hasta 100 por día. Solo cuenta el primero de cada día.</p><h3 style="margin-top:14px">Medallas por nivel</h3><p>Bronce: aprobar la prueba del nivel. Plata: además, todas las actividades del nivel con 3 estrellas. Oro: además, la prueba del nivel con 100 %.</p><h3 style="margin-top:14px">Ranking del mes</h3><p>Cuenta los puntos que sumas en el mes, con cualquier actividad, prueba o repaso. Se empieza de cero el día 1.</p>
  <h3 style="margin-top:14px">Tarjetas de repaso</h3><p>Están todas abiertas desde el principio, para repasar cuando quieras.</p>
  <h3 style="margin-top:14px">Nivel máximo</h3><p>Al aprobar la prueba del nivel 6 se abre una pantalla final especial, que también puedes compartir.</p>
  <h3 style="margin-top:14px">Nivel bonus</h3><p>Al aprobar la prueba del nivel 6 también se abre un nivel bonus, sobre armas de destrucción masiva y agentes de guerra química. Es optativo: suma puntos, pero no hace falta para llegar al nivel máximo.</p>
@@ -3819,7 +3859,7 @@ function level(n){GLOFF=false;
  view(`<div class="lvnav"><button class="btn sec" id="lvp" ${pv?"":"disabled"} aria-label="Nivel anterior">‹ ${pv?lvName(pv):""}</button><button class="btn sec" id="lvn" ${nxOk?"":"disabled"} aria-label="Nivel siguiente">${nx?(nxOk?"":"🔒 ")+lvName(nx):""} ›</button></div>
  <div class="card"><div style="display:flex;gap:12px;align-items:center">${lvPic(n,96)}<div style="min-width:0"><div class="tag">${lvName(n)}</div><h2 style="margin-top:6px">${L.t}</h2><p class="mut" style="margin:0">${L.d}</p></div></div></div>
  ${Object.keys(byTp).map(tp=>`<div class="card"><span class="tag ${tp}">${TOPICS[tp]}</span><div style="margin-top:10px">${byTp[tp].map(id=>{const A=ACTS[id],r=S.act[id];
-  return `<button class="act" data-id="${id}"><span class="tx"><b>${A.t}</b><small>${A.d}</small></span>${starsHTML(r?r.stars:0)}<span class="best">${r?`${Math.round(r.best*100)} %`:"—"}</span></button>`;}).join("")}</div></div>`).join("")}
+  return `<button class="act" data-id="${id}"><span class="tx"><b>${A.t}</b><small>${A.d}${locTag(id)}</small></span>${starsHTML(r?r.stars:0)}<span class="best">${r?`${Math.round(r.best*100)} %`:"—"}</span></button>`;}).join("")}</div></div>`).join("")}
  <div class="card"><h3>Prueba del ${lvName(n).toLowerCase()}</h3>
  ${t.passed?`<p><span class="chip ok">Aprobada con ${Math.round(t.best*100)} %</span></p><p class="mut">Puedes repetirla cuando quieras para entrenar.</p>`:`<p class="mut">12 preguntas. Para aprobar: 80 % de aciertos.</p>`}
  ${!ready?`<div class="lockbox">${ICO.lock}<div>Consigue al menos 2 estrellas en todas las actividades del nivel. Tienes ${have} de ${L.acts.length}.</div></div>`:lk?`<div class="lockbox">${ICO.lock}<div>Juega otra vez alguna actividad de este nivel para habilitar un nuevo intento.</div></div>`:""}
@@ -3856,11 +3896,20 @@ function pickFresh(sid,list,n){
  for(let k=0;k<Math.min(2,out.length);k++){if(tail.has(out[k]._k)){const cand=[];for(let j=Math.ceil(out.length/2);j<out.length;j++)if(!tail.has(out[j]._k))cand.push(j);if(cand.length){const j=cand[Math.floor(Math.random()*cand.length)];[out[k],out[j]]=[out[j],out[k]];}}}
  S.lastRun[sid]=out.map(x=>x._k);save();return out;
 }
+/* reparte las respuestas de la partida, sin dos casos de la misma densidad ni tres respuestas iguales seguidas */
+function gasDen(x){const m=/· ([\d,]+)$/.exec(x.gas||"");return m?m[1]:null;}
+function pickBal(id,L,n,cats){
+ const seenD=new Set(),U=shuffle(L).filter(x=>{const d=gasDen(x);if(d==null)return true;if(seenD.has(d))return false;seenD.add(d);return true;});
+ const have=Array.from({length:cats},(_,c)=>U.filter(x=>x.c===c).length),q=have.map(()=>0);
+ let left=n;while(left>0){const ks=shuffle(have.map((h,c)=>c).filter(c=>q[c]<have[c]));if(!ks.length)break;for(const c of ks){if(!left)break;q[c]++;left--;}}
+ const P=q.flatMap((k,c)=>k?pickFresh(id+"|c"+c,U.filter(x=>x.c===c),k):[]);
+ const bad=a=>a.some((x,i)=>i>1&&x.c===a[i-1].c&&x.c===a[i-2].c);
+ let out=shuffle(P);for(let t=0;t<200&&bad(out);t++)out=shuffle(P);return out;}
 function buildItems(id,count,fresh){
  const A=ACTS[id],n=count||A.n;fresh=fresh!==false;
  if(A.type==="mcq"||A.type==="cls"){
   const L=A.q.map(x=>Object.assign({},x,{_k:id+"|"+ikey(x)}));
-  const P=fresh?pickFresh(id,L,n):shuffle(L).slice(0,n);
+  const P=A.bal&&fresh?pickBal(id,L,n,A.cats.length):fresh?pickFresh(id,L,n):shuffle(L).slice(0,n);
   return P.map(x=>A.type==="mcq"?{q:x.q,img:x.img,fsvg:x.fsvg,gauge:x.gauge,fico:A.fico,opts:shuffle(x.o),ans:x.o[0],e:x.e,_k:x._k}:{q:x.q,img:x.img,room:A.room,gas:x.gas,opts:A.cats,ans:A.cats[x.c],e:x.e,g2:!A.room&&A.cats.length===4||A.cats.length===2,_k:x._k});
  }
  if(A.type==="gen"){
@@ -4058,9 +4107,9 @@ function cardFor(m,act){const id=m.c||CARDMAP[ckey(m.q)]||(act&&ACTCARD[act]);re
 function missHTML(miss,act){return miss.length?`<div class="card"><h3>Para repasar</h3><ul class="miss">${miss.slice(0,12).map(m=>{const c=cardFor(m,act);return `<li><span>${esc(m.q)} <b>→ ${esc(m.ans)}</b></span>${c?`<button class="vt" data-c="${c}">${ICO.cards}Ver tarjeta</button>`:""}</li>`;}).join("")}</ul></div>`:"";}
 function cardPop(id){const c=CARDS.find(x=>x.id===id);if(!c)return;let z=document.getElementById("cpop");if(z)z.remove();
  z=document.createElement("div");z.id="cpop";z.setAttribute("role","dialog");z.setAttribute("aria-label",c.t);
- z.innerHTML=`<div class="cpc"><button class="zx" aria-label="Cerrar">×</button><span class="tag ${c.tp}">${TOPICS[c.tp]}</span><h3>${esc(c.t)}</h3><div class="cpb">${gl(cardText(esc(c.x)))}</div><button class="btn sec full cpx">Volver al resultado</button></div>`;
+ z.innerHTML=`<div class="cpc"><button class="zx" aria-label="Cerrar">×</button><span class="tag ${c.tp}">${TOPICS[c.tp]}</span><h3>${esc(c.t)}</h3><div class="cpb">${gl(cardText(esc(c.x)))}${locNote(LOCC[c.id])}</div><button class="btn sec full cpx">Volver al resultado</button></div>`;
  document.body.appendChild(z);requestAnimationFrame(()=>z.classList.add("on"));
- if(!S.rev&&!S.cards[id]){S.cards[id]=1;if((S.cpts||0)<CARDCAP)S.cpts=(S.cpts||0)+1;save();hud();achCheck();}
+ if(!S.rev&&!S.cards[id]){S.cards[id]=1;save();hud();achCheck();}
  const close=()=>{z.classList.remove("on");setTimeout(()=>z.remove(),180);document.removeEventListener("keydown",k);};const k=e=>{if(e.key==="Escape")close();};
  z.onclick=e=>{if(e.target===z||e.target.closest(".zx")||e.target.closest(".cpx"))close();};document.addEventListener("keydown",k);z.querySelector(".zx").focus();}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".vt[data-c]");if(b)cardPop(b.dataset.c);});
@@ -4101,7 +4150,7 @@ function test(n,res){
   if(S.rev){view(`<div class="card center">${p>=.8?`<div class="fogo">${ICO.flame}${CHEER}</div>`:`<h2>Todavía no</h2>`}<div class="big">${Math.round(p*100)} %</div><div class="mut">${ok} de ${total} aciertos</div><p class="mut" style="margin-top:10px">Modo revisión: este resultado no se registró.</p></div>${missHTML(miss)}<div class="row"><button class="btn" id="bl">Volver al nivel ${n}</button></div>`);$("#bl").onclick=()=>level(n);if(p>=1&&n>MAINLV)setTimeout(()=>semiPop(true),600);return;}
   const t=S.test[n]||{passed:false,best:0,tries:0},was=t.passed;
   t.tries++;if(p>t.best)t.best=p;
-  const pass=p>=.8;if(pass)t.passed=true;else if(!was)S.lock[n]=true;
+  const pass=p>=.8;if(pass&&!was)usoEv("prueba-nivel-"+n+"-aprobada");if(pass)t.passed=true;else if(!was)S.lock[n]=true;
   S.test[n]=t;save();hud();if(p>=1&&n>MAINLV)SEMIARM=true;setTimeout(achCheck,300);
   const up=pass&&!was&&n<MAINLV,fin=pass&&n===MAINLV,bon=pass&&!was&&n===MAINLV&&LEVELS.length>MAINLV;
   view(`<div class="card center">${pass?`<div class="fogo">${ICO.flame}${CHEER}</div><p class="mut">Prueba del ${lvName(n).toLowerCase()} aprobada</p>`:`<h2>Todavía no</h2><p class="mut">Faltó poco: hace falta 80 %.</p>`}
@@ -4137,7 +4186,7 @@ function ktestRun(){
   if(S.rev){view(`<div class="card center"><h2>Test de conocimientos</h2><div class="big">${p} %</div><div class="mut">${ok} de ${total} aciertos</div><p class="mut" style="margin-top:10px">Modo revisión: este resultado no se registró.</p></div>${missHTML(miss)}<div class="row"><button class="btn" id="bk">Volver</button></div>`);$("#bk").onclick=ktest;return;}
   const k=S.kt||{tries:0,best:0,bestOk:0};
   if(k.first==null)k.first=k.tries===0?p:(k.tries===1?k.last:-1);
-  k.tries++;k.last=p;k.lastOk=ok;k.lastTot=total;k.lastDay=dayNum();if(ok>(k.bestOk||0)){k.bestOk=ok;k.best=p;}if(p===100)k.p100=1;S.kt=k;save();hud();setTimeout(achCheck,300);
+  k.tries++;k.last=p;k.lastOk=ok;k.lastTot=total;k.lastDay=dayNum();if(ok>(k.bestOk||0)){k.bestOk=ok;k.best=p;}if(p===100)k.p100=1;S.kt=k;usoEv("test-terminado");save();hud();setTimeout(achCheck,300);
   ktestShare(miss);
  }});
 }
@@ -4187,15 +4236,15 @@ function ktestShare(miss){
 function cards(tp,lv){
  tp=tp||"all";lv=lv||0;
  const list=CARDS.filter(c=>(tp==="all"||c.tp===tp)&&(!lv||c.lv===lv)),seen=CARDS.filter(c=>S.cards[c.id]).length;
- view(`<div class="card"><h2>Tarjetas de repaso</h2><p class="mut">Toca una tarjeta para abrirla. Repasadas: ${seen} de ${CARDS.length} · puntos de repaso: ${S.cpts||0} de ${CARDCAP}.</p>
+ view(`<div class="card"><h2>Tarjetas de repaso</h2><p class="mut">Toca una tarjeta para abrirla. Repasadas: ${seen} de ${CARDS.length} · ${CARDPTS} puntos por cada una, la primera vez: llevas ${cardPts()}.</p>
  <div class="filters">${[["all","Todas"],...Object.entries(TOPICS)].map(([k,v])=>`<button class="fl ${tp===k?"on":""}" data-tp="${k}">${v}</button>`).join("")}</div>
  <div class="filters">${[0,...LEVELS.map(l=>l.n)].map(n=>`<button class="fl ${lv===n?"on":""}" data-lv="${n}">${n?(isBonus(n)?"Bonus":"Nivel "+n):"Todos los niveles"}</button>`).join("")}</div></div>
- ${list.length?list.map(c=>`<div class="kcard" style="border-left-color:var(--${{det:"blue",epi:"acc",dec:"good",cena:"acc2",int:"mut",gen:"blue"}[c.tp]})"><button data-id="${c.id}" aria-expanded="false"><span class="tag ${c.tp}">${TOPICS[c.tp]}</span><b>${esc(c.t)}</b>${S.cards[c.id]?'<span class="seen">✓</span>':""}</button><div class="body hide">${gl(cardText(esc(c.x)))}</div></div>`).join(""):`<div class="card mut">Todavía no hay tarjetas para este filtro.</div>`}
+ ${list.length?list.map(c=>`<div class="kcard" style="border-left-color:var(--${{det:"blue",epi:"acc",dec:"good",cena:"acc2",int:"mut",gen:"blue"}[c.tp]})"><button data-id="${c.id}" aria-expanded="false"><span class="tag ${c.tp}">${TOPICS[c.tp]}</span><b>${esc(c.t)}</b>${S.cards[c.id]?'<span class="seen">✓</span>':""}</button><div class="body hide">${gl(cardText(esc(c.x)))}${locNote(LOCC[c.id])}</div></div>`).join(""):`<div class="card mut">Todavía no hay tarjetas para este filtro.</div>`}
  <div class="row"><button class="btn sec" id="bk">Volver</button></div>`);
  document.querySelectorAll("[data-tp]").forEach(b=>b.onclick=()=>cards(b.dataset.tp,lv));
  document.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>cards(tp,+b.dataset.lv));
  document.querySelectorAll(".kcard>button").forEach(b=>b.onclick=()=>{const body=b.nextElementSibling,open=body.classList.toggle("hide")===false;b.setAttribute("aria-expanded",open);
-  const id=b.dataset.id;if(open&&!S.cards[id]){S.cards[id]=1;if((S.cpts||0)<CARDCAP)S.cpts=(S.cpts||0)+1;save();hud();achCheck();if(!b.querySelector(".seen"))b.insertAdjacentHTML("beforeend",'<span class="seen">✓</span>');}});
+  const id=b.dataset.id;if(open&&!S.cards[id]){S.cards[id]=1;save();hud();achCheck();if(!b.querySelector(".seen"))b.insertAdjacentHTML("beforeend",'<span class="seen">✓</span>');}});
  $("#bk").onclick=home;
 }
 
@@ -4396,7 +4445,7 @@ function rankWire(){
  $("#rks").onclick=()=>{const n=$("#rkn").value.trim();if(!n){$("#rkm").textContent="Escribe un nombre.";$("#rkn").focus();return;}
   if(S.rev){$("#rkm").textContent="En el modo revisión no se puede enviar al ranking.";return;}
   if(!RANK.form){$("#rkm").textContent="El ranking todavía no está habilitado.";return;}
-  window.open(rankUrl(n),"_blank","noopener");S.rk=1;save();achCheck();$("#rkm").textContent="Se abrió el formulario con tus datos: tócale «Enviar». Hace falta conexión a internet.";};
+  window.open(rankUrl(n),"_blank","noopener");usoEv("ranking-formulario-abierto");S.rk=1;save();achCheck();$("#rkm").textContent="Se abrió el formulario con tus datos: tócale «Enviar». Hace falta conexión a internet.";};
  $("#rkv").onclick=()=>window.open(RANK.page,"_blank","noopener");
  let rkq=0;$("#rkq").onclick=()=>{const n=$("#rkn").value.trim();if(!n){$("#rkm").textContent="Escribe el nombre con el que figuras en el ranking.";$("#rkn").focus();return;}
   if(S.rev){$("#rkm").textContent="En el modo revisión no se puede usar el ranking.";return;}
@@ -4576,7 +4625,7 @@ function mjPickM(id,a){S.lastSit=S.lastSit||{};const last=S.lastSit[id];const c=
   return out;}
  buildItems=function(id,count,fresh){
   const out=base(id,count,fresh),A=ACTS[id];
-  if(!A||!["mcq","cls","gen"].includes(A.type))return out;
+  if(!A||!["mcq","cls","gen"].includes(A.type)||(A.bal&&fresh!==false))return out;
   if(A.type==="gen")return spread(out);
   const max=A.type==="cls"?2:1,cnt={},keep=[],ks=new Set();
   out.forEach(x=>{const k=kq(x);if((cnt[k]||0)<max){cnt[k]=(cnt[k]||0)+1;keep.push(x);ks.add(x._k);}});
@@ -4660,7 +4709,7 @@ let GVLV=0;
 })();
 </script>
 <script>/* v0.36 · NOVEDADES DE LA VERSIÓN: aparece una vez por dispositivo al entrar con una versión más nueva; se vuelve a abrir tocando la versión junto al nombre */
-const NOVEDADES={"v0.37.1":{"f": "16/12/2026", "c": [], "x": ["Prueba por mensajes: cuando una pregunta da la respuesta de la anterior, se abre recién al confirmar la anterior (mensajes 2 y 5).", "Tero Tuerto de noche: la zona cubre casi todo el pueblo, y los controles de acceso y los cortes lo tienen en cuenta."]},"v0.37":{"f": "16/12/2026", "c": ["Medallas por nivel: bronce al aprobar la prueba, plata con todas las actividades en ★★★ y oro con la prueba al 100 %.", "Repaso del día: 5 preguntas de los niveles aprobados. Suma hasta 100 puntos por día.", "Ranking del mes: cuentan los puntos que sumes en el mes, así que siempre se puede competir.", "Al ganar una medalla o un logro, puedes enviar tu resultado al ranking con un toque."], "x": ["Las medallas por puntos (1.500, 6.000 y 12.000) se reemplazan por las medallas de cada nivel.", "Desde 10 % LEL: se extrema el control de las fuentes de ignición (ya no dice que no se entra a trabajar)."]},"v0.36.1":{"f": "16/12/2026", "c": ["Al ganar un logro se abre un aviso en el centro de la pantalla, con el logro animado y una vibración corta en el celular.", "En el inicio, «Logros» marca cuántos son nuevos hasta que entres a verlos."], "x": ["El aviso de logro anterior era una franja chica que se iba sola y casi nadie la veía."]},"v0.36": {"f": "16/12/2026", "c": ["Objetivo al empezar cada actividad y «Lo que te llevas» al terminar.", "Test de conocimientos con dos versiones por pregunta y temas nuevos. Queda como autoevaluación.", "Más casos prácticos: lecturas del PID, radiación, fosgeno y otros.", "Tarjeta «VOC no es LEL» y casos de fugas de gas con el multigás."], "x": ["El vapor también contamina: quien estuvo en la nube pasa por la descontaminación.", "Unas 60 opciones reescritas para que la correcta no se adivine por el largo o la forma.", "Ajustes de redacción en tarjetas, glosario y preguntas."]}};
+const NOVEDADES={"v0.38":{"f": "27/12/2026", "c": ["«El viento cambia» tiene un plano nuevo: un pueblo con un frigorífico, una brújula y grupos con ícono. Al final se ven las flechas del viento.", "Cada tarjeta que lees por primera vez suma 10 puntos, sin tope. También cuentan las que ya leíste.", "Las actividades y tarjetas sobre equipos del Departamento o normas de Uruguay lo aclaran, para quienes entran desde otro lugar."], "x": ["«¿Dónde mido?»: ya no salen tres casos seguidos con la misma respuesta, ni dos gases con la misma densidad en una partida."]},"v0.37.1":{"f": "16/12/2026", "c": [], "x": ["Prueba por mensajes: cuando una pregunta da la respuesta de la anterior, se abre recién al confirmar la anterior (mensajes 2 y 5).", "Tero Tuerto de noche: la zona cubre casi todo el pueblo, y los controles de acceso y los cortes lo tienen en cuenta."]},"v0.37":{"f": "16/12/2026", "c": ["Medallas por nivel: bronce al aprobar la prueba, plata con todas las actividades en ★★★ y oro con la prueba al 100 %.", "Repaso del día: 5 preguntas de los niveles aprobados. Suma hasta 100 puntos por día.", "Ranking del mes: cuentan los puntos que sumes en el mes, así que siempre se puede competir.", "Al ganar una medalla o un logro, puedes enviar tu resultado al ranking con un toque."], "x": ["Las medallas por puntos (1.500, 6.000 y 12.000) se reemplazan por las medallas de cada nivel.", "Desde 10 % LEL: se extrema el control de las fuentes de ignición (ya no dice que no se entra a trabajar)."]},"v0.36.1":{"f": "16/12/2026", "c": ["Al ganar un logro se abre un aviso en el centro de la pantalla, con el logro animado y una vibración corta en el celular.", "En el inicio, «Logros» marca cuántos son nuevos hasta que entres a verlos."], "x": ["El aviso de logro anterior era una franja chica que se iba sola y casi nadie la veía."]},"v0.36": {"f": "16/12/2026", "c": ["Objetivo al empezar cada actividad y «Lo que te llevas» al terminar.", "Test de conocimientos con dos versiones por pregunta y temas nuevos. Queda como autoevaluación.", "Más casos prácticos: lecturas del PID, radiación, fosgeno y otros.", "Tarjeta «VOC no es LEL» y casos de fugas de gas con el multigás."], "x": ["El vapor también contamina: quien estuvo en la nube pasa por la descontaminación.", "Unas 60 opciones reescritas para que la correcta no se adivine por el largo o la forma.", "Ajustes de redacción en tarjetas, glosario y preguntas."]}};
 const NOVKEY=KEY+"_version_vista";
 function novCmp(a,b){const p=v=>String(v||"").replace(/^v/,"").split(".").map(n=>parseInt(n,10)||0);const x=p(a),y=p(b);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d;}return 0;}
 function novPop(){
@@ -4782,7 +4831,9 @@ function monthKey(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMont
 const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","setiembre","octubre","noviembre","diciembre"];
 function monthName(){const d=new Date();return MESES[d.getMonth()];}
 {const _tp=totalPts;totalPts=function(){return _tp()+(S.rdp||0);};}
-function mpSync(){if(S.rev||!S.name)return;const t=totalPts(),m=monthKey();
+function mpSync(){if(S.rev||!S.name)return;
+ if(!S.c38){if(typeof S.mpl==="number")S.mpl+=cardPts()-(S.cpts||0);S.c38=1;}
+ const t=totalPts(),m=monthKey();
  if(!S.mp||S.mp.m!==m)S.mp={m,p:0};if(typeof S.mpl!=="number")S.mpl=t;if(t>S.mpl)S.mp.p+=t-S.mpl;S.mpl=t;}
 function monthPts(){return S.mp&&S.mp.m===monthKey()?S.mp.p:0;}
 {const _sv=save;save=function(){try{mpSync();}catch(e){}_sv();};}
@@ -4809,7 +4860,7 @@ achCheck=function(){
  S.ach=(S.ach||[]).filter(id=>!/^m[123]$/.test(id));if(nv.length)S.achNew=(S.achNew||[]).concat(nv);save();})();
 
 /* --- invitación al ranking desde el aviso --- */
-function rankQuick(){if(S.rev||!RANK.form||!S.name)return rankScreen();window.open(rankUrl(S.name),"_blank","noopener");S.rk=1;save();achCheck();toast("Se abrió el formulario: tócale «Enviar»");}
+function rankQuick(){if(S.rev||!RANK.form||!S.name)return rankScreen();window.open(rankUrl(S.name),"_blank","noopener");usoEv("ranking-formulario-abierto");S.rk=1;save();achCheck();toast("Se abrió el formulario: tócale «Enviar»");}
 {const _ap=achPop;achPop=function(list){_ap(list);const b=document.querySelector("#achp .bt");if(!b||S.rev||!RANK.form)return;
  b.insertAdjacentHTML("afterend",`<button class="lnk" id="achr" style="position:relative;margin-top:10px">Enviar mi resultado al ranking del mes</button>`);
  $("#achr").onclick=()=>{const z=$("#achp");if(z)z.remove();rankQuick();};};}
@@ -4846,7 +4897,7 @@ function repaso(){GLOFF=false;resClear();
  const items=rdLevels().length?rdItems():rdItemsAll();
  runQuiz({title:"Repaso del día",tp:"gen",items,onExit:home,onEnd:(ok,total,miss)=>{
   const first=!rdDone()&&!S.rev,pts=first?ok*20:0;
-  if(first){S.rd={d:dayNum(),ok,p:pts};S.rdp=(S.rdp||0)+pts;const dd=new Date(),k=dd.getFullYear()+"-"+(dd.getMonth()+1)+"-"+dd.getDate();S.days=S.days||[];if(!S.days.includes(k))S.days.push(k);save();hud();}
+  if(first){usoEv("repaso-del-dia");S.rd={d:dayNum(),ok,p:pts};S.rdp=(S.rdp||0)+pts;const dd=new Date(),k=dd.getFullYear()+"-"+(dd.getMonth()+1)+"-"+dd.getDate();S.days=S.days||[];if(!S.days.includes(k))S.days.push(k);save();hud();}
   view(`<div class="card center"><span class="tag gen">Repaso del día</span><div class="big" style="margin-top:8px">${ok} de ${total}</div>
   <p>${S.rev?"Modo revisión: no se registró.":first?`<b>+${pts} puntos</b> para el ranking de ${monthName()}.`:"Ya sumaste los puntos de hoy. Mañana hay otro repaso."}</p>
   <p class="mut" style="margin:0">Puntos de ${monthName()}: <b>${monthPts().toLocaleString("es-UY")}</b></p></div>${missHTML(miss)}
@@ -4882,6 +4933,7 @@ function rdItemsAll(){const QT=["mcq","cls"],acts=shuffle(builtActs().filter(id=
 .hero .stat .mpts{display:block;font-size:.7rem;color:var(--mut);margin-top:2px}`;
  document.head.appendChild(st);
  /* la pantalla que ya está dibujada se vuelve a dibujar con lo nuevo */
+ try{if(S.name&&!S.rev)save();}catch(e){}
  try{if(S.name&&$("#bt")&&$("#bach"))home();}catch(e){}})();
 </script>
 <style>.pm-wait{opacity:.6;border:2px dashed currentColor;border-radius:10px;padding:12px 14px;margin:10px 0}.pm-frz{border:0;margin:0;padding:0;min-width:0}.pm-frz .pm-it{opacity:.85}.pm-cf{margin-top:10px}</style></body>
