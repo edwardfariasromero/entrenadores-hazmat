@@ -1,5 +1,26 @@
 # Entrenador de Materiales Peligrosos · Haz-Mat Uruguay
 
+## v0.39 · 31/12/2026
+- **Área de concentración de víctimas (ACV)**: en el glosario y en una tarjeta nueva de nivel 1, «Instalaciones del SCI». También en las tarjetas de los 8 pasos, zonas de trabajo y triage START, en «Arma la escena», «Encontrar los errores en la escena» y descontaminación masiva, y con una pregunta nueva en el pesquero amarrado y en la terminal.
+- **Tero Tuerto**:
+  - Los cortes de calles se marcan en el plano, con las calles del Barrio Norte incluidas en la versión que termina de día.
+  - Preguntas nuevas: qué apoyo pedir (3 puntos), por dónde entran los recursos (2) y dónde va el ACV (1). El total sigue en 100.
+  - La densidad del gas se lee en un dato de la FDS.
+  - Al rotar el viento, la zona anterior se mantiene hasta tener mediciones. Corregida la devolución, que nombraba lugares que ya estaban adentro.
+  - Girar el cilindro: se aclara que la guía 124 lo sugiere, pero lo decide la unidad Haz-Mat.
+  - Incendio: se aclara que los 800 m se usan como criterio prudente con cilindros de una tonelada.
+  - Modo evaluación: indica si se aprueba, con 70 de 100.
+- **Frases completas**: unas 50 preguntas, respuestas y devoluciones que estaban demasiado resumidas (Tero Tuerto, cisterna en la ruta, planta de agua y otras). Las respuestas incorrectas se alargaron también, para que la correcta no se note por el largo.
+- **Términos**: se quitó «descontaminación básica», que no se enseña; «a salud» pasó a «personal de salud» o «servicio de salud»; en el nivel 5 se dice «viento abajo» en lugar de «sotavento».
+- **Tarjetas nuevas del nivel 4**: «Organización del SCI» y «Objetivo, estrategia y táctica». La de limitaciones de la detección explica qué es una detección provisional.
+- **Tarjetas releídas**: unas 25 reescritas con frases completas, y en unas 40 el primer elemento ya no queda fuera de la lista.
+- **CO₂**: se aclara que además de desplazar el oxígeno es tóxico (desde 4 %), y que el multigás puede no alarmar. En «Marca la zona caliente», el caso de la bodega con CO₂ pasó a ser nitrógeno en un laboratorio.
+- **Palabras con dos sentidos**: los agentes que dañan los pulmones son «sofocantes» (GRE 2024) y «estrategia» se usa solo para quién lo hace y con qué. Los lacrimógenos figuran como antidisturbios.
+- **Aislamiento inicial**: los 100 m son para un producto desconocido; identificado, rige su guía.
+- **Glosario**: FDS, PTI, SCI, PC, CI, ARNR, triage, multigás, AL1 / AL2, HF, dispositivo secundario, precursor, factor de corrección, DNB y CIAT.
+- **Clases de la ONU (nivel 2)**: actividad nueva «Las clases y sus rótulos», con los 15 rótulos de la GRE 2024. La tarjeta de las clases pasó al nivel 2 y muestra los rótulos. Quien ya tenía plata u oro en el nivel 2 la recupera al hacer la actividad nueva con 3 estrellas.
+- La versión con el diseño clásico queda en `Entrenador-Materiales-Peligrosos-HazMat-UY_v0.39-diseno-clasico.html`.
+
 ## v0.38 · 27/12/2026
 - **«El viento cambia»**: plano nuevo. Un pueblo con un frigorífico en el centro, brújula de 8 rumbos junto al viento, puntos con letras de la A a la H que se mezclan en cada partida y grupos con ícono y nombre. En la devolución se ven los dos planos con las flechas del viento, el Puesto de Comando elegido y los grupos que quedaban viento abajo.
 - **Tarjetas**: 10 puntos por cada tarjeta leída por primera vez, sin tope (antes 1 punto, hasta 20). Las ya leídas suman al total, pero no a los puntos del mes.
