@@ -472,6 +472,7 @@ footer p:first-child{display:flex;flex-wrap:wrap;gap:0 22px}
 <section id="deteccion" class="cm" aria-label="Simulador de detección" hidden>
   <!-- ===== Inicio ===== -->
   <section id="scr-inicio" class="cscreen">
+    <div class="msg alerta" id="d-fin" role="status" style="margin:0 0 12px" hidden></div>
     <div class="ccard">
       <div class="paso">Simulador de detección</div>
       <h2>Buscar una fuente</h2>
@@ -491,9 +492,17 @@ footer p:first-child{display:flex;flex-wrap:wrap;gap:0 22px}
 
     <div class="ccard">
       <div class="paso">Paso 1</div>
-      <h2>Nombre del ejercicio</h2>
-      <p class="sub">Es lo que ve el bombero arriba de la pantalla.</p>
+      <h2>Nombre y duración</h2>
+      <p class="sub">El nombre es lo que ve el bombero arriba de la pantalla.</p>
       <input type="text" id="i-nombre" maxlength="40" value="Búsqueda de fuente" aria-label="Nombre del ejercicio">
+      <p class="sub" style="margin:14px 0 8px">Al terminar el tiempo, el enlace y el código QR dejan de funcionar. El máximo es de 24 horas y se cuenta desde que se fija la fuente.</p>
+      <div class="frow">
+        <label style="grid-column:1/-1">Duración del ejercicio
+          <select id="i-dur"><option value="60">1 hora</option><option value="120">2 horas</option><option value="240">4 horas</option><option value="480">8 horas</option><option value="720">12 horas</option><option value="1440" selected>24 horas (máximo)</option><option value="otro">Elegir otro tiempo</option></select>
+        </label>
+        <label id="lab-h" hidden>Horas (hasta 24)<input type="number" id="i-h" min="0" max="24" step="1" value="3" inputmode="numeric"></label>
+        <label id="lab-m" hidden>Minutos<input type="number" id="i-m" min="0" max="59" step="1" value="0" inputmode="numeric"></label>
+      </div>
     </div>
 
     <div class="ccard">
@@ -537,12 +546,14 @@ footer p:first-child{display:flex;flex-wrap:wrap;gap:0 22px}
       <div class="paso">Paso 4</div>
       <h2>Pasar el ejercicio a los bomberos</h2>
       <p class="sub">Cada bombero escanea el código con la cámara del celular o abre el enlace. El lugar de la fuente va dentro del enlace y no se muestra en pantalla.</p>
+      <div class="msg info" id="i-vence" style="margin-bottom:12px"></div>
       <div class="qr" id="i-qr"></div>
       <div class="dos">
         <button class="cb pri" id="i-compartir">Compartir enlace</button>
         <button class="cb" id="i-copiar">Copiar enlace</button>
       </div>
       <div class="msg info" id="i-control">Control: distancia de este celular a la fuente.</div>
+      <button class="cb ancho" id="i-renovar" style="margin-bottom:10px">Generar un enlace nuevo, con el tiempo desde ahora</button>
       <button class="cb ancho" id="i-probar">Abrir el detector en este celular</button>
     </div>
   </section>
@@ -551,7 +562,7 @@ footer p:first-child{display:flex;flex-wrap:wrap;gap:0 22px}
   <section id="scr-bombero" class="cscreen" hidden>
     <div class="bbar">
       <button class="bk" data-go="inicio" aria-label="Volver a Detección">←</button>
-      <div class="bname"><small>Ejercicio</small><span id="b-nombre">Sin ejercicio cargado</span></div>
+      <div class="bname"><small id="b-hasta">Ejercicio</small><span id="b-nombre">Sin ejercicio cargado</span></div>
       
       <span class="pill" id="b-pill">GPS…</span>
       <button class="icb" data-tema aria-label="Cambiar a modo claro u oscuro"></button>
@@ -591,7 +602,7 @@ footer p:first-child{display:flex;flex-wrap:wrap;gap:0 22px}
   </section>
 </section>
 
-  <footer><p><a href="../">← Volver a la portada de Haz-Mat Uruguay</a> <a data-dev href="mailto:edward.farias.romero@gmail.com">Enviar una devolución</a></p><p>Material de instrucción del Departamento de Materiales Peligrosos y Protección Ambiental (DNB). Basado en el manual de operación del fabricante (2009.02 OM) y en fotografías del ejemplar del Departamento. No reemplaza el manual ni la práctica con el equipo real. Lo marcado como <i>reconstruido</i> se dedujo del manual o de las fotos y falta confirmarlo con el equipo.</p><p><b>El simulador de detección no mide radiación real:</b> calcula la lectura con el GPS y la brújula del celular. La respuesta según la orientación es aproximada, porque el manual no la detalla.</p><p>Versión de prueba 0.9 · Departamento de Materiales Peligrosos y Protección Ambiental.</p></footer>
+  <footer><p><a href="../">← Volver a la portada de Haz-Mat Uruguay</a> <a data-dev href="mailto:edward.farias.romero@gmail.com">Enviar una devolución</a></p><p>Material de instrucción del Departamento de Materiales Peligrosos y Protección Ambiental (DNB). Basado en el manual de operación del fabricante (2009.02 OM) y en fotografías del ejemplar del Departamento. No reemplaza el manual ni la práctica con el equipo real. Lo marcado como <i>reconstruido</i> se dedujo del manual o de las fotos y falta confirmarlo con el equipo.</p><p><b>El simulador de detección no mide radiación real:</b> calcula la lectura con el GPS y la brújula del celular. La respuesta según la orientación es aproximada, porque el manual no la detalla.</p><p>Versión de prueba 0.10 · Departamento de Materiales Peligrosos y Protección Ambiental.</p></footer>
 </div>
 
 <script>
@@ -1576,7 +1587,7 @@ function rInicio(){
 function devolucion(a){
   const T={inicio:"Inicio",aprender:"Aprender",explorar:"Explorar",practicar:"Practicar",deteccion:"Detección"};
   const donde=T[VISTA]+(VISTA==="aprender"&&L.li!=null?`, lección ${L.li+1}`:"")+(VISTA==="practicar"&&P.idx<EX.length?`, consigna ${P.idx+1}`:"");
-  a.href="mailto:edward.farias.romero@gmail.com?subject="+encodeURIComponent("Devolución PM1703 (v0.9)")+"&body="+encodeURIComponent(`Sección: ${donde}\nQué no se entendió, no coincide con el equipo o falta:\n\nCelular o computadora:\n`);
+  a.href="mailto:edward.farias.romero@gmail.com?subject="+encodeURIComponent("Devolución PM1703 (v0.10)")+"&body="+encodeURIComponent(`Sección: ${donde}\nQué no se entendió, no coincide con el equipo o falta:\n\nCelular o computadora:\n`);
 }
 
 /* ============ Aprender: recorrido desde cero ============ */
@@ -4246,7 +4257,7 @@ const fmtD = d => (d<10?fmt(d,2):d<1000?fmt(d,1):fmt(Math.round(d),0))+" µSv/h"
 /* --- pantallas --- */
 const scr = id => { ["inicio","instructor","bombero"].forEach(s=>$("#scr-"+s).hidden = s!==id); window.scrollTo(0,0); document.body.classList.toggle("enbombero",id==="bombero"); if(id==="bombero") startBombero(); else { stopGPS(); lQuiet(); dormir(); } if(id==="instructor") calc(); };
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{ Snd.init(); Snd.tick(); scr(b.dataset.go); }));
-$("#go-bombero").addEventListener("click",()=>{ Snd.init(); if(!ESC||ESC.desk) ESC=ULT; scr("bombero"); });
+$("#go-bombero").addEventListener("click",()=>{ Snd.init(); if(!ESC||ESC.desk) ESC=ULT; if(vencido(ESC)){ terminar(ESC); return; } scr("bombero"); });
 $("#go-instructor").addEventListener("click",()=>{ Snd.init(); scr("instructor"); });
 
 /* --- GPS --- */
@@ -4262,10 +4273,27 @@ function stopGPS(){ if(watchId!=null){ navigator.geolocation.clearWatch(watchId)
 let lock=null;
 function dormir(){ if(lock){ try{ lock.release(); }catch(e){} lock=null; } }
 async function keepAwake(){ try{ if("wakeLock" in navigator && !lock){ lock=await navigator.wakeLock.request("screen"); lock.addEventListener("release",()=>{lock=null;}); } }catch(e){} }
-document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible" && enBombero()) keepAwake(); });
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible" && enBombero()){ controlarFin(); if(enBombero()) keepAwake(); } });
 
 /* ===== Instructor ===== */
-const I = {la:null, lo:null, acc:null};
+const I = {la:null, lo:null, acc:null, t0:0}; // t0: desde cuándo corre el tiempo del ejercicio (ms)
+/* --- duración: el vencimiento viaja en el enlace (x, en segundos); no hay servidor que lo cierre --- */
+const DURMAX=1440, DURMIN=5; // minutos
+function duracion(){ const v=$("#i-dur").value; return v==="otro" ? clamp(Math.round((parseFloat($("#i-h").value)||0)*60+(parseFloat($("#i-m").value)||0)),DURMIN,DURMAX) : +v; }
+const vence = () => Math.floor(I.t0/1000)+duracion()*60;
+const vencido = e => !!(e && !e.desk && (!e.x || Date.now()/1000>=e.x)); // sin x: enlace anterior a la v0.10, bloqueado por orden de Edward
+function cuando(x){ // «hoy a las 16:20», «mañana a las 9:05» o «el 2/1 a las 9:05»
+  const d=new Date(x*1000), h=d.toLocaleTimeString("es-UY",{hour:"2-digit",minute:"2-digit",hour12:false}), dia=k=>{ const n=new Date(); n.setDate(n.getDate()+k); return n.toDateString()===d.toDateString(); };
+  return (dia(0)?"hoy":dia(1)?"mañana":dia(-1)?"ayer":"el "+d.getDate()+"/"+(d.getMonth()+1))+" a las "+h;
+}
+function verVence(){
+  const b=$("#i-vence"), x=vence(), f=Date.now()/1000>=x; b.className="msg "+(f?"alerta":"info");
+  b.innerHTML = f ? "<b>Este enlace ya venció</b> ("+cuando(x)+"). Para seguir, generar un enlace nuevo y volver a compartirlo." : "El enlace funciona hasta <b>"+cuando(x)+"</b>. Si se cambia algo del ejercicio, hay que volver a compartirlo.";
+}
+setInterval(()=>{ if(I.la!=null) verVence(); },5000);
+$("#i-dur").addEventListener("change",()=>{ const o=$("#i-dur").value!=="otro"; $("#lab-h").hidden=o; $("#lab-m").hidden=o; });
+["#i-h","#i-m"].forEach(s=>$(s).addEventListener("change",()=>{ const t=duracion(); $("#i-h").value=Math.floor(t/60); $("#i-m").value=t%60; calc(); }));
+$("#i-renovar").addEventListener("click",()=>{ Snd.init(); Snd.tick(); I.t0=Date.now(); makeShare(); $("#i-renovar").textContent="Enlace nuevo listo: volver a compartirlo"; setTimeout(()=>$("#i-renovar").textContent="Generar un enlace nuevo, con el tiempo desde ahora",2500); });
 function srcParams(){
   const iso=$("#i-iso").value, bg=clamp(parseFloat($("#i-bg").value)||0.1,0.02,1);
   let d1, label;
@@ -4286,7 +4314,7 @@ function calc(){
   $("#i-calc").innerHTML = rows.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join("");
   if(I.la!=null) makeShare();
 }
-["#i-iso","#i-act","#i-d1","#i-bg","#i-nombre","#i-dbg"].forEach(s=>$(s).addEventListener("input",calc));
+["#i-iso","#i-act","#i-d1","#i-bg","#i-nombre","#i-dbg","#i-dur","#i-h","#i-m"].forEach(s=>$(s).addEventListener("input",calc));
 $("#i-iso").addEventListener("change",calc);
 
 let avg=null, avgTimer=null;
@@ -4295,7 +4323,7 @@ $("#i-fijar").addEventListener("click",()=>{
   avg={n:0,la:0,lo:0,w:0,best:1e9,last:null,t0:performance.now()}; btn.disabled=true; box.className="msg"; box.textContent="Buscando señal de GPS…";
   const show=()=>{ const s=(performance.now()-avg.t0)/1000; box.textContent = avg.n ? `Promediando… ${Math.min(15,Math.floor(s))} / 15 s · ${avg.n} lecturas · precisión ±${Math.round(avg.last)} m` : "Buscando señal de GPS…"; return s; };
   const finish=()=>{
-    clearInterval(avgTimer); I.la=avg.la/avg.w; I.lo=avg.lo/avg.w; I.acc=avg.best; avg=null; stopGPS(); btn.disabled=false; btn.textContent="Volver a fijar la fuente";
+    clearInterval(avgTimer); I.la=avg.la/avg.w; I.lo=avg.lo/avg.w; I.acc=avg.best; I.t0=Date.now(); avg=null; stopGPS(); btn.disabled=false; btn.textContent="Volver a fijar la fuente";
     box.className = I.acc<=10?"msg ok":"msg alerta";
     box.textContent = `Fuente fijada · precisión ±${Math.round(I.acc)} m` + (I.acc>10?" · señal regular: conviene repetir en un lugar más despejado":"");
     Snd.beep(3100,0.08,3); makeShare(); uso("ejercicio-preparado"); $("#i-share").hidden=false; $("#i-share").scrollIntoView({behavior:"smooth"});
@@ -4308,9 +4336,10 @@ $("#i-fijar").addEventListener("click",()=>{
     const w=1/Math.max(c.accuracy,1)**2; avg.la+=c.latitude*w; avg.lo+=c.longitude*w; avg.w+=w; avg.n++; avg.best=Math.min(avg.best,c.accuracy); avg.last=c.accuracy; show();
   }, (err,code)=>{ if(code!==1 && avg && avg.n) return; /* corte pasajero: se sigue promediando */ clearInterval(avgTimer); avg=null; btn.disabled=false; box.className="msg alerta"; box.textContent=err; });
 });
-function scenario(){ const p=srcParams(); return {v:1, n:($("#i-nombre").value||"Ejercicio").slice(0,40), la:+I.la.toFixed(7), lo:+I.lo.toFixed(7), d1:+p.d1.toFixed(3), bg:p.bg, lb:p.label, dbg:$("#i-dbg").checked?1:0}; }
+function scenario(){ const p=srcParams(); return {v:1, n:($("#i-nombre").value||"Ejercicio").slice(0,40), la:+I.la.toFixed(7), lo:+I.lo.toFixed(7), d1:+p.d1.toFixed(3), bg:p.bg, lb:p.label, x:vence(), dbg:$("#i-dbg").checked?1:0}; }
 function shareURL(){ return baseURL()+"#e="+enc(scenario()); }
 function makeShare(){
+  verVence();
   const url=shareURL();
   try{ const q=qrcode(0,"L"); q.addData(url); q.make(); $("#i-qr").innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true}); }
   catch(e){ $("#i-qr").textContent="No se pudo generar el código. Usar el enlace."; }
@@ -4329,6 +4358,13 @@ const enBombero=()=>document.body.classList.contains("enbombero");
 let ULT=null; // último ejercicio recibido por enlace
 let ESC=null, pos=null, lastR=null, lastAcc=null; // pos filtrada {la,lo,acc}
 function loadScenario(){ ESC=ULT=readHash(); }
+// al vencer se cierra el detector, también a quien esté adentro, y se avisa
+function terminar(e){
+  const c=$("#d-fin"); c.innerHTML=(e.x ? "<b>Este ejercicio ya terminó.</b> «"+esc(e.n)+"» venció "+cuando(e.x)+"." : "<b>Este enlace ya no funciona.</b> Es de un ejercicio anterior, preparado sin fecha de vencimiento.")+" Para seguir practicando, pedir al instructor un enlace nuevo.";
+  ESC=ULT=null; Vib.parar(); scr("inicio"); c.hidden=false;
+}
+const controlarFin=()=>{ if(enBombero()&&vencido(ESC)) terminar(ESC); };
+setInterval(controlarFin,1000);
 
 /* --- orientación del equipo (brújula e inclinación del celular) ---
    La cara del clip del PM1703 (la que se orienta al objeto) corresponde a la parte de atrás del celular,
@@ -4403,6 +4439,8 @@ function dbgText(t){ $("#b-dbg").innerHTML=t; }
 function startBombero(){
   keepAwake(); lQuiet(); setView("front");
   $("#scr-bombero").classList.toggle("desk",!!(ESC&&ESC.desk));
+  $("#d-fin").hidden=true;
+  $("#b-hasta").textContent = ESC&&ESC.x ? "Hasta "+cuando(ESC.x) : "Ejercicio";
   $("#b-nombre").textContent = ESC ? ESC.n : "Sin ejercicio cargado";
   $("#b-noesc").hidden = !!ESC; $("#b-desk").hidden = !(ESC&&ESC.desk); $("#b-dbg").hidden = !(ESC&&ESC.dbg);
   const pill=$("#b-pill"); pos=null; lastR=null; lastAcc=null;
@@ -4432,7 +4470,8 @@ DET={ abrir:null,
   entrar(){ const x=this.abrir||"inicio"; this.abrir=null; scr(x); },
   salir(){ stopGPS(); dormir(); document.body.classList.remove("enbombero"); } };
 function ruta(){
-  if(readHash()){ if(I.la==null) uso("ejercicio-abierto"); DET.abrir="bombero"; loadScenario(); setMain("deteccion"); return; }
+  const h=readHash(); if(vencido(h)){ DET.abrir="inicio"; setMain("deteccion"); terminar(h); return; }
+  if(h){ if(I.la==null) uso("ejercicio-abierto"); DET.abrir="bombero"; loadScenario(); setMain("deteccion"); return; }
   const t=location.hash.slice(1); setMain(VISTAS.includes(t)?t:"inicio");
 }
 window.addEventListener("hashchange",ruta);
