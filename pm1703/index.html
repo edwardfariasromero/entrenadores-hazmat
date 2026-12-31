@@ -192,6 +192,11 @@ body.learning #stagecard .holdmeter{margin-top:6px;margin-bottom:12px}
 .refnum circle{fill:#ffffff;stroke:#1b3563;stroke-width:1}
 .refnum text{font:600 8px var(--mono);fill:#1b3563}
 .seg7{transition:none}
+.cfg{margin:12px 0 0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.cfg[hidden]{display:none}
+.cfg .seg{max-width:100%}
+.cfg .seg button{min-height:40px;padding:6px 12px}
+.cfg .note{margin:6px 0 0;max-width:44ch}
 
 /* ===== Formato institucional (el de la calculadora de factores) ===== */
 :root{--azul:#0f2140;--azul2:#1b3563;--rojo:#b3201f;--fondo:#eef1f5;--borde:#cfd6e0;--txt:#1b2230;--sub:#5a6577;--peligro:#a11a1a;
@@ -428,6 +433,13 @@ footer p:first-child{display:flex;flex-wrap:wrap;gap:0 22px}
           <div class="tick" style="left:50%"><span>5 s</span></div>
         </div>
       </div>
+      <div class="cfg" id="cfgrow">
+        <div class="seg" role="group" aria-label="Funciones habilitadas en el equipo simulado">
+          <button data-cfg="dep">Como el del Departamento</button>
+          <button data-cfg="todas">Todo habilitado</button>
+        </div>
+        <p class="note" id="cfgtxt"></p>
+      </div>
       <p class="hint" id="hint">Tocar una pieza para ver su ficha. Los dos botones funcionan como en el equipo: toque corto o mantener presionado. En computadora también responden las teclas <b>M</b> (MODE) y <b>L</b> (LIGHT).</p>
 
       <details class="bench" id="bench" open>
@@ -606,7 +618,7 @@ footer p:first-child{display:flex;flex-wrap:wrap;gap:0 22px}
   </section>
 </section>
 
-  <footer><p><a href="../">← Volver a la portada de Haz-Mat Uruguay</a> <a data-dev href="mailto:edward.farias.romero@gmail.com">Enviar una devolución</a></p><p>Material de instrucción del Departamento de Materiales Peligrosos y Protección Ambiental (DNB). Basado en el manual de operación del fabricante (2009.02 OM) y en fotografías del ejemplar del Departamento. No reemplaza el manual ni la práctica con el equipo real. Lo marcado como <i>reconstruido</i> se dedujo del manual o de las fotos y falta confirmarlo con el equipo.</p><p><b>El simulador de detección no mide radiación real:</b> calcula la lectura con el GPS y la brújula del celular. La respuesta según la orientación es aproximada, porque el manual no la detalla.</p><p>Versión de prueba 0.12 · Departamento de Materiales Peligrosos y Protección Ambiental.</p></footer>
+  <footer><p><a href="../">← Volver a la portada de Haz-Mat Uruguay</a> <a data-dev href="mailto:edward.farias.romero@gmail.com">Enviar una devolución</a></p><p>Material de instrucción del Departamento de Materiales Peligrosos y Protección Ambiental (DNB). Basado en el manual de operación del fabricante (2009.02 OM) y en fotografías y un video de equipos del Departamento. No reemplaza el manual ni la práctica con el equipo real. Lo marcado como <i>reconstruido</i> se dedujo del manual o de las fotos y falta confirmarlo con el equipo.</p><p><b>El simulador de detección no mide radiación real:</b> calcula la lectura con el GPS y la brújula del celular. La respuesta según la orientación es aproximada, porque el manual no la detalla.</p><p>Versión de prueba 0.13 · Departamento de Materiales Peligrosos y Protección Ambiental.</p></footer>
 </div>
 
 <script>
@@ -896,19 +908,18 @@ const PARTS = {
   how:[["Toque corto, con el equipo apagado","Enciende. Primero prueba la pantalla, la luz y las alarmas. Después muestra la versión del programa interno y la carga de la pila, se prueba a sí mismo y calibra por fondo, es decir, mide la radiación natural del lugar para tomarla como referencia."],
        ["Toque corto, con el equipo encendido","Pasa al modo siguiente (según los modos habilitados en el equipo)."],
        ["Mantener ≈ 2 s","Aparece «CAL». Al soltar, el equipo calibra por fondo. En el modo Tasa media, en cambio, aparecen guiones y el conteo acumulado vuelve a cero."],
-       ["Mantener más de 5 s","Pasa de «CAL» al modo Ajuste, donde se cambian la sensibilidad de la búsqueda (coeficiente n), las alarmas y el volumen."],
+       ["Mantener más de 5 s","Pasa de «CAL» al modo Ajuste, donde se cambian las alarmas y el volumen. Si están habilitados, también la sensibilidad de la búsqueda (coeficiente n) y el umbral del modo 0-9."],
        ["Con aviso de pila baja","Silencia el aviso durante 30 min."]],
   field:"Recalibrar con MODE cada vez que cambia el fondo: al entrar o salir de un edificio, o al cambiar de lugar. Durante la calibración el equipo debe quedar quieto.",
   ref:"Manual, sección 6"},
  light:{n:2,name:"Botón LIGHT",view:"front",photo:"front",pt:[79,42.8],src:"man",
   what:"Botón inferior. Ilumina la pantalla, activa la comunicación con la PC y apaga el equipo.",
-  how:[["Toque corto","Enciende la iluminación de la pantalla."],
+  how:[["Toque corto","Enciende la iluminación de la pantalla, que dura unos 5 s."],
        ["Mantener 5 s","Muestra «OFF» y apaga el equipo. El tiempo largo evita apagados accidentales."],
        ["Frente al adaptador IR","Activa la comunicación con la PC («-Ir-»)."],
-       ["En el modo Ajuste","Entra a editar el parámetro y lo modifica (sube el coeficiente n; baja el umbral y el volumen)."]],
+       ["En el modo Ajuste","Activa o desactiva la alarma que se muestra. En el volumen, el primer toque hace parpadear el número y los siguientes lo bajan."]],
   field:"El apagado lleva 5 s a propósito. Con guantes, un toque firme y sostenido; soltar antes de tiempo no apaga.",
-  ref:"Manual, sección 6",
-  noteInf:"Duración de la iluminación en el simulador: 5 s (reconstruido)."},
+  ref:"Manual, sección 6"},
  ir:{n:3,name:"Ventana del puerto infrarrojo (IR)",view:"front",photo:"front",pt:[23.3,31.9],src:"man",
   what:"Ventana roja a la izquierda de la pantalla. Por ella el equipo intercambia datos con una PC, con un adaptador infrarrojo (IrDA) y el programa Polimaster PRD.",
   how:[["Leer historial","Equipo a 0,2 m o menos del adaptador y presionar LIGHT. Al transferirse, el historial se borra del equipo y el equipo se apaga solo."],
@@ -1002,20 +1013,24 @@ const MODES = [
  {id:"reg", name:"Registro gamma"},
  {id:"avg", name:"Tasa media de registro gamma"}
 ];
+// Funciones habilitadas. "Departamento" = lo que mostró un equipo real en el video del 31/12/2026: dos modos y tres ajustes.
+const CFGK="pm1703_funciones";
+const CFG={full:false}; try{ CFG.full=localStorage.getItem(CFGK)==="todas"; }catch(e){}
+const nModos=()=>S.full?MODES.length:2;
 const SENS = 100;          // s⁻¹ por µSv/h (Cs-137, sensibilidad mínima del manual)
 const SAFETY = 30;         // µSv/h: umbral de seguridad (valor a verificar en los equipos)
 const T09 = [0.37,0.45,0.59,0.90,1.20,2.50,5.82,9.58,23.50];
-const CAL_TIME = 10;       // s (reconstruido)
-const LIGHT_TIME = 5;      // s (reconstruido)
+const CAL_TIME = 10;       // s en el simulador; en el equipo real, 60 s (video 31/12/2026)
+const LIGHT_TIME = 5;      // s (video 31/12/2026)
 
 const S = {
   power:"off",      // off | boot | on | adjust | shutdown
-  modeIdx:0, lastOp:0,
+  modeIdx:0, lastOp:0, full:CFG.full,
   dose:0.10,
   samples:[],       // conteos de 0,25 s
   win:[],           // ventana adaptativa
   calN:null, calAcc:0, calT:0, calOn:false,
-  n:5.3, thr09:0.30, aud:true, vib:true, vol:3,
+  n:5.3, thr09:0.30, aud:true, vib:true, vol:5,
   regCount:0, regTime:0,
   light:0,          // s restantes de iluminación
   lowBatt:false, battSilencedUntil:0, battNext:0,
@@ -1063,7 +1078,7 @@ function digit09(d){ let k=0; while(k<9 && d>=T09[k]) k++; return k; }
 /* --- estado visible de la pantalla --- */
 function screen(){
   const D={up:"",low:"",gamma:false,units:[],bar:0,batt:false,neutron:false,all:false,pct:false};
-  if(S.power==="off") return D;
+  if(S.power==="off"){ D.up="OFF "; return D; }
   if(S.msg && performance.now()<S.msgUntil){ Object.assign(D,S.msg); return D; }
   if(S.power==="boot" && S.boot){ Object.assign(D,S.boot.view()); return D; }
   if(S.power==="shutdown"){ D.up="OFF "; return D; }
@@ -1099,7 +1114,7 @@ function render(){
 function powerOn(){ emit("powerOn");
   S.power="boot"; S.calN=null; S.win=[]; S.light=LIGHT_TIME;
   const t0=performance.now();
-  const steps=[ [1000,()=>({all:true})], [1000,()=>({up:"P-1.4"})], [1000,()=>({up:"bAtt",bar:S.lowBatt?3:19})], [2000,()=>({up:"tESt",bar:Math.max(0,Math.round(19*(1-(performance.now()-t0-3000)/2000)))})] ];
+  const steps=[ [1000,()=>({all:true})], [1000,()=>({up:"P-2.1"})], [1000,()=>({up:"bAtt",bar:S.lowBatt?3:19})], [2000,()=>({up:"tESt",bar:Math.max(0,Math.round(19*(1-(performance.now()-t0-3000)/2000)))})] ];
   let acc=0; const marks=steps.map(s=>(acc+=s[0]));
   S.boot={ view(){ const dt=performance.now()-t0; const i=marks.findIndex(m=>dt<m); return i<0?{up:""}:steps[i][1](); }, end:t0+acc };
   alarmOut(3100,1.0,true);
@@ -1146,10 +1161,11 @@ function alarmTick(){
 const ADJ = [
   {k:"n", label:"n"}, {k:"thr", label:"0-9"}, {k:"aud", label:"Aud"}, {k:"vib", label:"Uibr"}, {k:"vol", label:"Aud"}
 ];
+const ajustes=()=>S.full?ADJ:ADJ.slice(2); // en el equipo del Departamento: sonido, vibración y volumen
 function enterAdjust(){ S.power="adjust"; S.calOn=false; S.adj={i:0,edit:false,last:performance.now(),changed:false}; log("Modo Ajuste"); emit("adjEnter"); }
 function exitAdjust(recal){ S.power="on"; S.modeIdx=S.lastOp; S.adj=null; if(recal) startCal(); emit("adjExit",{recal}); }
 function adjScreen(D){
-  const a=S.adj, p=ADJ[a.i], bl = a.edit && S.blink;
+  const a=S.adj, p=ajustes()[a.i], bl = a.edit && S.blink;
   if(p.k==="n"){ D.up=bl?"":"n"+S.n.toFixed(1)+" "; D.gamma=true; }
   else if(p.k==="thr"){ D.up = bl?"":S.thr09.toFixed(2).padStart(5,"0"); D.gamma=true; D.units=["mu","S","v","frac","h"]; D.low="thr"; }
   else if(p.k==="aud"){ D.up="Aud "; D.low=S.aud?"on":"oFF"; }
@@ -1158,7 +1174,7 @@ function adjScreen(D){
   return D;
 }
 function adjPress(btn){
-  const a=S.adj, p=ADJ[a.i]; a.last=performance.now();
+  const a=S.adj, p=ajustes()[a.i]; a.last=performance.now();
   if(p.k==="aud"||p.k==="vib"){
     if(btn==="LIGHT"){ if(p.k==="aud") S.aud=!S.aud; else S.vib=!S.vib; if(S.aud) Snd.beep(3100,0.04,S.vol); emit("toggle",{k:p.k}); return; }
     return adjNext();
@@ -1169,10 +1185,10 @@ function adjPress(btn){
   else if(p.k==="thr"){ S.thr09=clamp(Math.round((S.thr09+(btn==="MODE"?0.01:-0.01))*100)/100,0.15,77.77); }
   else if(p.k==="vol"){ S.vol = clamp(S.vol + (btn==="MODE"?1:-1),1,5); Snd.beep(3100,0.05,S.vol); }
 }
-function adjNext(){ const a=S.adj; a.last=performance.now(); a.edit=false; a.changed=false; a.i++; if(a.i>=ADJ.length) exitAdjust(false); }
+function adjNext(){ const a=S.adj; a.last=performance.now(); a.edit=false; a.changed=false; a.i++; if(a.i>=ajustes().length) exitAdjust(false); }
 function adjTick(now){
   const a=S.adj; if(!a) return; const idle=(now-a.last)/1000;
-  if(a.edit && idle>=6){ const p=ADJ[a.i]; if(p.k==="n"){ log("n = "+S.n.toFixed(1)+": recalibra"); exitAdjust(true); return; } a.edit=false; a.last=now; adjNext(); return; }
+  if(a.edit && idle>=6){ const p=ajustes()[a.i]; if(p.k==="n"){ log("n = "+S.n.toFixed(1)+": recalibra"); exitAdjust(true); return; } a.edit=false; a.last=now; adjNext(); return; }
   if(!a.edit && idle>=4){ exitAdjust(false); }
 }
 
@@ -1205,7 +1221,7 @@ function release(btn){
     if(S.power==="on"){
       if(h.fired5) return;
       if(h.fired2){ if(curMode()==="avg"){ /* reinicio ya hecho */ } else startCal(); return; }
-      S.modeIdx=(S.modeIdx+1)%MODES.length; S.lastOp=S.modeIdx; if(curMode()==="n09"&&S.calN==null) S.calN=10; emit("mode",curMode());
+      S.modeIdx=(S.modeIdx+1)%nModos(); S.lastOp=S.modeIdx; if(curMode()==="n09"&&S.calN==null) S.calN=10; emit("mode",curMode());
       flash(null,0); log("Modo: "+MODES[S.modeIdx].name);
     } else if(S.power==="adjust"){ adjPress("MODE"); }
   }
@@ -1262,21 +1278,21 @@ function piezaHTML(){
 }
 function ahoraHTML(){
   const st = S.power;
-  if(st==="off") return `<h2>Equipo apagado</h2><p>Pantalla en blanco. Para encender: un toque en <b>MODE</b>.</p><p class="muted">Al encender se prueban todos los segmentos, la iluminación y las alarmas durante 1 s; luego aparecen la versión del firmware («P-…»), el nivel de la pila («bAtt»), la autoverificación («tESt») y la calibración por fondo («CAL»).</p>`;
-  if(st==="boot") return `<h2>Arranque</h2><p>Secuencia de autoverificación: segmentos y alarmas, versión de firmware, nivel de pila y prueba interna. Sigue la calibración por fondo.</p><p class="note"><span class="tag inf" style="margin-left:0">Reconstruido</span> La versión «P-1.4» es la de la figura del manual; puede cambiar en cada equipo.</p>`;
+  if(st==="off") return `<h2>Equipo apagado</h2><p>La pantalla muestra «OFF». Para encender: un toque en <b>MODE</b>.</p><p class="muted">Al encender se prueban todos los segmentos, la iluminación y las alarmas durante un momento; luego aparecen la versión del firmware («P-…»), el nivel de la pila («bAtt»), la autoverificación («tESt») y la calibración por fondo («CAL»).</p>`;
+  if(st==="boot") return `<h2>Arranque</h2><p>Secuencia de autoverificación: segmentos y alarmas, versión de firmware, nivel de pila y prueba interna. Sigue la calibración por fondo.</p><p class="note">La versión «P-2.1» es la de un equipo del Departamento; puede cambiar en cada equipo. En el equipo real el encendido completo lleva unos 80 segundos.</p>`;
   if(st==="shutdown") return `<h2>Apagando</h2><p>La pantalla muestra «OFF».</p>`;
-  if(st==="adjust"){ const a=S.adj, p=ADJ[a.i];
+  if(st==="adjust"){ const a=S.adj, p=ajustes()[a.i];
     const desc={n:`<b>Coeficiente n</b>, la sensibilidad de la búsqueda: ${fmtES(S.n,1)}. Más bajo, más sensible. Ajustable de 1,0 a 9,9. Recomendado por el fabricante: 5,3. Con LIGHT se entra a editar; luego <b>LIGHT sube</b> y <b>MODE baja</b>. A los 6 s del último cambio el equipo recalibra solo.`,
       thr:`<b>Umbral de búsqueda</b> del modo 0-9: ${fmtES(S.thr09,2)} µSv/h. Ajustable de 0,15 a 77,77 µSv/h; recomendado 0,3. Con LIGHT se entra a editar; luego <b>MODE sube</b> y <b>LIGHT baja</b>.`,
       aud:`<b>Alarma sonora</b>: ${S.aud?"activada":"desactivada"}. LIGHT la cambia; MODE pasa al parámetro siguiente.`,
       vib:`<b>Alarma vibratoria</b>: ${S.vib?"activada":"desactivada"}. LIGHT la cambia; MODE pasa al parámetro siguiente.`,
       vol:`<b>Volumen</b> de la alarma sonora: ${S.vol} de 5. Con LIGHT el valor parpadea; luego <b>MODE sube</b> y <b>LIGHT baja</b>.`}[p.k];
-    return `<h2>Modo Ajuste <span class="ref">${a.i+1} de ${ADJ.length}</span></h2><p>${desc}</p><div class="field"><b>Atención.</b> En el coeficiente n, LIGHT sube el valor; en el umbral y en el volumen, MODE sube el valor. Así lo indica el texto del manual, pero en sus figuras el coeficiente n sube con MODE. En el equipo real, tocar una vez y mirar si el número subió o bajó.</div><p class="muted">Sin tocar ningún botón durante 4 s, el equipo vuelve al último modo de trabajo. En el equipo real solo aparecen los parámetros que habilitó el administrador desde la PC.</p>`;
+    return `<h2>Modo Ajuste <span class="ref">${a.i+1} de ${ajustes().length}</span></h2><p>${desc}</p>${p.k==="n"?`<div class="field"><b>Atención.</b> En el coeficiente n, LIGHT sube el valor; en el umbral y en el volumen, MODE sube el valor. Así lo indica el texto del manual, pero en sus figuras el coeficiente n sube con MODE. En el equipo real, tocar una vez y mirar si el número subió o bajó.</div>`:""}<p class="muted">Sin tocar ningún botón durante 4 s, el equipo vuelve al último modo de trabajo. En el equipo real solo aparecen los parámetros que habilitó el administrador desde la PC.</p>`;
   }
   const m=curMode(), T=threshold();
   let h="";
   if(S.calOn){
-    return `<h2>Calibración por fondo</h2><p>El equipo mide el fondo del lugar para calcular su umbral de alarma. La escala analógica muestra el avance: ${Math.round(100*S.calT/CAL_TIME)} %.</p><div class="field"><b>En la intervención.</b> Mantener el equipo quieto y lejos de la posible fuente durante la calibración. Si se calibra cerca de la fuente, el umbral queda alto y la búsqueda pierde sensibilidad.</div><p class="note"><span class="tag inf" style="margin-left:0">Reconstruido</span> En el simulador dura ${CAL_TIME} s; en el equipo puede tardar más.</p>`;
+    return `<h2>Calibración por fondo</h2><p>El equipo mide el fondo del lugar para calcular su umbral de alarma. La escala analógica muestra el avance: ${Math.round(100*S.calT/CAL_TIME)} %.</p><div class="field"><b>En la intervención.</b> Mantener el equipo quieto y lejos de la posible fuente durante la calibración. Si se calibra cerca de la fuente, el umbral queda alto y la búsqueda pierde sensibilidad.</div><p class="note">En el simulador dura ${CAL_TIME} segundos. En el equipo del Departamento dura alrededor de un minuto.</p>`;
   }
   const kv=(rows)=>`<dl class="kv">${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("")}</dl>`;
   if(m==="search"||m==="tedsearch"){
@@ -1301,14 +1317,14 @@ function ahoraHTML(){
   }
   if(S.alarm.safety) h+=`<div class="field" style="border-color:var(--bad)"><b>Umbral de seguridad superado.</b> Señal simple cada 1 s: la tasa de dosis superó ${SAFETY} µSv/h. Aplicar tiempo, distancia y blindaje.</div>`;
   if(S.lowBatt) h+=`<p class="note">Pila baja: quedan unas 8 h con fondo normal. MODE silencia el aviso 30 min.</p>`;
-  h+=`<p class="note">Modo ${S.modeIdx+1} de ${MODES.length}. <span class="tag inf" style="margin-left:0">Reconstruido</span> El simulador tiene todos los modos habilitados y en este orden; en cada equipo dependen de la configuración de fábrica.</p>`;
+  h+=`<p class="note">Modo ${S.modeIdx+1} de ${nModos()}. ${S.full?"Están habilitados todos los modos del manual. Un equipo puede tener menos, o en otro orden.":"Son los dos modos que tiene habilitados el equipo del Departamento."}</p>`;
   return h;
 }
 function botonesHTML(){
   const st=S.power; let ctx=[];
   if(st==="off") ctx=[["MODE, toque","Encender"],["LIGHT","Sin efecto"]];
   else if(st==="boot") ctx=[["LIGHT, toque","Iluminación"],["MODE","Esperar el fin del arranque"]];
-  else if(st==="adjust"){ const p=ADJ[S.adj.i].k, e=S.adj.edit;
+  else if(st==="adjust"){ const p=ajustes()[S.adj.i].k, e=S.adj.edit;
     if(p==="aud"||p==="vib") ctx=[["LIGHT","Cambiar On/OFF"],["MODE","Parámetro siguiente"]];
     else if(!e) ctx=[["LIGHT","Editar el valor"],["MODE","Parámetro siguiente"],["Nada, 4 s","Volver al modo de trabajo"]];
     else if(p==="n") ctx=[["LIGHT","Subir 0,1"],["MODE","Bajar 0,1"],["Nada, 6 s","Guardar y recalibrar"]];
@@ -1333,11 +1349,11 @@ function datosHTML(){
   let h=`<h2>Datos técnicos</h2><p class="ref">Manual del fabricante (2009.02 OM)</p><table class="t"><tbody>${rows.map(r=>`<tr><td style="width:44%">${r[0]}</td><td class="m">${r[1]}</td></tr>`).join("")}</tbody></table>`;
   h+=`<h3>Umbral de alarma de búsqueda</h3><p class="m" style="font-size:1rem">Umbral = N + n · √N</p><p>N es la tasa de conteo media durante la calibración por fondo y n el coeficiente del canal gamma (1,0 a 9,9; recomendado 5,3). Un n menor da más sensibilidad y más falsas alarmas; un n mayor da menos sensibilidad y menos falsas alarmas. El equipo hace esta cuenta por separado en cuatro rangos de energía.</p>`;
   h+=`<h3>Umbral de seguridad</h3><p>Advierte un nivel de radiación peligroso con una señal simple cada 1 s. Se configura desde la PC (0,1 a 70 µSv/h). El texto del manual indica 50 µSv/h de fábrica y su Anexo A (valores recomendados) indica 30 µSv/h. <b>El simulador usa ${SAFETY} µSv/h; hay que verificar el valor configurado en los equipos del Departamento.</b></p>`;
-  h+=`<h3>Qué es reconstruido en esta versión</h3><p>Las pantallas siguen los dibujos del manual. Falta confirmar con el equipo:</p><ul>
-    <li>Qué modos tienen habilitados los equipos del Departamento y en qué orden aparecen.</li>
-  <li>Duraciones: iluminación (${LIGHT_TIME} s), calibración (${CAL_TIME} s), pasos del arranque (1 s cada uno).</li>
-  <li>Cuántos segmentos de la escala analógica corresponden a cada nivel.</li>
-  <li>El color del LED y el sonido exacto de las alarmas.</li></ul>`;
+  h+=`<h3>Qué se comprobó con un equipo real</h3><p>Con un video de un equipo del Departamento, del 31/12/2026, se comprobaron las pantallas del encendido, los dos modos, los tres ajustes, la luz (unos 5 s) y el apagado. El encendido completo lleva unos 80 segundos, y de esos la calibración ocupa alrededor de 60. El simulador lo acorta: calibra en ${CAL_TIME} segundos.</p><h3>Qué falta comprobar</h3><ul>
+  <li>Si los demás equipos del Departamento tienen habilitado lo mismo.</li>
+  <li>El umbral de seguridad que tienen cargado.</li>
+  <li>Cuántos segmentos de la escala corresponden a cada nivel.</li>
+  <li>El color del LED, y el sonido y la vibración exactos de las alarmas.</li></ul>`;
   return h;
 }
 function refreshPanel(){
@@ -1358,7 +1374,7 @@ function T09HTML(k){ return `<table class="t"><thead><tr><th style="width:22%">C
 
 /* ============ Practicar: consignas con corrección ============ */
 const PRK = "pm1703_practica_v1";
-const EX = [
+const EXTODAS = [
  {id:"enc", kind:"do", t:"Encender el equipo",
   ctx:"Al llegar a la intervención, el equipo se enciende en la zona fría (el área segura, fuera del perímetro), lejos de la posible fuente.",
   goal:"Encender el equipo y esperar, sin tocar nada, a que termine la calibración por fondo (la medición de la radiación natural del lugar).",
@@ -1401,7 +1417,7 @@ const EX = [
     if(ev==="adjEnter") return {warn:"Se mantuvo más de 5 s y entró al modo Ajuste. Esperar 4 s sin tocar para volver, y repetir soltando al ver «CAL»."};
     if(ev==="calDone") return {ok:`El fondo nuevo es de ${fmtES(S.calN,1)} pulsos por segundo, y ahora el equipo avisa a partir de ${fmtES(threshold(),1)}. El equipo toma ese fondo como normal y deja de avisar. La autocalibración, aunque esté habilitada, no resuelve este caso: al entrar a un edificio hay que recalibrar a mano.`};
   }},
- {id:"q2", kind:"q", t:"Leer el modo 0-9",
+ {id:"q2", full:1, kind:"q", t:"Leer el modo 0-9",
   setup:{power:"on", mode:"n09", dose:1.6},
   ask:"El equipo está en Búsqueda 0-9. Mirar la cifra de la pantalla y buscarla en la tabla. ¿Entre qué valores está la tasa de dosis?",
   extra:()=>T09HTML(),
@@ -1413,7 +1429,7 @@ const EX = [
   hint:"Cuando hay una fuente, los avisos son parejos, se repiten en el mismo lugar y se aceleran al acercarse. Cada tanto el equipo también da avisos sueltos sin que haya una fuente. Si la pila está baja, en la pantalla aparece el dibujo de una pila tachada.",
   opts:["Una falsa alarma, porque fue esporádica e irregular","Una fuente real que quedó a espaldas del detector","Una falla del equipo que obliga a retirarlo del uso","Un aviso de pila baja que conviene atender ya"],
   why:"Las falsas alarmas son esporádicas e irregulares. Las reales son regulares y se aceleran al acercarse a la fuente. Con el coeficiente n en 5,3 y un fondo normal, el fabricante indica como máximo una falsa alarma cada 10 h. Ante la duda, volver a pasar despacio por el mismo lugar."},
- {id:"n45", kind:"do", t:"Bajar el coeficiente n a 4,5",
+ {id:"n45", full:1, kind:"do", t:"Bajar el coeficiente n a 4,5",
   ctx:"Por indicación del jefe de dotación, se aumenta la sensibilidad de la búsqueda para revisar una carga. Eso se hace bajando el coeficiente n: el equipo avisa con menos radiación.",
   goal:"Bajar el coeficiente n de 5,3 a 4,5 y dejar que el equipo recalibre.",
   hint:"Mantener MODE más de 5 s: pasa por «CAL» y entra al modo Ajuste, que empieza por n. LIGHT para editar (el valor parpadea). En este parámetro MODE baja 0,1 y LIGHT sube. Después esperar 6 s sin tocar: guarda y recalibra.",
@@ -1426,7 +1442,7 @@ const EX = [
  {id:"aud", kind:"do", t:"Dejar solo la alarma vibratoria",
   ctx:"Recorrida en un evento con público: el sonido de la alarma no debe inquietar a las personas.",
   goal:"Desactivar la alarma sonora y dejar activada la vibratoria.",
-  hint:"Modo Ajuste (MODE más de 5 s). Con MODE se pasa de parámetro hasta «Aud on»; LIGHT lo cambia a «oFF». El siguiente es «Uibr»: tiene que quedar en «on». Después esperar 4 s sin tocar.",
+  hint:"Mantener MODE más de 5 s, hasta entrar al modo Ajuste. En el equipo del Departamento lo primero que aparece es «Aud on»; con todo habilitado, hay que llegar a él con toques cortos en MODE. LIGHT lo cambia a «oFF». El ajuste siguiente es «Uibr», que tiene que quedar en «on». Después, esperar 4 s sin tocar.",
   setup:{power:"on", mode:"search", dose:0.10},
   check(ev,d,X){
     if(ev==="toggle") X.touched=true;
@@ -1439,7 +1455,7 @@ const EX = [
   hint:"El equipo tiene dos alarmas de radiación. La de búsqueda avisa que hay más radiación que el fondo del lugar, y se acelera al acercarse a la fuente. La de seguridad avisa que la tasa de dosis pasó un valor fijo, que en el simulador es 30 µSv/h, y suena siempre al mismo ritmo, una vez por segundo.",
   opts:["Se superó el umbral de seguridad de tasa de dosis","Se superó el umbral de búsqueda y hay una fuente","El equipo está recalibrando por fondo en ese lugar","El historial está lleno y hay que descargarlo"],
   why:"Una señal simple cada 1 s avisa que la tasa de dosis superó el umbral de seguridad, un valor que se configura desde la PC. Corresponde detenerse, retroceder hasta donde la tasa sea menor y avisar. El simulador usa 30 µSv/h; el valor de los equipos del Departamento está por verificar."},
- {id:"reset", kind:"do", t:"Poner en cero el conteo acumulado",
+ {id:"reset", full:1, kind:"do", t:"Poner en cero el conteo acumulado",
   ctx:"Antes de una nueva recorrida, el conteo acumulado de la anterior tiene que quedar en cero.",
   goal:"Reiniciar el conteo acumulado, que es la suma de todos los pulsos desde la última vez que se puso en cero.",
   hint:"El equipo ya está en Tasa media de registro gamma. Mantener MODE hasta ver guiones.",
@@ -1465,10 +1481,12 @@ const EX = [
   check(ev,d){
     if(ev==="release" && d.btn==="LIGHT" && d.power==="on" && d.dur>0.6 && d.dur<5) return {warn:`Se soltó a los ${fmtES(d.dur,1)} s. El apagado necesita mantener LIGHT 5 s.`};
     if(ev==="release" && d.btn==="MODE" && d.power==="on" && d.dur<2) return {warn:"MODE no apaga: cambia el modo. El apagado es con LIGHT."};
-    if(ev==="powerOff") return {ok:"Equipo apagado. Antes de guardarlo: descontaminación con paño humedecido en alcohol etílico e inspección de carcasa y pantalla."};
+    if(ev==="powerOff") return {ok:"Equipo apagado. La pantalla sigue mostrando «OFF», y es normal. Antes de guardarlo: descontaminación con paño humedecido en alcohol etílico e inspección de carcasa y pantalla."};
   }}
 ];
 
+const listaEX=()=>EXTODAS.filter(e=>CFG.full||!e.full);
+let EX=listaEX();
 const P = { idx:0, X:{}, feed:[], answered:null, order:null, res:{}, active:false };
 try{ const r=JSON.parse(localStorage.getItem(PRK)||"{}"); if(r && typeof r==="object") P.res=r.res||{}; if(Number.isInteger(r.idx)) P.idx=clamp(r.idx,0,EX.length); }catch(e){}
 function pSave(){ try{ localStorage.setItem(PRK, JSON.stringify({res:P.res, idx:P.idx})); }catch(e){} }
@@ -1476,9 +1494,11 @@ function pSave(){ try{ localStorage.setItem(PRK, JSON.stringify({res:P.res, idx:
 function applySetup(s){
   for(const k of ["MODE","LIGHT"]){ held[k]=null; }
   document.querySelectorAll(".btn.down").forEach(b=>b.classList.remove("down"));
-  Object.assign(S,{n:5.3,thr09:0.30,aud:true,vib:true,vol:3,irNear:!!s.irNear,msg:null,adj:null,boot:null,calOn:false,light:0,battSilencedUntil:0,battNext:0,regCount:0,regTime:0,win:[],samples:[]});
+  Object.assign(S,{n:5.3,thr09:0.30,aud:true,vib:true,vol:5,irNear:!!s.irNear,msg:null,adj:null,boot:null,calOn:false,light:0,battSilencedUntil:0,battNext:0,regCount:0,regTime:0,win:[],samples:[]});
   S.lowBatt=!!s.lowBatt; $("#lowbatt").checked=S.lowBatt;
   S.dose=s.dose;
+  // las lecciones usan el equipo del Departamento, salvo las que enseñan funciones no habilitadas
+  S.full = s.full ?? (MODES.findIndex(m=>m.id===s.mode)>1 || (!document.body.classList.contains("learning") && CFG.full));
   if(s.power==="off"){ S.power="off"; S.calN=null; }
   else { S.power="on"; S.modeIdx=MODES.findIndex(m=>m.id===s.mode); S.lastOp=S.modeIdx; S.calN=(s.calDose??s.dose)*SENS; }
   if(s.reg){ S.regCount=s.reg[0]; S.regTime=s.reg[1]; }
@@ -1524,7 +1544,7 @@ function pRender(){
     return;
   }
   const ex=EX[P.idx];
-  let h=`<p class="ref">Consigna ${P.idx+1} de ${n} · ${ex.kind==="q"?"Lectura e interpretación":"Manejo del equipo"}</p><h2>${esc(ex.t)}</h2>`;
+  let h=`<p class="ref">Consigna ${P.idx+1} de ${n} · ${ex.kind==="q"?"Lectura e interpretación":"Manejo del equipo"}${ex.full?" · Función que puede no estar habilitada":""}</p><h2>${esc(ex.t)}</h2>`;
   if(ex.kind==="do"){
     h+=`<div class="field"><b>Situación.</b> ${ex.ctx}</div><p class="goal">${ex.goal}</p>`;
     h+= P.X.hint ? `<p class="phint"><b>Pista.</b> ${ex.hint}</p>` : "";
@@ -1552,6 +1572,19 @@ function pWire(){
     if(a==="restart"){ P.res={}; pStart(0); }
   });
 }
+function verCfg(){
+  document.querySelectorAll("[data-cfg]").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.cfg==="todas")===CFG.full));
+  $("#cfgtxt").textContent = CFG.full ? "Seis modos de trabajo y cinco ajustes: todo lo que describe el manual para este modelo. Cada equipo muestra solo lo que tiene habilitado." : "Dos modos de trabajo y tres ajustes, igual que un equipo del Departamento revisado el 31/12/2026.";
+}
+function setCfg(full){
+  if(CFG.full===full) return; const ex=EX[P.idx];
+  CFG.full=full; try{ localStorage.setItem(CFGK,full?"todas":"dep"); }catch(e){}
+  verCfg(); EX=listaEX(); rInicio();
+  if(P.active){ const i=ex?EX.findIndex(e=>e.id===ex.id):EX.length; pStart(i<0?0:i); return; }
+  S.full=full; if(S.adj) exitAdjust(false);
+  if(S.modeIdx>=nModos()) S.modeIdx=0; S.lastOp=S.modeIdx;
+  refreshPanel(); if(full) uso("todo-habilitado");
+}
 function setMain(t){
   document.querySelectorAll("nav.main button").forEach(x=>x.dataset.main===t?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current"));
   const prac = t==="practicar", apr = t==="aprender";
@@ -1560,7 +1593,8 @@ function setMain(t){
   $("#inicio").hidden=!ini; $("#deteccion").hidden=!det;
   // el mismo equipo simulado se usa en todas las secciones: se lo mueve a donde haga falta
   Vib.parar();
-  if(det) $("#equipo-det").append($("#stagew"),$("#holdmeter")); else $("#stagecard .stagebar").after($("#stagew"),$("#holdmeter"));
+  if(det) $("#equipo-det").append($("#stagew"),$("#holdmeter"),$("#cfgrow")); else $("#stagecard .stagebar").after($("#stagew"),$("#holdmeter"),$("#cfgrow"));
+  $("#cfgrow").hidden=apr;
   if(DET) DET.salir();
   document.body.classList.toggle("learning",apr);
   $("#lhome").hidden = !apr; $("#lpanel").hidden = true; $("#stagecard").hidden=false;
@@ -1584,14 +1618,14 @@ let VISTA="inicio", DET=null;
 const VISTAS=["inicio","aprender","explorar","practicar","deteccion"];
 function goMain(t){ if(location.hash.slice(1)===t) setMain(t); else location.hash=t; }
 function rInicio(){
-  const n=lDone(), N=LESSONS.length, p=EX.filter(e=>P.res[e.id]?.done).length;
+  const n=lDone(), N=NL, p=EX.filter(e=>P.res[e.id]?.done).length;
   $("#in-apr").textContent = n? `${n} de ${N} lecciones completas` : `${N} lecciones y un repaso final`;
   $("#in-pra").textContent = p? `${p} de ${EX.length} consignas resueltas` : `${EX.length} consignas`;
 }
 function devolucion(a){
   const T={inicio:"Inicio",aprender:"Aprender",explorar:"Explorar",practicar:"Practicar",deteccion:"Detección"};
   const donde=T[VISTA]+(VISTA==="aprender"&&L.li!=null?`, lección ${L.li+1}`:"")+(VISTA==="practicar"&&P.idx<EX.length?`, consigna ${P.idx+1}`:"");
-  a.href="mailto:edward.farias.romero@gmail.com?subject="+encodeURIComponent("Devolución PM1703 (v0.12)")+"&body="+encodeURIComponent(`Sección: ${donde}\nQué no se entendió, no coincide con el equipo o falta:\n\nCelular o computadora:\n`);
+  a.href="mailto:edward.farias.romero@gmail.com?subject="+encodeURIComponent("Devolución PM1703 (v0.13)")+"&body="+encodeURIComponent(`Sección: ${donde}\nQué no se entendió, no coincide con el equipo o falta:\n\nCelular o computadora:\n`);
 }
 
 /* ============ Aprender: recorrido desde cero ============ */
@@ -1658,7 +1692,7 @@ const LESSONS=[
  {k:"read",h:"Primero, el lugar",t:`<p>Al encender, el equipo mide la radiación que hay alrededor y la toma como <b>normal</b>. Eso es la <b>calibración por fondo</b>.</p><p>Por eso se enciende <b>lejos de la posible fuente</b>, en la zona fría, que es el área segura fuera del perímetro. Si se enciende al lado, va a tomar la fuente como algo normal y va a avisar tarde.</p>`,dev:"front",setup:{power:"off",dose:D1}},
  {k:"do",h:"Encender",goal:"Encender el equipo y esperar, sin tocar nada, hasta que termine de calibrar.",tip:"Un toque corto en MODE. Después, solo mirar la pantalla.",dev:"front",setup:{power:"off",dose:D1},narr:true,
   check(ev,d,X){ if(ev==="bootDone") X.b=1; if(ev==="press"&&d.btn==="LIGHT"&&S.power==="off") return {warn:"LIGHT no enciende el equipo. Es MODE, el botón de arriba."}; if(ev==="calDone"&&X.b) return {ok:`Listo para trabajar. El fondo de este lugar es de ${fmtES(S.calN,0)} pulsos por segundo.`}; }},
- {k:"read",h:"Lo que pasó en la pantalla",t:`<table class="t"><tbody><tr><td class="m" style="width:30%">todo encendido</td><td>Prueba de la pantalla, la luz y las alarmas. Si falta algún segmento, o si no suena o no vibra, no usarlo e informarlo.</td></tr><tr><td class="m">P-1.4</td><td>Versión del programa interno. Puede ser otra.</td></tr><tr><td class="m">bAtt</td><td>Carga de la pila: cuanto más llena la escala, más carga.</td></tr><tr><td class="m">tESt</td><td>El equipo se prueba a sí mismo. La escala se vacía.</td></tr><tr><td class="m">CAL.</td><td>Mide el fondo. La escala se llena; al completarse, está listo.</td></tr></tbody></table><p class="note">Los tiempos del simulador son aproximados: el equipo real puede tardar más en calibrar.</p>`,dev:"front",setup:{power:"on",mode:"search",dose:D1}},
+ {k:"read",h:"Lo que pasó en la pantalla",t:`<table class="t"><tbody><tr><td class="m" style="width:30%">todo encendido</td><td>Prueba de la pantalla, la luz y las alarmas. Si falta algún segmento, o si no suena o no vibra, no usarlo e informarlo.</td></tr><tr><td class="m">P-2.1</td><td>Versión del programa interno. Puede ser otra.</td></tr><tr><td class="m">bAtt</td><td>Carga de la pila: cuanto más llena la escala, más carga.</td></tr><tr><td class="m">tESt</td><td>El equipo se prueba a sí mismo. La escala se vacía.</td></tr><tr><td class="m">CAL.</td><td>Mide el fondo. La escala se llena; al completarse, está listo.</td></tr></tbody></table><p class="note">El simulador acorta la espera. En el equipo del Departamento, el encendido completo lleva unos 80 segundos, y el último minuto es la calibración.</p>`,dev:"front",setup:{power:"on",mode:"search",dose:D1}},
  {k:"q",v:[0],ask:"Un camarada encendió el equipo al lado del camión sospechoso. ¿Qué problema trae?",o:["Tomó como normal la radiación de la fuente","Gastó la pila mucho más rápido de lo normal","Borró el historial guardado en la memoria","Dejó desactivada la alarma por vibración"],why:"Al calibrar, el equipo calcula a partir de qué nivel avisa, que se llama umbral. Como lo calculó con la fuente al lado, ahora hace falta mucha más radiación para que alarme. Hay que alejarse y volver a calibrar."},
  {k:"do",h:"Volver a calibrar",goal:"Entramos a un edificio y el fondo cambió. Calibrar de nuevo, sin apagar el equipo.",tip:"Mantener MODE unos 2 s, hasta ver «CAL.», y soltar. Si se mantiene más de 5 s, entra al modo Ajuste.",dev:"front",setup:{power:"on",mode:"search",calDose:0.10,dose:0.25},
   check(ev,d){ if(ev==="mode") return {warn:"Fue un toque corto y cambió de modo. Para calibrar hay que mantener MODE hasta ver «CAL.»."}; if(ev==="adjEnter") return {warn:"Se mantuvo más de 5 s y entró al modo Ajuste. Esperar 4 s sin tocar y repetir, soltando al ver «CAL.»."}; if(ev==="calDone") return {ok:`Fondo nuevo: ${fmtES(S.calN,0)} pulsos por segundo. Los avisos se terminan, porque ahora ese es el valor normal.`}; }},
@@ -1679,22 +1713,18 @@ const LESSONS=[
  take:["Primero la unidad, después el número.","s⁻¹ sirve para buscar; µSv/h, para decidir.","Antes de anotar, esperar quieto a que el porcentaje deje de bajar.","Si aparece «-OL-», hay más radiación de la que el equipo puede mostrar: salir de inmediato."],
  x:{ask:"En tasa de dosis, la pantalla muestra «-OL-». ¿Qué se hace?",o:["Salir de inmediato y avisar","Cambiar la pila y repetir","Calibrar en ese mismo lugar","Esperar a que se estabilice"],why:"La tasa supera lo que el equipo puede mostrar. Primero se sale; las comprobaciones se hacen lejos."}},
 
-{id:"modos",b:1,t:"Los modos de trabajo",o:"Recorrer los modos con MODE y elegir el que corresponde a cada tarea.",s:[
- {k:"do",h:"Recorrer los modos",goal:"Dar toques cortos en MODE hasta volver a Búsqueda. En cada modo, leer la explicación.",tip:"Son seis en el simulador. En cada equipo pueden ser menos o venir en otro orden, según cómo lo configuraron.",dev:"front",setup:{power:"on",mode:"search",dose:0.30,calDose:0.30,reg:[7200,720]},
-  check(ev,d,X){ if(ev!=="mode") return; const T={ted:"<b>Medición de tasa de dosis</b> (µSv/h). Para informar y decidir. La alarma de búsqueda no actúa.",tedsearch:"<b>Tasa de dosis con búsqueda</b>. Muestra µSv/h y además avisa como en Búsqueda.",n09:"<b>Búsqueda 0-9</b>. Una sola cifra: a mayor cifra, más radiación.",reg:"<b>Registro gamma</b>. Suma todos los pulsos desde el último reinicio. El símbolo γ parpadea y abajo se ve el tiempo en horas.",avg:"<b>Tasa media</b>. El promedio de pulsos por segundo de ese registro."}; X.v=X.v||{}; X.v[d]=1; if(d==="search"&&Object.keys(X.v).length>=6) return {ok:"Recorrido completo. Se pasa de un modo a otro en círculo."}; return T[d]?{info:T[d]}:null; }},
- {k:"read",h:"Cuál usar",t:`<table class="t"><thead><tr><th>Tarea</th><th>Modo</th></tr></thead><tbody><tr><td>Buscar si hay una fuente y dónde</td><td>Búsqueda (s⁻¹)</td></tr><tr><td>Informar la tasa en un punto o marcar una zona</td><td>Tasa de dosis (µSv/h)</td></tr><tr><td>Avanzar sin dejar de ver µSv/h</td><td>Tasa de dosis con búsqueda</td></tr><tr><td>Vigilar con una indicación simple</td><td>Búsqueda 0-9</td></tr><tr><td>Medir una fuente muy débil durante un tiempo largo</td><td>Registro gamma y tasa media</td></tr></tbody></table><p>El <b>registro gamma</b> suma todos los pulsos desde que se lo pone en cero. La <b>tasa media</b> es el promedio por segundo de esa suma: cuanto más tiempo pasa, más confiable es.</p>`,dev:"front",setup:{power:"on",mode:"search",dose:D1}},
- {k:"read",h:"El modo 0-9",t:`<p>En este modo la pantalla no muestra µSv/h. Muestra una cifra, y cada cifra representa un rango de tasa de dosis (manual, Tabla 4). No hace falta aprenderlos de memoria.</p>${T09HTML()}<p>Los rangos no son iguales: el del 1 es muy angosto y el del 8 es mucho más ancho. El 9 no tiene límite superior: puede ser 24 µSv/h o muchísimo más.</p><p>Este modo no calibra por fondo. Avisa cuando la tasa supera un valor fijo, que de fábrica es 0,3 µSv/h.</p>`,dev:"front",setup:{power:"on",mode:"n09",dose:1.6}},
- {k:"do",h:"Poner el registro en cero",goal:"El equipo está en Tasa media. Reiniciar el conteo acumulado.",tip:"Mantener MODE hasta ver guiones.",dev:"front",setup:{power:"on",mode:"avg",dose:D1,reg:[5400,540]},
-  check(ev,d){ if(ev==="mode") return {warn:"Cambió de modo. Volver a Tasa media con toques cortos y ahí mantener MODE."}; if(ev==="reset") return {ok:"Los guiones confirman el reinicio. Así se empieza cada medición larga."}; }},
- {k:"read",h:"Los números muy grandes",t:`<p>En Registro gamma, cuando la suma pasa de 9999 pulsos el equipo abrevia: <span class="m">3.2E4</span> quiere decir 3,2 × 10 000, es decir 32 000 pulsos. El número que sigue a la E indica cuántos lugares se corre la coma.</p>`,dev:"front",setup:{power:"on",mode:"reg",dose:D1,reg:[32000,2160]}},
- {k:"q",v:[1],ask:"Hay que informar cuánta radiación hay en la puerta de un depósito, para decidir el tiempo de trabajo. ¿Qué modo sirve?",o:["Medición de tasa de dosis","Búsqueda en pulsos","Registro gamma","Búsqueda 0-9"],why:"Para calcular tiempo hace falta un valor en µSv/h. Búsqueda da pulsos, y 0-9 solo un rango."},
- {k:"q",v:[2],ask:"El modo 0-9 marca 9. Buscar la cifra en la tabla. ¿Cuánto es la tasa de dosis?",x:()=>T09HTML(),o:["23,50 µSv/h o más, sin saber cuánto","9 µSv/h, el valor que marca la cifra","90 % del máximo que admite el equipo","Entre 9,58 y 23,50 µSv/h, como máximo"],why:"La cifra 9 abarca todo lo que sea 23,50 µSv/h o más, sin límite superior. Hay que pasar a tasa de dosis para saber el valor real, y hacerlo desde un lugar más alejado."}],
- take:["Toque corto en MODE: modo siguiente.","Para buscar se usan los pulsos por segundo (s⁻¹); para decidir e informar, los µSv/h.","En el modo 0-9, el 9 quiere decir 23,50 µSv/h o más, sin límite superior."],
- x:{ask:"El modo Registro gamma suma los pulsos que cuenta el equipo. ¿Qué quiere decir si la pantalla muestra «1.5E4»?",d:"El equipo abrevia los números grandes: «E4» quiere decir «multiplicado por 10 000».",o:["15 000 pulsos acumulados","1,5 µSv en cuatro horas","Error número 4 del equipo","154 pulsos por segundo"],why:"1,5 × 10 000 = 15 000 pulsos desde el último reinicio."}},
+{id:"modos",b:1,t:"Los modos de trabajo",o:"Pasar de un modo al otro con MODE y elegir el que corresponde a cada tarea.",s:[
+ {k:"do",h:"Los dos modos",goal:"Con toques cortos en MODE, pasar a tasa de dosis y volver a Búsqueda. En cada modo, mirar la unidad y leer la explicación.",tip:"La unidad está a la derecha del número: s⁻¹ en Búsqueda y µSv/h en tasa de dosis.",dev:"front",setup:{power:"on",mode:"search",dose:0.30,calDose:0.30},
+  check(ev,d,X){ if(ev==="calStart") return {warn:"Se mantuvo MODE y empezó a calibrar. Para cambiar de modo alcanza con un toque corto."}; if(ev!=="mode") return; if(d==="ted"){ X.t=1; return {info:"<b>Tasa de dosis</b> (µSv/h). Sirve para informar y decidir. En este modo la alarma de búsqueda no actúa."}; } if(d==="search"&&X.t) return {ok:"<b>Búsqueda</b> (s⁻¹). Sirve para encontrar una fuente: avisa cuando hay más radiación que el fondo. Con MODE se pasa de un modo al otro."}; }},
+ {k:"read",h:"Cuál usar",t:`<table class="t"><thead><tr><th>Tarea</th><th>Modo</th></tr></thead><tbody><tr><td>Buscar si hay una fuente y dónde está</td><td>Búsqueda (s⁻¹)</td></tr><tr><td>Informar cuánta radiación hay en un punto, o marcar una zona</td><td>Tasa de dosis (µSv/h)</td></tr></tbody></table><p>En tasa de dosis no actúa la alarma de búsqueda. La alarma de seguridad, que avisa cuando la tasa de dosis es alta, actúa en los dos modos.</p><p>El manual describe cuatro modos más, que se habilitan desde una PC. En el equipo del Departamento que se revisó no están habilitados. Se pueden conocer en una lección opcional, al final de la lista.</p>`,dev:"front",setup:{power:"on",mode:"search",dose:D1}},
+ {k:"q",v:[1],ask:"Hay que informar cuánta radiación hay en la puerta de un depósito, para decidir el tiempo de trabajo. ¿Qué modo sirve?",o:["Tasa de dosis, porque da µSv/h","Búsqueda, porque avisa antes","Cualquiera: miden lo mismo","Ninguno: hace falta una PC"],why:"Para calcular cuánto tiempo se puede trabajar hace falta un valor en µSv/h. Búsqueda da pulsos por segundo, que sirven para comparar un lugar con otro."},
+ {k:"q",v:[1],ask:"Se busca una fuente entre varios bultos y la pantalla muestra µSv/h. ¿Qué conviene hacer?",o:["Volver a Búsqueda con un toque en MODE","Seguir así, porque la alarma es la misma","Mantener LIGHT hasta que cambie la unidad","Apagar el equipo y encenderlo otra vez"],why:"Con µSv/h en pantalla, la alarma de búsqueda no actúa. En Búsqueda el equipo avisa y los avisos se aceleran al acercarse a la fuente."}],
+ take:["Toque corto en MODE: cambia de modo.","Para buscar se usan los pulsos por segundo (s⁻¹); para decidir e informar, los µSv/h.","En tasa de dosis no actúa la alarma de búsqueda."],
+ x:{ask:"La pantalla muestra pulsos por segundo (s⁻¹) y hace falta leer µSv/h. ¿Qué se hace?",o:["Un toque corto en MODE","Un toque corto en LIGHT","Mantener MODE unos 5 s","Mantener LIGHT unos 5 s"],why:"Un toque corto en MODE cambia de modo. Un toque en LIGHT enciende la luz, mantener MODE lleva a la calibración y al modo Ajuste, y mantener LIGHT apaga el equipo."}},
 
 /* ---------- C ---------- */
 {id:"alarmas",b:2,t:"Entender las alarmas",o:"Reconocer la alarma de búsqueda, la de seguridad y una falsa alarma.",s:[
- {k:"read",h:"Cómo decide el equipo cuándo avisar",t:`<p>Al calibrar, el equipo guarda el fondo del lugar. Después le suma un margen y obtiene el <b>umbral</b>. Si el conteo lo pasa, avisa.</p><p>El margen depende de un ajuste llamado <b>coeficiente n</b>. No hace falta hacer la cuenta: la hace el equipo. Mover los controles para ver la idea.</p>`,w:"thr"},
+ {k:"read",h:"Cómo decide el equipo cuándo avisar",t:`<p>Al calibrar, el equipo guarda el fondo del lugar. Después le suma un margen y obtiene el <b>umbral</b>. Si el conteo lo pasa, avisa.</p><p>El margen depende de un ajuste llamado <b>coeficiente n</b>. No hace falta hacer la cuenta: la hace el equipo. En el del Departamento ese ajuste no se cambia con los botones, sino desde una PC. Mover los controles para ver la idea.</p>`,w:"thr"},
  {k:"do",h:"Alarma de búsqueda",goal:"Subir la radiación con el control y escuchar cómo cambia la alarma. Llegar hasta el final.",tip:"Mover el control de abajo hacia la derecha, de a poco.",w:"near",dev:"front",setup:{power:"on",mode:"search",dose:D1},
   check(ev,d){ if(ev==="near"&&d>=0.97) return {ok:"Los avisos se aceleran al acercarse. La alarma es pareja y cambia al mover el equipo: así se comporta cuando hay una fuente real."}; }},
  {k:"read",h:"Alarma de seguridad: una señal por segundo",t:`<p>Es otra alarma, con otro sentido. Suena <b>una señal cada segundo</b>, siempre al mismo ritmo, y no se acelera. Quiere decir que la tasa de dosis pasó el <b>umbral de seguridad</b>, un valor fijo que se carga desde la PC.</p><div class="field" style="border-color:var(--bad)"><b>Qué hacer.</b> Detenerse, retroceder y avisar. No es una alarma para seguir buscando.</div><p class="note">El simulador usa ${SAFETY} µSv/h. El manual menciona 50 µSv/h de fábrica y 30 como recomendado: hay que saber qué valor tiene cargado cada equipo.</p>`,dev:"front",setup:{power:"on",mode:"ted",dose:40}},
@@ -1735,18 +1765,16 @@ const LESSONS=[
  x:{ask:"Una etiqueta Amarilla II tiene un índice de transporte (TI) de 0,8. ¿Cuánta radiación se espera, como máximo, a 1 m del bulto sano?",d:"TI × 10 = µSv/h a 1 m, como máximo.",o:["8 µSv/h","0,8 µSv/h","80 µSv/h","500 µSv/h"],why:"0,8 × 10 = 8 µSv/h. El valor de 500 µSv/h es el máximo de la Amarilla II, pero contra la superficie del bulto, no a 1 m."}},
 
 /* ---------- D ---------- */
-{id:"ajuste",n:12,b:3,t:"El modo Ajuste",o:"Cambiar la sensibilidad, las alarmas y el volumen sin perderse en el menú.",s:[
- {k:"read",h:"Qué se puede cambiar",t:`<p>Manteniendo MODE <b>más de 5 s</b> se pasa por «CAL.» y se entra al modo Ajuste. Los parámetros aparecen en este orden:</p><table class="t"><tbody><tr><td class="m" style="width:26%">n5.3</td><td>Coeficiente n: la sensibilidad de la búsqueda</td></tr><tr><td class="m">00.30 thr</td><td>Umbral del modo 0-9: a partir de cuántos µSv/h avisa en ese modo</td></tr><tr><td class="m">Aud on</td><td>Alarma sonora: «on» activada, «oFF» desactivada</td></tr><tr><td class="m">Uibr on</td><td>Alarma vibratoria: «on» activada, «oFF» desactivada</td></tr><tr><td class="m">Aud 3</td><td>Volumen, de 1 a 5</td></tr></tbody></table><p>MODE pasa al siguiente. Sin tocar nada durante 4 s, el equipo vuelve solo a trabajar. En cada equipo aparecen solo los parámetros que habilitó el administrador, que es quien lo configura desde la PC con una contraseña.</p>`,dev:"front",setup:{power:"on",mode:"search",dose:D1}},
+{id:"ajuste",n:12,b:3,t:"El modo Ajuste",o:"Activar o desactivar las alarmas y cambiar el volumen sin perderse en el menú.",s:[
+ {k:"read",h:"Qué se puede cambiar",t:`<p>Manteniendo MODE <b>más de 5 s</b> se pasa por «CAL.» y se entra al modo Ajuste. En el equipo del Departamento aparecen tres ajustes, en este orden:</p><table class="t"><tbody><tr><td class="m" style="width:26%">Aud on</td><td>Alarma sonora: «on» activada, «oFF» desactivada</td></tr><tr><td class="m">Uibr on</td><td>Alarma vibratoria: «on» activada, «oFF» desactivada</td></tr><tr><td class="m">Aud 5</td><td>Volumen de la alarma sonora, de 1 a 5</td></tr></tbody></table><p>MODE pasa al siguiente. Sin tocar nada durante 4 s, el equipo vuelve solo a trabajar.</p><p>El manual describe dos ajustes más, que en ese equipo no están habilitados. Se pueden conocer en una lección opcional, al final de la lista.</p>`,dev:"front",setup:{power:"on",mode:"search",dose:D1}},
  {k:"do",h:"Entrar y salir",goal:"Entrar al modo Ajuste y dejar que el equipo vuelva solo a trabajar.",tip:"Mantener MODE sin soltar al ver «CAL.»: hay que pasar los 5 s. Después, no tocar nada.",dev:"front",setup:{power:"on",mode:"search",dose:D1},
-  check(ev,d,X){ if(ev==="calStart"&&!X.a) return {warn:"Se soltó al ver «CAL.» y empezó a calibrar. Hay que seguir manteniendo hasta que aparezca «n»."}; if(ev==="adjEnter"){X.a=1; return {info:"El equipo ya está en el modo Ajuste. Ahora, no tocar nada."};} if(ev==="adjExit") return {ok:"Volvió solo. Si alguien entra por error, alcanza con esperar."}; }},
- {k:"read",h:"El coeficiente n",t:`<p>Es el número con que el equipo calcula cuánto tiene que subir la radiación sobre el fondo para avisar. Se puede ajustar de 1,0 a 9,9.</p><ul><li><b>n más bajo:</b> avisa con menos radiación, y da más falsas alarmas.</li><li><b>n más alto:</b> da menos falsas alarmas, y puede no notar una fuente débil.</li></ul><p>El fabricante recomienda <b>5,3</b>: como máximo una falsa alarma cada 10 h, con un fondo de hasta 0,2 µSv/h. Con 4,5 puede haber una por hora.</p><div class="field"><b>Cuidado con los botones.</b> El texto del manual dice que el coeficiente n sube con LIGHT y baja con MODE, pero sus figuras muestran lo contrario. En el equipo real, tocar una vez y <b>mirar si el número subió o bajó</b>. El simulador funciona como dice el texto.</div>`,dev:"front",setup:{power:"on",mode:"search",dose:D1}},
- {k:"do",h:"Cambiar n",goal:"Bajar n de 5,3 a 5,0 y esperar a que el equipo lo guarde.",tip:"MODE más de 5 s. Con «n» en pantalla, LIGHT para que parpadee. Después MODE baja y LIGHT sube. Al llegar, no tocar nada durante 6 s.",dev:"front",setup:{power:"on",mode:"search",dose:D1},
-  check(ev,d){ if(ev==="adjVal"&&d.k==="n"&&d.btn==="LIGHT") return {warn:"El número subió. En el simulador, para bajar n es MODE."}; if(ev==="adjExit"&&d.recal) return Math.abs(S.n-5)<1e-6?{ok:"Guardado. Al cambiar n, el equipo vuelve a calibrar solo. Dejarlo quieto hasta que termine."}:{warn:`Quedó en ${fmtES(S.n,1)}. Entrar de nuevo y llevarlo a 5,0.`}; if(ev==="adjExit") return {warn:"Volvió a trabajar sin cambiar n. Hay que tocar LIGHT dentro de los 4 s para empezar a editar."}; }},
- {k:"do",h:"Trabajar sin sonido",goal:"Desactivar el sonido y dejar la vibración.",tip:"MODE más de 5 s. Después toques cortos en MODE hasta «Aud on», y LIGHT para pasarlo a «oFF». Esperar 4 s.",dev:"front",setup:{power:"on",mode:"search",dose:D1},
+  check(ev,d,X){ if(ev==="calStart"&&!X.a) return {warn:"Se soltó al ver «CAL.» y empezó a calibrar. Hay que seguir manteniendo hasta que aparezca «Aud»."}; if(ev==="adjEnter"){X.a=1; return {info:"El equipo ya está en el modo Ajuste. Ahora, no tocar nada."};} if(ev==="adjExit") return {ok:"Volvió solo. Si alguien entra por error, alcanza con esperar."}; }},
+ {k:"do",h:"Trabajar sin sonido",goal:"Desactivar el sonido y dejar la vibración.",tip:"Mantener MODE más de 5 s, hasta ver «Aud on». Un toque en LIGHT lo pasa a «oFF». Después, no tocar nada durante 4 s.",dev:"front",setup:{power:"on",mode:"search",dose:D1},
   check(ev,d,X){ if(ev==="toggle"){ X.t=1; if(d.k==="vib"&&!S.vib) return {warn:"Se desactivó la vibración. Tocar LIGHT de nuevo para dejarla en «on»."}; if(d.k==="aud"&&!S.aud) return {info:"Sonido desactivado. Ahora esperar a que el equipo vuelva solo."}; } if(ev==="adjExit"&&X.t) return (!S.aud&&S.vib)?{ok:"El equipo avisa solo con vibración y LED. Hay que llevarlo pegado al cuerpo, donde se sienta. Al terminar, volver a activar el sonido."}:{warn:"No quedó como se pedía. Entrar otra vez: sonido en «oFF» y vibración en «on»."}; if(ev==="adjExit") return {warn:"El equipo volvió a trabajar sin cambios. Entrar de nuevo y no dejar pasar 4 s entre toques."}; }},
- {k:"read",h:"Umbral 0-9, volumen y selección rápida",t:`<p>En el <b>umbral del modo 0-9</b> y en el <b>volumen</b>, LIGHT hace parpadear el valor; después MODE sube y LIGHT baja.</p><p>Algunos equipos tienen además una <b>selección rápida</b> de la alarma: tras 15 s sin tocar nada, un toque corto en MODE muestra «Aud» o «Uibr», y LIGHT cambia de una a otra. Es una función que se pide de fábrica. Si al tocar MODE aparece eso en lugar de cambiar de modo, el equipo la tiene.</p>`,dev:"front",setup:{power:"on",mode:"n09",dose:D1}},
- {k:"q",v:[2],ask:"Se baja n de 5,3 a 4,5. ¿Qué cambia?",o:["Más sensibilidad y más falsas alarmas","Menos sensibilidad y más autonomía","Más volumen y más alcance de la alarma","Menos error en la tasa de dosis medida"],why:"Con un margen menor, el equipo avisa antes, pero también confunde con más frecuencia las variaciones normales del fondo."}],
- take:["Para entrar, mantener MODE más de 5 s. Para salir, no tocar nada durante 4 s.","Con un n más bajo el equipo es más sensible y da más falsas alarmas. El valor recomendado es 5,3.","Al cambiar un valor, mirar si el número subió o bajó antes de seguir tocando."],
+ {k:"do",h:"Bajar el volumen",goal:"Llevar el volumen de 5 a 3 y esperar a que el equipo vuelva solo a trabajar.",tip:"Mantener MODE más de 5 s. Dar dos toques en MODE, hasta ver «Aud 5». Un toque en LIGHT hace parpadear el número, y cada toque siguiente lo baja de a uno. Al llegar a 3, no tocar nada durante 6 s.",dev:"front",setup:{power:"on",mode:"search",dose:D1},
+  check(ev,d,X){ if(ev==="toggle") return {warn:"Ese ajuste es una alarma, y LIGHT la cambió. Tocar LIGHT otra vez para dejarla en «on» y seguir con MODE hasta ver «Aud» con un número."}; if(ev==="adjVal"&&d.btn==="MODE") return {warn:"En el volumen, MODE sube el número y LIGHT lo baja."}; if(ev==="adjExit") return S.vol===3?{ok:"Volumen en 3. En un lugar ruidoso conviene dejarlo en 5."}:{warn:`El equipo volvió a trabajar con el volumen en ${S.vol}. Entrar de nuevo y llevarlo a 3.`}; }},
+ {k:"q",v:[0],ask:"En el modo Ajuste, la pantalla muestra «Aud 5». ¿Qué ajuste es?",o:["El volumen de la alarma sonora","La alarma sonora, desactivada","La cantidad de alarmas de hoy","El tiempo que falta para salir"],why:"«Aud» aparece dos veces. Con «on» u «oFF» es la alarma sonora, activada o desactivada. Con un número es el volumen, de 1 a 5."}],
+ take:["Para entrar, mantener MODE más de 5 s. Para salir, no tocar nada durante 4 s.","MODE pasa al ajuste siguiente y LIGHT cambia el valor.","«Aud» con «on» u «oFF» es el sonido; con un número, el volumen."],
  x:{ask:"Alguien entró por error al modo Ajuste. ¿Cuál es la salida más simple?",o:["No tocar nada durante 4 s","Quitar la pila y reponerla","Mantener los dos botones","Tocar LIGHT varias veces"],why:"El equipo vuelve solo al último modo. Tocar LIGHT podría cambiar un valor sin querer."}},
 
 {id:"cuidado",n:13,b:3,t:"Pila, registro y cuidado",o:"Atender la pila baja, conservar el historial y guardar el equipo en condiciones.",s:[
@@ -1758,29 +1786,53 @@ const LESSONS=[
   check(ev,d,X){ if(ev==="mode") return {warn:"MODE cambia de modo. La comunicación se inicia con LIGHT."}; if(ev==="ir") return {info:"«-Ir-»: se está comunicando con la PC."}; if(ev==="powerOff") return {ok:"Al terminar de pasar el historial, el equipo lo borra de su memoria y se apaga solo. No es una falla. Comprobar que los datos quedaron guardados en la PC."}; }},
  {k:"read",h:"Lo que se configura desde la PC",t:`<p>Con el programa Polimaster PRD y una contraseña de administrador se define:</p><ul><li>el umbral de seguridad;</li><li>qué modos y qué ajustes aparecen en el equipo;</li><li>la autocalibración;</li><li>cada cuánto se guarda la tasa de dosis;</li><li>a quién está asignado el equipo.</li></ul><p>Por eso dos equipos iguales pueden comportarse distinto. Antes de usar uno, conviene saber cómo está configurado.</p>`},
  {k:"do",h:"Apagar",goal:"Terminó la intervención. Apagar el equipo.",tip:"Mantener LIGHT 5 s, hasta ver «OFF».",dev:"front",setup:{power:"on",mode:"search",dose:D1},
-  check(ev,d){ if(ev==="release"&&d.btn==="LIGHT"&&d.power==="on"&&d.dur<5) return {warn:"Se soltó antes de tiempo. Son 5 s seguidos, para que no se apague por accidente."}; if(ev==="mode") return {warn:"MODE cambia de modo. Se apaga con LIGHT."}; if(ev==="powerOff") return {ok:"Apagado."}; }},
+  check(ev,d){ if(ev==="release"&&d.btn==="LIGHT"&&d.power==="on"&&d.dur<5) return {warn:"Se soltó antes de tiempo. Son 5 s seguidos, para que no se apague por accidente."}; if(ev==="mode") return {warn:"MODE cambia de modo. Se apaga con LIGHT."}; if(ev==="powerOff") return {ok:"Apagado. La pantalla sigue mostrando «OFF», y es normal."}; }},
  {k:"read",h:"Descontaminar y guardar",t:`<ul><li>Descontaminación: paño humedecido en <b>alcohol etílico</b>. Sin sumergirlo ni usar chorros a presión.</li><li>Revisar carcasa y vidrio.</li><li>Encender para comprobar que pasa las pruebas, y apagar.</li><li>Para guardarlo por mucho tiempo: <b>sin pila</b>, en su embalaje, lejos de polvo, ácidos y álcalis.</li></ul>`,dev:"front",setup:{power:"off",dose:D1}},
  {k:"q",v:`<p>Al terminar de pasar el historial a la PC, el equipo lo borra de su memoria y se apaga solo. Está previsto así en el manual.</p>`,ask:"Después de pasar el historial a la PC, el equipo se apagó solo. ¿Qué pasó?",o:["Es lo normal al terminar la transferencia","Se quedó sin pila durante la transferencia","Se bloqueó y hay que mandarlo a reparar","Se cortó la comunicación con el adaptador"],why:"El manual lo indica: transfiere el historial, lo borra de la memoria y se apaga."}],
  take:["Con pila baja quedan unas 8 h. Un toque en MODE silencia el aviso.","Si el equipo falla, dejarlo 1 a 2 min sin pila y poner una nueva.","Al pasar el historial a la PC, se borra del equipo.","Para apagar, mantener LIGHT 5 s."],
- x:{ask:"El equipo no responde en medio de una intervención. ¿Qué se puede hacer en el lugar?",o:["1 a 2 min sin pila y poner una nueva","Abrir la carcasa y revisar los contactos","Conectarlo a la PC para reconfigurarlo","Golpearlo para que reaccione el detector"],why:"La reparación en campo se limita a la pila. Dejarlo sin ella unos minutos descarga los circuitos internos. Mientras tanto, se sale de la zona: sin equipo no se sabe cuánta radiación hay."}}
+ x:{ask:"El equipo no responde en medio de una intervención. ¿Qué se puede hacer en el lugar?",o:["1 a 2 min sin pila y poner una nueva","Abrir la carcasa y revisar los contactos","Conectarlo a la PC para reconfigurarlo","Golpearlo para que reaccione el detector"],why:"La reparación en campo se limita a la pila. Dejarlo sin ella unos minutos descarga los circuitos internos. Mientras tanto, se sale de la zona: sin equipo no se sabe cuánta radiación hay."}},
+
+/* ---------- Opcionales: funciones que pueden no estar habilitadas. Siempre al final; no cuentan para el recorrido ni el repaso ---------- */
+{id:"masmodos",n:"mas-modos",opt:1,b:4,t:"Más modos de trabajo",o:"Reconocer cuatro modos que tienen algunos equipos y saber para qué sirve cada uno.",s:[
+ {k:"read",h:"No están en todos los equipos",t:`<p>El manual describe seis modos de trabajo. Cada equipo muestra solo los que tiene habilitados, y eso se configura desde una PC. El del Departamento que se revisó tiene dos: Búsqueda y tasa de dosis.</p><p>En esta lección el simulador tiene los seis. Sirve para reconocerlos si aparecen en otro equipo.</p>`},
+ {k:"do",h:"Los seis modos",goal:"Dar toques cortos en MODE hasta volver a Búsqueda. En cada modo, leer la explicación.",tip:"Son seis toques cortos en MODE.",dev:"front",setup:{full:true,power:"on",mode:"search",dose:0.30,calDose:0.30,reg:[7200,720]},
+  check(ev,d,X){ if(ev!=="mode") return; const T={ted:"<b>Medición de tasa de dosis</b> (µSv/h). Para informar y decidir. La alarma de búsqueda no actúa.",tedsearch:"<b>Tasa de dosis con búsqueda</b>. Muestra µSv/h y además avisa como en Búsqueda.",n09:"<b>Búsqueda 0-9</b>. Una sola cifra: a mayor cifra, más radiación.",reg:"<b>Registro gamma</b>. Suma todos los pulsos desde el último reinicio. El símbolo γ parpadea y abajo se ve el tiempo en horas.",avg:"<b>Tasa media</b>. El promedio de pulsos por segundo de ese registro."}; X.v=X.v||{}; X.v[d]=1; if(d==="search"&&Object.keys(X.v).length>=6) return {ok:"Recorrido completo. Se pasa de un modo a otro en círculo."}; return T[d]?{info:T[d]}:null; }},
+ {k:"read",h:"Para qué sirve cada uno",t:`<table class="t"><thead><tr><th>Tarea</th><th>Modo</th></tr></thead><tbody><tr><td>Avanzar sin dejar de ver µSv/h</td><td>Tasa de dosis con búsqueda</td></tr><tr><td>Vigilar con una indicación simple</td><td>Búsqueda 0-9</td></tr><tr><td>Medir una fuente muy débil durante un tiempo largo</td><td>Registro gamma y tasa media</td></tr></tbody></table><p>El <b>registro gamma</b> suma todos los pulsos desde que se lo pone en cero. La <b>tasa media</b> es el promedio por segundo de esa suma: cuanto más tiempo pasa, más confiable es.</p>`,dev:"front",setup:{full:true,power:"on",mode:"search",dose:D1}},
+ {k:"read",h:"El modo 0-9",t:`<p>En este modo la pantalla no muestra µSv/h. Muestra una cifra, y cada cifra representa un rango de tasa de dosis (manual, Tabla 4). No hace falta aprenderlos de memoria.</p>${T09HTML()}<p>Los rangos no son iguales: el del 1 es muy angosto y el del 8 es mucho más ancho. El 9 no tiene límite superior: puede ser 24 µSv/h o muchísimo más.</p><p>Este modo no calibra por fondo. Avisa cuando la tasa supera un valor fijo, que de fábrica es 0,3 µSv/h.</p>`,dev:"front",setup:{power:"on",mode:"n09",dose:1.6}},
+ {k:"do",h:"Poner el registro en cero",goal:"El equipo está en Tasa media. Reiniciar el conteo acumulado.",tip:"Mantener MODE hasta ver guiones.",dev:"front",setup:{power:"on",mode:"avg",dose:D1,reg:[5400,540]},
+  check(ev,d){ if(ev==="mode") return {warn:"Cambió de modo. Volver a Tasa media con toques cortos y ahí mantener MODE."}; if(ev==="reset") return {ok:"Los guiones confirman el reinicio. Así se empieza cada medición larga."}; }},
+ {k:"read",h:"Los números muy grandes",t:`<p>En Registro gamma, cuando la suma pasa de 9999 pulsos el equipo abrevia: <span class="m">3.2E4</span> quiere decir 3,2 × 10 000, es decir 32 000 pulsos. El número que sigue a la E indica cuántos lugares se corre la coma.</p>`,dev:"front",setup:{power:"on",mode:"reg",dose:D1,reg:[32000,2160]}},
+ {k:"q",v:[3],ask:"El modo 0-9 marca 9. Buscar la cifra en la tabla. ¿Cuánto es la tasa de dosis?",x:()=>T09HTML(),o:["23,50 µSv/h o más, sin saber cuánto","9 µSv/h, el valor que marca la cifra","90 % del máximo que admite el equipo","Entre 9,58 y 23,50 µSv/h, como máximo"],why:"La cifra 9 abarca todo lo que sea 23,50 µSv/h o más, sin límite superior. Hay que pasar a tasa de dosis para saber el valor real, y hacerlo desde un lugar más alejado."},
+ {k:"q",v:[5],ask:"En Registro gamma la pantalla muestra «1.5E4». ¿Qué quiere decir?",d:"El equipo abrevia los números grandes: «E4» quiere decir «multiplicado por 10 000».",o:["15 000 pulsos acumulados","1,5 µSv en cuatro horas","Error número 4 del equipo","154 pulsos por segundo"],why:"1,5 × 10 000 = 15 000 pulsos desde el último reinicio."}],
+ take:["Cada equipo muestra solo los modos que tiene habilitados.","En el modo 0-9, el 9 quiere decir 23,50 µSv/h o más, sin límite superior.","El registro gamma suma pulsos y la tasa media los promedia."]},
+
+{id:"sens",n:"sensibilidad",opt:1,b:4,t:"La sensibilidad de la búsqueda",o:"Entender y cambiar los dos ajustes que algunos equipos agregan: el coeficiente n y el umbral del modo 0-9.",s:[
+ {k:"read",h:"Dos ajustes más",t:`<p>Con todo habilitado, el modo Ajuste empieza por dos parámetros que en el equipo del Departamento no aparecen:</p><table class="t"><tbody><tr><td class="m" style="width:26%">n5.3</td><td>Coeficiente n: la sensibilidad de la búsqueda</td></tr><tr><td class="m">00.30 thr</td><td>Umbral del modo 0-9: a partir de cuántos µSv/h avisa en ese modo</td></tr></tbody></table><p>Después siguen el sonido, la vibración y el volumen. En un equipo que no los muestra, el coeficiente n se cambia desde una PC, con la contraseña de administrador.</p>`,dev:"front",setup:{full:true,power:"on",mode:"search",dose:D1}},
+ {k:"read",h:"El coeficiente n",t:`<p>Es el número con que el equipo calcula cuánto tiene que subir la radiación sobre el fondo para avisar. Se puede ajustar de 1,0 a 9,9.</p><ul><li><b>n más bajo:</b> avisa con menos radiación, y da más falsas alarmas.</li><li><b>n más alto:</b> da menos falsas alarmas, y puede no notar una fuente débil.</li></ul><p>El fabricante recomienda <b>5,3</b>: como máximo una falsa alarma cada 10 h, con un fondo de hasta 0,2 µSv/h. Con 4,5 puede haber una por hora.</p><div class="field"><b>Cuidado con los botones.</b> El texto del manual dice que el coeficiente n sube con LIGHT y baja con MODE, pero sus figuras muestran lo contrario. En el equipo real, tocar una vez y <b>mirar si el número subió o bajó</b>. El simulador funciona como dice el texto.</div>`,dev:"front",setup:{full:true,power:"on",mode:"search",dose:D1}},
+ {k:"do",h:"Cambiar n",goal:"Bajar n de 5,3 a 5,0 y esperar a que el equipo lo guarde.",tip:"MODE más de 5 s. Con «n» en pantalla, LIGHT para que parpadee. Después MODE baja y LIGHT sube. Al llegar, no tocar nada durante 6 s.",dev:"front",setup:{full:true,power:"on",mode:"search",dose:D1},
+  check(ev,d){ if(ev==="adjVal"&&d.k==="n"&&d.btn==="LIGHT") return {warn:"El número subió. En el simulador, para bajar n es MODE."}; if(ev==="adjExit"&&d.recal) return Math.abs(S.n-5)<1e-6?{ok:"Guardado. Al cambiar n, el equipo vuelve a calibrar solo. Dejarlo quieto hasta que termine."}:{warn:`Quedó en ${fmtES(S.n,1)}. Entrar de nuevo y llevarlo a 5,0.`}; if(ev==="adjExit") return {warn:"Volvió a trabajar sin cambiar n. Hay que tocar LIGHT dentro de los 4 s para empezar a editar."}; }},
+ {k:"read",h:"El umbral del modo 0-9 y la selección rápida",t:`<p>En el <b>umbral del modo 0-9</b>, LIGHT hace parpadear el valor. Después, MODE lo sube y LIGHT lo baja, igual que en el volumen.</p><p>Algunos equipos tienen además una <b>selección rápida</b> de la alarma: tras 15 s sin tocar nada, un toque corto en MODE muestra «Aud» o «Uibr», y LIGHT cambia de una a otra. Es una función que se pide de fábrica. Si al tocar MODE aparece eso en lugar de cambiar de modo, el equipo la tiene.</p>`,dev:"front",setup:{power:"on",mode:"n09",dose:D1}},
+ {k:"q",v:[1],ask:"Se baja n de 5,3 a 4,5. ¿Qué cambia?",o:["Más sensibilidad y más falsas alarmas","Menos sensibilidad y más autonomía","Más volumen y más alcance de la alarma","Menos error en la tasa de dosis medida"],why:"Con un margen menor, el equipo avisa antes, pero también confunde con más frecuencia las variaciones normales del fondo."}],
+ take:["Con un n más bajo el equipo es más sensible y da más falsas alarmas. El valor recomendado es 5,3.","Al cambiar un valor, mirar si el número subió o bajó antes de seguir tocando."]}
 ];
-const BLOCKS=["Lo básico de la radiación","El equipo en la mano","Trabajar con el equipo","Ajustes y cuidado"];
+const NL=LESSONS.filter(l=>!l.opt).length; // lecciones del recorrido principal
+const BLOCKS=["Lo básico de la radiación","El equipo en la mano","Trabajar con el equipo","Ajustes y cuidado","Opcional: funciones que pueden no estar habilitadas"];
 
 const L={active:false,li:null,si:0,X:{},feed:[],order:null,res:{},pos:{},exam:null};
 try{ const r=JSON.parse(localStorage.getItem(LRK)||"{}"); if(r&&typeof r==="object"){ L.res=r.res||{}; L.pos=r.pos||{}; L.best=r.best; } }catch(e){}
 function lSave(){ try{ localStorage.setItem(LRK,JSON.stringify({res:L.res,pos:L.pos,best:L.best})); }catch(e){} }
 const lOkSnd=()=>{ Snd.beep(1800,0.05,2); setTimeout(()=>Snd.beep(2400,0.07,2),90); };
 const lShuffle=a=>{ for(let j=a.length-1;j>0;j--){ const r=Math.floor(Math.random()*(j+1)); [a[j],a[r]]=[a[r],a[j]]; } return a; };
-const lDone=()=>LESSONS.filter(l=>L.res[l.id]).length;
+const lDone=()=>LESSONS.filter(l=>!l.opt&&L.res[l.id]).length;
 function lQuiet(){ applySetup({power:"off",dose:D1}); }
 
 function lHome(){
   L.active=false; L.li=null; L.exam=null; lQuiet();
   $("#explorar").hidden=true; $("#lpanel").hidden=true; $("#lhome").hidden=false;
-  const n=lDone(), nx=LESSONS.findIndex(l=>!L.res[l.id]);
-  let h=`<div class="lintro"><h2>Aprender a usar el PM1703 desde cero</h2><p>No hace falta saber nada de radiación. Son ${LESSONS.length} lecciones cortas: se lee poco, se prueba en el equipo simulado y se responde alguna pregunta. Se puede dejar y seguir otro día.</p><div class="lbar" role="img" aria-label="${n} de ${LESSONS.length} lecciones completas"><i style="width:${n/LESSONS.length*100}%"></i></div><p class="ref">${n} de ${LESSONS.length} lecciones completas</p>${nx>=0?`<button class="pbtn" data-l="${nx}">${n||L.pos[LESSONS[nx].id]?"Seguir":"Empezar"}: ${LESSONS[nx].t}</button>`:""}</div>`;
-  BLOCKS.forEach((b,bi)=>{ h+=`<p class="lblock">${b}</p><div class="llist">`; LESSONS.forEach((l,i)=>{ if(l.b===bi) h+=`<button class="lcard ${L.res[l.id]?"done":""} ${i===nx?"next":""}" data-l="${i}"><span class="num">${L.res[l.id]?"✓":i+1}</span><b>${l.t}</b><span class="o">${l.o}</span></button>`; }); h+=`</div>`; });
-  h+=`<p class="lblock">Para cerrar</p><div class="llist"><button class="lcard" data-exam="1"><span class="num">★</span><b>Repaso final</b><span class="o">Una pregunta nueva de cada lección. ${L.best!=null?`Mejor resultado: ${L.best} de ${LESSONS.length}.`:"Al terminar indica qué lecciones conviene repasar."}</span></button></div>`;
+  const n=lDone(), nx=LESSONS.findIndex(l=>!l.opt&&!L.res[l.id]);
+  let h=`<div class="lintro"><h2>Aprender a usar el PM1703 desde cero</h2><p>No hace falta saber nada de radiación. Son ${NL} lecciones cortas: se lee poco, se prueba en el equipo simulado y se responde alguna pregunta. Se puede dejar y seguir otro día.</p><div class="lbar" role="img" aria-label="${n} de ${NL} lecciones completas"><i style="width:${n/NL*100}%"></i></div><p class="ref">${n} de ${NL} lecciones completas</p>${nx>=0?`<button class="pbtn" data-l="${nx}">${n||L.pos[LESSONS[nx].id]?"Seguir":"Empezar"}: ${LESSONS[nx].t}</button>`:""}</div>`;
+  BLOCKS.forEach((b,bi)=>{ h+=`<p class="lblock">${b}</p><div class="llist">`; LESSONS.forEach((l,i)=>{ if(l.b===bi) h+=`<button class="lcard ${L.res[l.id]?"done":""} ${i===nx?"next":""}" data-l="${i}"><span class="num">${L.res[l.id]?"✓":l.opt?"+":i+1}</span><b>${l.t}</b><span class="o">${l.o}</span></button>`; }); h+=`</div>`; });
+  h+=`<p class="lblock">Para cerrar</p><div class="llist"><button class="lcard" data-exam="1"><span class="num">★</span><b>Repaso final</b><span class="o">Una pregunta nueva de cada lección. ${L.best!=null?`Mejor resultado: ${L.best} de ${NL}.`:"Al terminar indica qué lecciones conviene repasar."}</span></button></div>`;
   h+=`<p class="note">Fuentes: manual de operación del PM1703 (2009.02 OM), GRE 2024, Plan RAD (Decreto 180/018), Normas UY 100 y UY 107, reglamento de transporte del OIEA (SSR-6), manual del OIEA para primeros respondedores (EPR-First Responders) y curso básico QBRN del Centro de Investigaciones Nucleares (CIN, UdelaR). Las lecciones no reemplazan la práctica con el equipo real ni los procedimientos vigentes.</p>`;
   $("#lhome").innerHTML=h;
 }
@@ -1820,11 +1872,11 @@ function lRender(){
   const l=LESSONS[L.li], n=l.s.length, p=$("#lpanel");
   if(L.si>=n){
     const nx=L.li+1;
-    p.innerHTML=lHead("Completa",1)+`<div class="pbody"><p class="ref">Lección ${L.li+1} · ${l.t}</p><h2>Lección completa</h2><div class="takeaway"><b>Para recordar</b><ul>${l.take.map(t=>`<li>${t}</li>`).join("")}</ul></div><div class="prow"><button class="pbtn ghost" data-a="redo">Repetir</button>${nx<LESSONS.length?`<button class="pbtn" data-l="${nx}">Siguiente: ${LESSONS[nx].t}</button>`:`<button class="pbtn" data-exam="1">Ir al repaso final</button>`}</div></div>`;
+    p.innerHTML=lHead("Completa",1)+`<div class="pbody"><p class="ref">${l.opt?"Lección opcional":`Lección ${L.li+1}`} · ${l.t}</p><h2>Lección completa</h2><div class="takeaway"><b>Para recordar</b><ul>${l.take.map(t=>`<li>${t}</li>`).join("")}</ul></div><div class="prow"><button class="pbtn ghost" data-a="redo">Repetir</button>${l.opt&&nx>=LESSONS.length?`<button class="pbtn" data-a="home">Volver a las lecciones</button>`:nx===NL?`<button class="pbtn" data-exam="1">Ir al repaso final</button>`:`<button class="pbtn" data-l="${nx}">Siguiente: ${LESSONS[nx].t}</button>`}</div></div>`;
     return;
   }
   const st=l.s[L.si];
-  let h=lHead(`${L.si+1} de ${n}`,L.si/n)+`<div class="pbody"><p class="ref">Lección ${L.li+1} · ${l.t}</p>`;
+  let h=lHead(`${L.si+1} de ${n}`,L.si/n)+`<div class="pbody"><p class="ref">${l.opt?"Lección opcional":`Lección ${L.li+1}`} · ${l.t}</p>`;
   if(L.si===0) h+=`<p class="note" style="margin-top:0"><b>Objetivo.</b> ${l.o}</p>`;
   if(st.h) h+=`<h2>${st.h}</h2>`;
   if(st.k==="read") h+=st.t+(st.w?W[st.w].html():"");
@@ -1838,13 +1890,13 @@ function lRender(){
 function lExam(i,ok){
   if(i===0) ok=[];
   L.li=null; L.exam={i,ok}; L.X={}; L.active=true; lQuiet(); lLayout(false);
-  if(i<LESSONS.length) L.order=lShuffle(LESSONS[i].x.o.map((t,k)=>({t,k})));
+  if(i<NL) L.order=lShuffle(LESSONS[i].x.o.map((t,k)=>({t,k})));
   else { const n=ok.filter(Boolean).length; if(L.best==null||n>L.best) L.best=n; lSave(); uso("repaso-terminado"); }
   lExamRender(); const top=$("nav.main").getBoundingClientRect().bottom+scrollY; if(scrollY>top) scrollTo(0,top);
 }
 function lExamRender(){
-  const {i,ok}=L.exam, n=LESSONS.length, p=$("#lpanel");
-  if(i>=n){ const g=ok.filter(Boolean).length, bad=LESSONS.map((l,k)=>k).filter(k=>!ok[k]);
+  const {i,ok}=L.exam, n=NL, p=$("#lpanel");
+  if(i>=n){ const g=ok.filter(Boolean).length, bad=LESSONS.map((l,k)=>k).filter(k=>k<NL&&!ok[k]);
     p.innerHTML=lHead("Resultado",1)+`<div class="pbody"><h2>${g} de ${n}</h2>${bad.length?`<p>Conviene repasar:</p><div class="llist" style="grid-template-columns:1fr">${bad.map(k=>`<button class="lcard" data-l="${k}"><span class="num">${k+1}</span><b>${LESSONS[k].t}</b><span class="o">${LESSONS[k].o}</span></button>`).join("")}</div>`:`<p>Todas correctas. El paso siguiente es la sección Practicar y, después, el equipo real.</p>`}<div class="prow"><button class="pbtn ghost" data-exam="1">Repetir el repaso</button><button class="pbtn" data-a="prac">Ir a Practicar</button></div></div>`; return; }
   p.innerHTML=lHead(`${i+1} de ${n}`,i/n)+`<div class="pbody"><p class="ref">Repaso final · un solo intento por pregunta</p>`+qHTML(LESSONS[i].x,L.X,L.order,true)+`<div class="prow">${L.X.done?`<button class="pbtn" data-a="enext">${i+1<n?"Siguiente":"Ver el resultado"}</button>`:""}</div></div>`;
 }
@@ -1938,6 +1990,7 @@ function wire(){
   $("#av-vib").addEventListener("click",()=>{ Vib.on=!Vib.on; AVISOS.guardar(); if(Vib.on) Vib.pulso(150); else Vib.parar(); });
   const tb=document.querySelectorAll("[data-temblor]"), vt=()=>tb.forEach(c=>c.checked=Vib.dibujo); vt();
   tb.forEach(c=>c.addEventListener("change",()=>{ Vib.dibujo=c.checked; if(!c.checked&&Vib.anim) Vib.anim.cancel(); vt(); AVISOS.guardar(); }));
+  document.querySelectorAll("[data-cfg]").forEach(b=>b.addEventListener("click",()=>{ Snd.init(); Snd.tick(); setCfg(b.dataset.cfg==="todas"); })); verCfg();
   AVISOS.ver();
   slider.value=toV(S.dose); showD();
   pWire(); setView("front"); selectPart("mode",false); lWire();
