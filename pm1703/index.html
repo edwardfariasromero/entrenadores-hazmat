@@ -313,6 +313,15 @@ footer p:first-child{display:flex;flex-wrap:wrap;gap:0 22px}
 .equipo .holdmeter{margin:8px 4px 12px}
 #inicio,#explorar,#deteccion{scroll-margin-top:400px} /* al abrir con #seccion no se esconde la cabecera */
 
+/* sonido y vibración: en las esquinas libres del dibujo */
+.stagew{position:relative}
+.av{position:absolute;bottom:8px;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:#0f2140;color:#fff;display:grid;place-items:center;cursor:pointer}
+#av-son{left:8px}#av-vib{right:8px}
+.av[aria-pressed=false]{background:#fff;color:#a11a1a;box-shadow:inset 0 0 0 2px #a11a1a}
+.av svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.av:focus-visible{outline:3px solid #7fa9e6;outline-offset:1px}
+.novib{display:none}.sinvib .novib{display:block;margin:-4px 2px 12px}.sinvib .bench .novib{margin:8px 0 0}
+
 /* ===== Modo oscuro (html.osc). El equipo es negro: su fondo queda gris medio, como una mesa iluminada ===== */
 .osc{color-scheme:dark;--azul:#a9c8f5;--azul2:#7fa9e6;--rojo:#d8403e;--fondo:#0d131d;--borde:#2f3b4e;--txt:#e6ebf3;--sub:#a5b1c3;--peligro:#ff9a94;
   --bg:#0d131d;--surface:#18212f;--surface2:#1f2a3a;--ink:#e6ebf3;--muted:#a5b1c3;--faint:#8e9bb0;--line:#2f3b4e;--line2:#283445;--accent:#7fa9e6;--accent-soft:#24385a;--ochre:#e5b45c;--ok:#7fd19b;--bad:#ff9a94}
@@ -406,7 +415,8 @@ footer p:first-child{display:flex;flex-wrap:wrap;gap:0 22px}
         </div>
         <label class="chk"><input type="checkbox" id="refs"> Números del manual</label>
       </div>
-      <div class="stage" id="stage"><!--SVG--></div>
+      <div class="stagew" id="stagew"><div class="stage" id="stage"><!--SVG--></div>
+        <button class="av" id="av-son" aria-pressed="true"></button><button class="av" id="av-vib" aria-pressed="true"></button></div>
       <div class="holdmeter idle" id="holdmeter" aria-hidden="true">
         <span id="holdlabel" style="min-width:8.5em">Sin botón presionado</span>
         <div class="track"><div class="fill" id="holdfill"></div>
@@ -434,8 +444,8 @@ footer p:first-child{display:flex;flex-wrap:wrap;gap:0 22px}
         </div>
         <div class="row">
           <label class="chk"><input type="checkbox" id="lowbatt"> Pila baja</label>
-          <label class="chk"><input type="checkbox" id="mute"> Silenciar el simulador</label>
         </div>
+        <p class="note novib">Este dispositivo no puede vibrar desde una página web: la vibración se ve como un temblor del equipo en la pantalla.</p>
       </details>
     </section>
 
@@ -470,7 +480,7 @@ footer p:first-child{display:flex;flex-wrap:wrap;gap:0 22px}
       <button class="rol" id="go-bombero"><b>Bombero, en el terreno</b><span>Buscar la fuente caminando, con el ejercicio que preparó el instructor.</span></button>
       <button class="rol" id="go-instructor"><b>Instructor</b><span>Preparar el ejercicio, fijar la fuente y pasarlo por código QR.</span></button>
     </div>
-    <div class="msg info"><b>En el terreno:</b> funciona al aire libre. Bajo techo el GPS pierde precisión y la lectura deja de ser confiable. Mantener el volumen alto.</div>
+    <div class="msg info"><b>En el terreno:</b> funciona al aire libre. Bajo techo el GPS pierde precisión y la lectura deja de ser confiable. Mantener el volumen alto y la vibración activada.</div>
   </section>
 
   <!-- ===== Instructor ===== -->
@@ -547,6 +557,7 @@ footer p:first-child{display:flex;flex-wrap:wrap;gap:0 22px}
     <button class="cb pri ancho" id="b-ori" hidden>Activar la orientación del equipo</button>
     <div class="equipo" id="equipo-det">
     </div>
+    <p class="nota novib">Este dispositivo no puede vibrar desde una página web: la vibración se ve como un temblor del equipo en la pantalla.</p>
 
     <div class="ccard" id="b-desk" hidden>
       <div class="paso">Mover el equipo</div>
@@ -576,7 +587,7 @@ footer p:first-child{display:flex;flex-wrap:wrap;gap:0 22px}
   </section>
 </section>
 
-  <footer><p><a href="../">← Volver a la portada de Haz-Mat Uruguay</a> <a data-dev href="mailto:edward.farias.romero@gmail.com">Enviar una devolución</a></p><p>Material de instrucción del Departamento de Materiales Peligrosos y Protección Ambiental (DNB). Basado en el manual de operación del fabricante (2009.02 OM) y en fotografías del ejemplar del Departamento. No reemplaza el manual ni la práctica con el equipo real. Lo marcado como <i>reconstruido</i> no está confirmado con el equipo.</p><p><b>El simulador de detección no mide radiación real:</b> calcula la lectura con el GPS y la brújula del celular. La respuesta según la orientación es aproximada, porque el manual no la detalla.</p><p>Versión de prueba 0.5 · Departamento de Materiales Peligrosos y Protección Ambiental.</p></footer>
+  <footer><p><a href="../">← Volver a la portada de Haz-Mat Uruguay</a> <a data-dev href="mailto:edward.farias.romero@gmail.com">Enviar una devolución</a></p><p>Material de instrucción del Departamento de Materiales Peligrosos y Protección Ambiental (DNB). Basado en el manual de operación del fabricante (2009.02 OM) y en fotografías del ejemplar del Departamento. No reemplaza el manual ni la práctica con el equipo real. Lo marcado como <i>reconstruido</i> no está confirmado con el equipo.</p><p><b>El simulador de detección no mide radiación real:</b> calcula la lectura con el GPS y la brújula del celular. La respuesta según la orientación es aproximada, porque el manual no la detalla.</p><p>Versión de prueba 0.6 · Departamento de Materiales Peligrosos y Protección Ambiental.</p></footer>
 </div>
 
 <script>
@@ -616,7 +627,28 @@ const Snd = {
   },
   tick(){ if(!this.ctx||this.muted) return; const c=this.ctx,t=c.currentTime; const s=this.noise(0.006), hp=c.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=3000; const g=c.createGain(); g.gain.value=0.08; s.connect(hp).connect(g).connect(c.destination); s.start(t); }
 };
-function buzz(ms){ if(Snd.muted) return; if(navigator.vibrate) try{navigator.vibrate(ms);}catch(e){} }
+/* Vibración. Android vibra de verdad; iPhone no lo permite desde una página y una PC no tiene motor: ahí tiembla el dibujo.
+   Las duraciones son provisorias, hasta compararlas con un video del equipo real. */
+const Vib = {
+  on:true, real:!!navigator.vibrate && matchMedia("(pointer:coarse)").matches, calma:matchMedia("(prefers-reduced-motion: reduce)"),
+  BUSCAR:[80,120], SEGURIDAD:400, MIN:80, anim:null,
+  pulso(ms){ if(!this.on) return;
+    if(this.real){ try{ navigator.vibrate(ms); }catch(e){} return; }
+    const s=document.querySelector("#stage svg"); if(!s||!s.animate) return; if(this.anim) this.anim.cancel();
+    this.anim = this.calma.matches ? s.animate([{opacity:.75},{opacity:1}],{duration:ms})
+      : s.animate([{transform:"translate(-2px,0)"},{transform:"translate(2px,.6px)"},{transform:"translate(-2px,-.6px)"}],{duration:46,iterations:Math.max(1,ms/46)}); },
+  toque(){ if(this.on&&this.real) try{ navigator.vibrate(6); }catch(e){} },   // clic de los botones
+  parar(){ if(this.anim) this.anim.cancel(); if(this.real) try{ navigator.vibrate(0); }catch(e){} }
+};
+/* Sonido y vibración del simulador: se apagan por separado y se recuerdan en el dispositivo (no son el modo Ajuste del equipo) */
+const AVISOS={k:"pm1703_avisos",
+  ver(){ const S1='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/>', V1='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4" width="8" height="16" rx="1.800"/>', no='<path class="no" d="M4 4l16 16"/></svg>';
+    const f=(id,on,t,ic)=>{ const b=$(id); b.setAttribute("aria-pressed",on); b.setAttribute("aria-label",t); b.title=t+(on?": sí":": no"); b.innerHTML=ic; };
+    f("#av-son",!Snd.muted,"Sonido",S1+(Snd.muted?no:'<path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/></svg>'));
+    f("#av-vib",Vib.on,"Vibración",V1+(Vib.on?'<path d="M4.800 8.500v7M2 10.500v3M19.200 8.500v7M22 10.500v3"/></svg>':no)); },
+  guardar(){ try{ localStorage.setItem(this.k,JSON.stringify({son:!Snd.muted,vib:Vib.on})); }catch(e){} this.ver(); } };
+try{ const a=JSON.parse(localStorage.getItem(AVISOS.k)||"{}"); if(a&&a.son===false) Snd.muted=true; if(a&&a.vib===false) Vib.on=false; }catch(e){}
+if(!Vib.real) document.body.classList.add("sinvib");
 
 /* ============ Pantalla LCD: siete segmentos ============ */
 const SEGMAP = {"0":"abcdef","1":"bc","2":"abdeg","3":"abcdg","4":"bcfg","5":"acdfg","6":"acdefg","7":"abc","8":"abcdefg","9":"abcdfg",
@@ -1061,9 +1093,9 @@ function powerOff(){ emit("powerOff"); S.power="shutdown"; S.calOn=false; setTim
 function flash(view,ms=1200){ S.msg=view; S.msgUntil=performance.now()+ms; }
 
 /* --- alarmas --- */
-function alarmOut(freq,dur,boot){
+function alarmOut(freq,dur,boot,vib){
   if(S.aud||boot) Snd.beep(freq,dur,S.vol);
-  if(S.vib||boot) buzz(Math.round(dur*1000*0.9));
+  if((S.vib||boot) && vib!==0) Vib.pulso(vib||Math.max(Vib.MIN,Math.round(dur*1000*0.9)));
   S.ledUntil=performance.now()+Math.max(90,dur*1000);
 }
 function updateAlarms(now){
@@ -1080,9 +1112,10 @@ function updateAlarms(now){
 let lastSafety=0;
 function alarmTick(){
   const now=performance.now(), A=S.alarm;
-  if(A.search && now>=A.next){ alarmOut(3300,0.045); A.next=now+A.interval; }
+  // con las dos alarmas a la vez vibra solo la de seguridad, para reconocerla sin mirar
+  if(A.search && now>=A.next){ alarmOut(3300,0.045,false,A.safety&&S.vib?0:Math.round(clamp(A.interval*0.5,...Vib.BUSCAR))); A.next=now+A.interval; }
   if(!A.search) A.next=now;
-  if(A.safety && now-lastSafety>=1000){ alarmOut(2300,0.16); lastSafety=now; }
+  if(A.safety && now-lastSafety>=1000){ alarmOut(2300,0.16,false,Vib.SEGURIDAD); lastSafety=now; }
   if(S.lowBatt && S.power==="on" && now>=S.battNext && now>S.battSilencedUntil){ alarmOut(2800,0.03); S.battNext=now+10000; }
 }
 
@@ -1127,7 +1160,7 @@ function press(btn){
   Snd.init(); if(Snd.ctx && Snd.ctx.state==="suspended") Snd.ctx.resume();
   if(held[btn]) return; emit("press",{btn});
   held[btn]={t:performance.now(), fired2:false, fired5:false, consumed:false};
-  Snd.click(true); buzz(6);
+  Snd.click(true); Vib.toque();
   document.querySelector(`[data-btn="${btn}"]`)?.classList.add("down");
   selectPart(btn==="MODE"?"mode":"light", true);
   if(btn==="MODE"){
@@ -1496,7 +1529,8 @@ function setMain(t){
   const ini = t==="inicio", det = t==="deteccion";
   $("#inicio").hidden=!ini; $("#deteccion").hidden=!det;
   // el mismo equipo simulado se usa en todas las secciones: se lo mueve a donde haga falta
-  if(det) $("#equipo-det").append($("#stage"),$("#holdmeter")); else $("#stagecard .stagebar").after($("#stage"),$("#holdmeter"));
+  Vib.parar();
+  if(det) $("#equipo-det").append($("#stagew"),$("#holdmeter")); else $("#stagecard .stagebar").after($("#stagew"),$("#holdmeter"));
   if(DET) DET.salir();
   document.body.classList.toggle("learning",apr);
   $("#lhome").hidden = !apr; $("#lpanel").hidden = true; $("#stagecard").hidden=false;
@@ -1527,7 +1561,7 @@ function rInicio(){
 function devolucion(a){
   const T={inicio:"Inicio",aprender:"Aprender",explorar:"Explorar",practicar:"Practicar",deteccion:"Detección"};
   const donde=T[VISTA]+(VISTA==="aprender"&&L.li!=null?`, lección ${L.li+1}`:"")+(VISTA==="practicar"&&P.idx<EX.length?`, consigna ${P.idx+1}`:"");
-  a.href="mailto:edward.farias.romero@gmail.com?subject="+encodeURIComponent("Devolución PM1703 (v0.5)")+"&body="+encodeURIComponent(`Sección: ${donde}\nQué no se entendió, no coincide con el equipo o falta:\n\nCelular o computadora:\n`);
+  a.href="mailto:edward.farias.romero@gmail.com?subject="+encodeURIComponent("Devolución PM1703 (v0.6)")+"&body="+encodeURIComponent(`Sección: ${donde}\nQué no se entendió, no coincide con el equipo o falta:\n\nCelular o computadora:\n`);
 }
 
 /* ============ Aprender: recorrido desde cero ============ */
@@ -1849,7 +1883,9 @@ function wire(){
   slider.addEventListener("input",()=>{ S.dose=toD(+slider.value); showD(); });
   document.querySelectorAll("#presets .chip").forEach(c=>c.addEventListener("click",()=>{ Snd.init(); Snd.tick(); S.dose=+c.dataset.d; slider.value=toV(S.dose); showD(); }));
   $("#lowbatt").addEventListener("change",e=>{ S.lowBatt=e.target.checked; S.battNext=0; S.battSilencedUntil=0; });
-  $("#mute").addEventListener("change",e=>{ Snd.muted=e.target.checked; });
+  $("#av-son").addEventListener("click",()=>{ Snd.init(); Snd.muted=!Snd.muted; AVISOS.guardar(); Snd.beep(3100,0.06); });
+  $("#av-vib").addEventListener("click",()=>{ Vib.on=!Vib.on; AVISOS.guardar(); if(Vib.on) Vib.pulso(150); else Vib.parar(); });
+  AVISOS.ver();
   slider.value=toV(S.dose); showD();
   pWire(); setView("front"); selectPart("mode",false); lWire();
   document.querySelectorAll("[data-ir]").forEach(b=>b.addEventListener("click",()=>{ Snd.init(); Snd.tick(); goMain(b.dataset.ir); }));
@@ -4341,7 +4377,7 @@ function dbg(o){
 function dbgText(t){ $("#b-dbg").innerHTML=t; }
 
 function startBombero(){
-  keepAwake(); lQuiet(); setView("front"); Snd.muted=false; $("#mute").checked=false;
+  keepAwake(); lQuiet(); setView("front");
   $("#scr-bombero").classList.toggle("desk",!!(ESC&&ESC.desk));
   $("#b-nombre").textContent = ESC ? ESC.n : "Sin ejercicio cargado";
   $("#b-noesc").hidden = !!ESC; $("#b-desk").hidden = !(ESC&&ESC.desk); $("#b-dbg").hidden = !(ESC&&ESC.dbg);
