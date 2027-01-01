@@ -4989,5 +4989,101 @@ function rdItemsAll(){const QT=["mcq","cls"],acts=shuffle(builtActs().filter(id=
 .clist li.rli{list-style:none;display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;margin-left:-1.1em}
 .clist li.rli::before{content:none}
 .rtk{display:block;width:52px;height:52px}
-</style></body>
+</style>
+<!-- FELIZ 2027 (temporal): se apaga sola el 7/1/2027. Para quitarla, borrar desde esta línea hasta «FIN FELIZ 2027» -->
+<style>
+.fa{position:fixed;inset:0;z-index:300;overflow:auto;color:#fff;opacity:0;transition:opacity .35s;background:radial-gradient(90% 45% at 50% 100%,rgba(200,22,29,.55),transparent 70%),linear-gradient(#05070f,#0c1226 55%,#2a0f1c)}
+.fa.on{opacity:1}
+.fa canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.fa .fi{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px 20px;gap:12px;max-width:560px;margin:0 auto}
+.fa .fe{display:flex;gap:18px;align-items:center}.fa .fe img{height:84px;width:auto;filter:drop-shadow(0 4px 12px rgba(0,0,0,.6))}
+.fa h2{margin:0;font-family:var(--fc,inherit);font-weight:700;line-height:.84;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.fa h2 span{display:block;font-size:clamp(2.6rem,13vw,4.6rem)}
+.fa h2 b{display:block;font-size:clamp(7rem,40vw,14rem);letter-spacing:-.01em;color:#ffc21a;text-shadow:0 0 34px rgba(255,150,20,.6),0 3px 0 #a85a00}
+.fa h2 b.ct{font-size:clamp(4.2rem,24vw,8.5rem);font-variant-numeric:tabular-nums;line-height:1}
+.fa.ya h2 b{animation:fapop .7s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes fapop{from{transform:scale(.3);opacity:0}}
+.fa p{margin:0;font-size:1.05rem;line-height:1.4;text-shadow:0 1px 8px #000;text-wrap:balance}
+.fa .fd{border-top:3px solid #ffc21a;padding-top:12px;font-size:1.05rem}.fa .fd b{display:block;font-size:1.2rem;line-height:1.3}
+.fa button{margin-top:6px;min-height:50px;padding:12px 34px;border:0;border-radius:10px;background:#c8161d;color:#fff;font:inherit;font-weight:800;font-size:1.1rem;cursor:pointer}
+.fa button:focus-visible{outline:3px solid #ffc21a;outline-offset:3px}
+@media (max-height:640px){.fa .fe img{height:56px}.fa h2 b{font-size:clamp(5rem,30vw,8rem)}.fa .fi{gap:8px;padding:12px 18px}}
+.fgui{height:30px;position:relative;pointer-events:none}
+.fgui i{position:absolute;inset:0;background-repeat:repeat-x;background-position:center top}
+.fgui i+i{animation:fagl 1.6s ease-in-out infinite alternate}.fgui i+i+i{animation-delay:-1.6s}
+@keyframes fagl{from{opacity:.25}to{opacity:1}}
+.fban{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:#fff;cursor:pointer;border:0;border-radius:10px;padding:12px 16px;margin:0 0 14px;background:radial-gradient(60% 160% at 100% 0%,rgba(255,194,26,.5),transparent 70%),linear-gradient(100deg,#0c1226,#5c1020)}
+.fban b{font-family:var(--fc,inherit);font-size:1.7rem;line-height:1;color:#ffc21a;white-space:nowrap}.fban span{flex:1;min-width:0;font-size:.92rem;line-height:1.3}
+@media (prefers-reduced-motion:reduce){.fa.ya h2 b,.fgui i+i{animation:none}}
+</style>
+<script>
+(function(){
+ const FIN=new Date(2027,0,7),CERO=new Date(2027,0,1),VISTO=KEY+"_feliz_2027";
+ if(new Date()>=FIN)return;
+ const GRACIAS="Gracias a todas las personas que forman parte de este proyecto: a quienes hicieron aportes, a quienes enviaron sugerencias y a quienes usan el entrenador, dentro y fuera del Departamento.";
+ const ya=()=>new Date()>=CERO,quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ /* fuegos artificiales */
+ function fuegos(cv){
+  const g=cv.getContext("2d"),COL=["#ffc21a","#ff5a4f","#5aa2ff","#3ddc84","#ffffff","#ff8a1f","#c58bff"];
+  let W,H,P=[],R=[],prox=0,ant=0,raf=0;
+  const med=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);};
+  const estalla=(x,y)=>{const c=COL[Math.random()*COL.length|0],c2=COL[Math.random()*COL.length|0],n=quieto?60:75,v=Math.min(W,620)/620*(3.4+Math.random()*2);
+   for(let i=0;i<n;i++){const a=6.283*i/n,k=v*(i%3?1:.55)*(.9+Math.random()*.2);P.push({x,y,vx:Math.cos(a)*k,vy:Math.sin(a)*k,c:i%3?c:c2,l:1,d:.011+Math.random()*.008});}};
+  const paso=f=>{g.lineCap="round";
+   P=P.filter(p=>{const x=p.x,y=p.y;p.x+=p.vx*f;p.y+=p.vy*f;p.vx*=Math.pow(.975,f);p.vy=p.vy*Math.pow(.975,f)+.035*f;p.l-=p.d*f;if(p.l<=0)return false;
+    g.globalAlpha=p.l;g.strokeStyle=p.c;g.lineWidth=3;g.beginPath();g.moveTo(x,y);g.lineTo(p.x,p.y);g.stroke();return true;});g.globalAlpha=1;};
+  med();addEventListener("resize",med);
+  if(quieto){[[.2,.16],[.82,.2],[.5,.08],[.14,.8],[.86,.84]].forEach(([x,y])=>estalla(W*x,H*y));for(let i=0;i<45;i++)paso(1);}
+  else{const loop=t=>{raf=requestAnimationFrame(loop);const f=Math.min((t-(ant||t))/16.7,3);ant=t;
+    g.globalCompositeOperation="destination-out";g.fillStyle="rgba(0,0,0,"+(1-Math.pow(.92,f))+")";g.fillRect(0,0,W,H);g.globalCompositeOperation="lighter";
+    if(t>prox&&R.length<6){R.push({x:W*(.1+Math.random()*.8),y:H,ty:H*(.05+Math.random()*.27)});prox=t+(ya()?220:900)+Math.random()*420;}
+    R=R.filter(r=>{const y=r.y;r.y-=Math.max(3,(r.y-r.ty)*.045)*f;g.strokeStyle="#ffe2a0";g.lineWidth=2;g.beginPath();g.moveTo(r.x,y);g.lineTo(r.x,r.y);g.stroke();if(r.y-r.ty<8){estalla(r.x,r.y);return false;}return true;});
+    paso(f);};raf=requestAnimationFrame(loop);}
+  return ()=>{cancelAnimationFrame(raf);removeEventListener("resize",med);};
+ }
+ function saludo(){
+  if(document.getElementById("fa27"))return;
+  try{localStorage.setItem(VISTO,ya()?"2027":"cuenta");}catch(e){}
+  const z=document.createElement("div"),foco=document.activeElement;let reloj=0;
+  z.id="fa27";z.className="fa";z.setAttribute("role","dialog");z.setAttribute("aria-modal","true");z.setAttribute("aria-labelledby","fa27t");
+  z.innerHTML=`<canvas aria-hidden="true"></canvas><div class="fi"><div class="fe"><img src="${IMG.e_dnb}" alt="Dirección Nacional de Bomberos"><img src="${IMG.e_hm}" alt="Haz-Mat Uruguay"></div>
+  <h2 id="fa27t"></h2><p class="fm"></p>
+  <p class="fd"><b>Departamento de Materiales Peligrosos y Protección Ambiental</b>Dirección Nacional de Bomberos</p>
+  <button type="button">Entrar al entrenador</button></div>`;
+  const h=z.querySelector("h2"),m=z.querySelector(".fm"),b=z.querySelector("button");
+  const feliz=()=>{clearInterval(reloj);z.classList.add("ya");h.innerHTML="<span>Feliz</span> <b>2027</b>";m.textContent=GRACIAS+" Les deseamos a todos un muy feliz 2027, con salud, junto a sus seres queridos y con ganas de seguir aprendiendo.";try{localStorage.setItem(VISTO,"2027");}catch(e){}banner();};
+  const cuenta=()=>{if(ya())return feliz();const s=Math.ceil((CERO-new Date())/1000),d=n=>String(n).padStart(2,"0"),hs=Math.floor(s/3600);h.querySelector("b").textContent=(hs?hs+":":"")+d(Math.floor(s/60)%60)+":"+d(s%60);};
+  if(ya())feliz();else{h.innerHTML='<span>Faltan</span> <b class="ct" role="timer"></b><span>para el 2027</span>';m.textContent=GRACIAS;cuenta();reloj=setInterval(cuenta,250);}
+  document.body.appendChild(z);document.documentElement.style.overflow="hidden";
+  const parar=fuegos(z.querySelector("canvas"));requestAnimationFrame(()=>z.classList.add("on"));
+  const cerrar=()=>{clearInterval(reloj);removeEventListener("keydown",tec,true);document.documentElement.style.overflow="";z.classList.remove("on");setTimeout(()=>{parar();z.remove();},350);
+   const n=document.getElementById("novx")||foco;if(n&&n.isConnected&&n.focus)n.focus({preventScroll:true});};
+  const tec=e=>{if(e.key==="Escape"){e.stopImmediatePropagation();cerrar();}else if(e.key==="Tab"){e.preventDefault();b.focus();}};
+  addEventListener("keydown",tec,true);b.onclick=cerrar;b.focus({preventScroll:true});
+  setTimeout(()=>{if(z.isConnected&&z.classList.contains("on"))b.focus({preventScroll:true});},500); /* las novedades toman el foco al abrirse detrás */
+ }
+ /* recuadro en el inicio, para volver a verlo */
+ function banner(){
+  const v=document.getElementById("fban");if(v)v.remove();
+  if(!$("#bt")||new Date()>=FIN)return;
+  const b=document.createElement("button");b.id="fban";b.className="fban";b.type="button";
+  b.innerHTML=ya()?"<b>¡Feliz 2027!</b><span>Ver el saludo del Departamento</span>":"<b>Llega el 2027</b><span>Ver la cuenta regresiva</span>";
+  b.onclick=saludo;app.prepend(b);
+ }
+ const _home=home;home=function(){_home();banner();};
+ /* guirnalda de luces debajo del encabezado */
+ const gui=(luz,cable)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="160" height="30">${cable?'<path d="M0 2Q80 26 160 2" fill="none" stroke="#7b8290" stroke-width="2"/>':""}${luz.map(([x,y,c])=>`<circle cx="${x}" cy="${y+7}" r="9" fill="${c}" opacity=".28"/><rect x="${x-2.5}" y="${y-1}" width="5" height="4" fill="#555"/><ellipse cx="${x}" cy="${y+7}" rx="4.5" ry="6" fill="${c}"/>`).join("")}</svg>`)}")`;
+ const ga=document.createElement("div");ga.className="fgui";ga.setAttribute("aria-hidden","true");
+ const A=[[20,7,"#ffc21a"],[100,13,"#3b82f6"]],B=[[60,13,"#e3241b"],[140,7,"#2fbf71"]];
+ [gui([],true),gui(A),gui(B)].forEach(u=>{const i=document.createElement("i");i.style.backgroundImage=u;ga.appendChild(i);});
+ document.getElementById("revbar").before(ga);
+ banner();
+ let v=null;try{v=localStorage.getItem(VISTO);}catch(e){}
+ const directo=location.hash==="#feliz2027"; /* enlace para compartir (feliz-2027/): lo abre siempre, aunque ya se haya visto */
+ if(directo)try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}
+ if(directo||v!=="2027"&&!(v==="cuenta"&&!ya()))saludo();
+})();
+</script>
+<!-- FIN FELIZ 2027 -->
+</body>
 </html>

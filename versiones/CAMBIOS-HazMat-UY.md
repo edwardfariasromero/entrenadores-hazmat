@@ -1,5 +1,9 @@
 # Entrenador de Materiales Peligrosos · Haz-Mat Uruguay
 
+## Saludo de año nuevo (temporal, sobre la v0.39) · 31/12/2026
+- Pantalla «Feliz 2027» con fuegos artificiales y cuenta regresiva, guirnalda de luces y recuadro en el inicio. Se apaga sola el 7/1/2027. El contenido no cambia.
+- Enlace para compartir: `feliz-2027/`.
+
 ## v0.39 · 31/12/2026
 - **Área de concentración de víctimas (ACV)**: en el glosario y en una tarjeta nueva de nivel 1, «Instalaciones del SCI». También en las tarjetas de los 8 pasos, zonas de trabajo y triage START, en «Arma la escena», «Encontrar los errores en la escena» y descontaminación masiva, y con una pregunta nueva en el pesquero amarrado y en la terminal.
 - **Tero Tuerto**:
